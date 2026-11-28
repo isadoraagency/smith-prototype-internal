@@ -39,13 +39,13 @@
 }
 .dp__info { position: absolute; left: 48px; top: 456px; width: 440px; }
 .odo {
-  display: flex; height: 168px; overflow: hidden;
-  font-family: var(--mono); font-weight: 500; font-size: 168px; line-height: 168px; letter-spacing: -0.06em;
+  display: flex; height: 100px; overflow: hidden;
+  font-family: var(--mono); font-weight: 500; font-size: 100px; line-height: 100px; letter-spacing: -0.06em;   /* 100px, -6px tracking (Figma 2994:12565) */
   color: var(--red);
 }
-.odo__col { display: block; height: 168px; overflow: hidden; }
+.odo__col { display: block; height: 100px; overflow: hidden; }
 .odo__strip { display: flex; flex-direction: column; will-change: transform; }
-.odo__strip span { display: block; height: 168px; }
+.odo__strip span { display: block; height: 100px; }
 .dp__text { margin-top: 24px; min-height: 60px; font-size: 20px; line-height: 30px; color: var(--paper); max-width: 440px; }
 .dp__controls { display: flex; align-items: center; gap: 12px; margin-top: 40px; }
 .dp__btn {
@@ -63,7 +63,7 @@
 .dp__count { font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; }
 
 .dp__stage {
-  position: absolute; left: 560px; top: 0; width: 720px; height: 900px;
+  position: absolute; left: 560px; top: 40px; width: 720px; height: 900px;
   perspective: 1100px; perspective-origin: 50% 50%;
   cursor: grab; touch-action: pan-y;
 }
@@ -78,7 +78,7 @@
 .dp-slide img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .dp-slide::after { content: ""; position: absolute; inset: 0; background: var(--navy); opacity: var(--shade, 0); pointer-events: none; }
 
-.dp-index { position: absolute; right: 48px; top: 292px; }
+.dp-index { position: absolute; right: 48px; top: 332px; }
 .dp-index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .dp-index button {
   display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: 92px;

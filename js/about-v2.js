@@ -122,7 +122,7 @@ const YEARS = idxItems.map((li) => li.textContent.trim());
 // drum geometry, in canvas px / degrees
 const STEP = 42;      // degrees between neighbouring photos
 const R = 600;        // drum radius
-const DIGIT = 168;    // odometer digit height
+const DIGIT = 100;    // odometer digit height
 
 function render(c) {
   slides.forEach((s, i) => {
