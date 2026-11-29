@@ -1,0 +1,234 @@
+/* =========================================================
+   SMITH — Company / Careers (Figma "About Us / Careers V2", 3038:13148)
+   Pinned modules are 1440 × 900 canvases scaled to the viewport (--s);
+   the video module scales to the page width (--sw); open positions is a
+   fluid layout so the list can grow. Header, footer and chat: style.css.
+   ========================================================= */
+
+.page-careers { background: var(--navy); }
+
+/* ---------- canvases (same system as About v2) ---------- */
+.scene { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.canvas {
+  position: absolute; left: 50%; top: 50%;
+  width: 1440px; height: 900px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+}
+.frame { position: relative; height: calc(var(--fh) * 1px * var(--sw, 1)); overflow: hidden; }
+.frame__canvas {
+  position: absolute; left: 0; top: 0;
+  width: 1440px; height: calc(var(--fh) * 1px);
+  transform: scale(var(--sw, 1)); transform-origin: 0 0;
+}
+.t-h2 { font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: -0.01em; }   /* sm/h2 */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.wd { display: inline-block; }
+.link svg { width: 16px; height: 16px; }
+
+/* =========================================================
+   1. Hero (sm-module--hero)
+   ========================================================= */
+.chero { background: #07152b; }
+.chero__product {
+  position: absolute; left: calc(50% + .5px); top: 0;
+  width: 1701px; height: 955px; transform: translateX(-50%);
+  overflow: hidden; pointer-events: none;
+}
+.chero__product img { position: absolute; left: 7.02%; top: -1.01%; width: 100.8%; height: 100.82%; object-fit: cover; will-change: transform; }
+.chero__product::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,37,62,0) 21.611%, rgba(0,37,62,.3) 75.5%); }
+.chero__title {
+  position: absolute; left: 48px; top: 200px; width: 447px;
+  font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; color: #fff;   /* sm/h1 */
+}
+.js #heroTitle { visibility: hidden; }
+.chero__bubble { position: absolute; border-radius: 50%; overflow: hidden; will-change: transform; }
+.chero__bubble img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chero__bubble--warehouse { left: 237px; top: 403px; width: 167px; height: 167px; }
+.chero__bubble--lab { left: 1097px; top: 437px; width: 275px; height: 275px; }
+.chero__bubble--video { left: 869px; top: 503px; width: 117px; height: 117px; }
+.chero__circuit { position: absolute; left: 2px; top: 545px; width: 1464px; height: 131.941px; overflow: visible; }
+.chero__line { fill: none; stroke: var(--cyan); stroke-width: 3; }
+.chero__node--blue { fill: var(--blue); }
+.chero__node--red { fill: var(--red); }
+.chero__node { transform-box: fill-box; transform-origin: 50% 50%; transform: rotate(45deg); }
+.chero__foot { position: absolute; left: 0; bottom: 0; width: 601px; padding: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.chero__lede { font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; }   /* sm/h6 */
+
+/* =========================================================
+   2. Video (sm-module--culture) + the bubble morph
+   ========================================================= */
+.video { background: var(--navy); }
+.video__card { position: absolute; left: 48px; top: 96px; width: 1344px; height: 756px; border-radius: 24px; overflow: hidden; background: #0a1c2c; }
+.video__poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+.video__card::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); pointer-events: none; }
+.video__card.is-empty { background: transparent; }
+.video__card.is-empty::after { opacity: 0; }
+.video__play {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+  border: 2px solid #fff; background: transparent; cursor: pointer;
+  display: grid; place-items: center;
+  transition: background .3s, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.video__play svg { width: 28px; height: 32px; margin-left: 6px; }
+.video__play:hover { background: rgba(255,255,255,.14); transform: scale(1.08); }
+.video__play:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.morph { position: fixed; left: 0; top: 0; z-index: 40; overflow: hidden; pointer-events: none; visibility: hidden; will-change: left, top, width, height, border-radius; }
+.morph img { position: absolute; max-width: none; display: block; }
+.morph::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(0, 12, 22, .9); display: grid; place-items: center; padding: 64px 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox__frame { width: min(1280px, 100%); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.lightbox__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.lightbox__close { position: absolute; top: 20px; right: 24px; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #fff; background: transparent; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+
+/* =========================================================
+   3. Globe (culture → why-smith-on-scroll)
+   ========================================================= */
+.globe { background: var(--navy); }
+.globe .canvas { background: var(--navy); }   /* the globe screens onto this */
+.globe__line { position: absolute; left: 48px; top: 64px; width: 1243px; color: var(--paper); }
+.globe__orbit { position: absolute; inset: 0; }
+.globe__ball { position: absolute; left: 256px; top: 200px; width: 928px; height: 663px; overflow: hidden; mix-blend-mode: screen; z-index: 2; will-change: transform; }
+.globe__ball img { position: absolute; left: 50%; top: 50%; width: 100%; height: auto; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.globe__photo { position: absolute; left: 0; top: 0; margin: 0; border-radius: 16px; overflow: hidden; z-index: 3; will-change: transform, opacity, filter; box-shadow: 0 24px 48px rgba(0, 8, 20, .35); backface-visibility: hidden; }
+.globe__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.globe__photo .globe__photo-img--office { position: absolute; left: 0; top: -56.92%; width: 100%; height: 164.61%; }
+
+/* =========================================================
+   4. Why Smith (one benefit at a time, Smith Solar pattern)
+   ========================================================= */
+.why { background: #000; }
+.why__bg { position: absolute; inset: 0; }
+.why__bg img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); will-change: transform; }
+.why__bg::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.why__track { position: absolute; left: 423px; top: 900px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 380px; will-change: transform; }
+.why__item { display: flex; align-items: center; gap: 8px; height: 318px; transform-style: preserve-3d; will-change: transform, opacity; }
+.why__rail { width: 6px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; opacity: var(--dots, 0); }
+.why__rail i { width: 6px; height: 6px; border-radius: 2px; background: var(--blue); transform: scale(calc(.4 + var(--dots, 0) * .6)); }
+.why__card {
+  width: 653px; height: 100%; display: flex; align-items: center; gap: 32px;
+  padding: 32px 24px; border-radius: 24px; background: rgba(0,0,0,.5);
+}
+.why__icon { width: 150px; height: 150px; flex: none; }
+.why__card > div { display: flex; flex-direction: column; gap: 16px; }
+.why__title { font-weight: 400; font-size: 32px; line-height: 40px; color: #fff; }   /* sm/h4 */
+.why__text { font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; }    /* sm/h6 */
+
+/* =========================================================
+   5. People (portraits trade places along the circuit)
+   ========================================================= */
+.people { background: var(--navy); }
+.people__title { position: absolute; left: 48px; top: 96px; color: #fff; white-space: nowrap; }
+.people__line { position: absolute; overflow: visible; transform: scaleY(-1); }
+.people__line path { fill: none; stroke: var(--cyan); stroke-width: 3; }
+.people__line--a { left: -38px; top: 463.5px; width: 656.5px; height: 100.537px; }
+.people__line--b { left: 633px; top: 336.5px; width: 870.5px; height: 100.537px; }
+.people__node { position: absolute; width: 24px; height: 24px; }
+.people__node--blue { left: 106px; top: 453px; background: var(--blue); transform: rotate(45deg); }
+.people__node--red { left: 1048px; top: 326px; background: var(--red); transform: rotate(45deg); }
+.people__photo { position: absolute; left: 0; top: 0; border-radius: 50%; overflow: hidden; will-change: transform, filter, opacity; }
+.people__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.people__text { position: absolute; left: 805px; bottom: 194px; width: 635px; padding: 64px 48px; display: flex; flex-direction: column; gap: 16px; }
+.people__quote { font-weight: 400; font-size: 32px; line-height: 40px; color: var(--paper); }   /* sm/h4 */
+.people__name { font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; margin-top: 0; }
+.people__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #b9caeb; margin-top: -12px; }
+.people__steps { position: absolute; left: 853px; top: 744px; display: flex; gap: 8px; list-style: none; }
+.people__steps button { display: block; width: 32px; height: 16px; border: 0; background: none; cursor: pointer; position: relative; }
+.people__steps button::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: rgba(185, 202, 235, .35); transition: background .3s; }
+.people__steps .is-active button::before { background: var(--cyan); }
+
+/* =========================================================
+   6. Awards (badges turn past on scroll)
+   ========================================================= */
+.awards { background: var(--navy); }
+.awards__ring { position: absolute; left: 0; right: 0; top: 224px; height: 244px; perspective: 1400px; }
+.awards__badge { position: absolute; left: 50%; top: 0; width: 298px; height: 244px; margin-left: -149px; object-fit: contain; will-change: transform, opacity, filter; }
+.awards__body { position: absolute; left: 48px; right: 48px; top: 500px; padding: 24px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.awards__title { font-weight: 400; font-size: 32px; line-height: 40px; color: #fff; }
+.awards__meta { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 16px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #b9caeb; }
+.awards__meta i { width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+.awards__link { position: absolute; left: 50%; top: 652px; transform: translateX(-50%); }
+
+/* =========================================================
+   7. Open positions (light, fluid)
+   ========================================================= */
+.positions { background: #fff; color: var(--navy); padding: 96px var(--gutter) 64px; }
+.positions__inner { max-width: 1344px; margin: 0 auto; }
+.positions__title { color: var(--navy); }
+
+/* featured carousel */
+.feature { position: relative; margin-top: 48px; height: 440px; border-radius: 24px; overflow: hidden; background: #0a1c2c; color: #fff; isolation: isolate; }
+.feature__slides { position: absolute; inset: 0; }
+.feature__slide { position: absolute; inset: 0; visibility: hidden; }
+.feature__slide.is-active { visibility: visible; }
+.feature__slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.feature__slide::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.feature__body { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.feature__role { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; max-width: 612px; }   /* sm/h3 */
+.feature__where { font-weight: 500; font-size: 24px; line-height: 30px; margin-top: -8px; }                           /* sm/h5 */
+.feature__meta { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 14px; line-height: 20px; letter-spacing: .06em; text-transform: uppercase; color: #b9caeb; }
+.feature__meta i { width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+.feature__nav { position: absolute; right: 24px; bottom: 24px; z-index: 2; display: flex; align-items: center; gap: 16px; }
+.feature__arrow { width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid #fff; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .25s, color .25s; }
+.feature__arrow svg { width: 20px; height: 20px; }
+.feature__arrow--prev svg { transform: rotate(180deg); }
+.feature__arrow:hover { background: #fff; color: var(--navy); }
+.feature__dots { display: flex; gap: 8px; list-style: none; }
+.feature__dots button { display: block; width: 40px; height: 20px; border: 0; background: none; cursor: pointer; position: relative; }
+.feature__dots button::before, .feature__dots span { content: ""; position: absolute; left: 0; top: 9px; height: 2px; }
+.feature__dots button::before { right: 0; background: rgba(255,255,255,.35); }
+.feature__dots span { width: 100%; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
+
+/* filters */
+.jobs-filters { display: grid; grid-template-columns: 1fr 280px 280px; gap: 16px; margin-top: 48px; }
+.jobs-field { position: relative; display: block; }
+.jobs-field input, .jobs-field select {
+  width: 100%; height: 56px; padding: 0 52px 0 24px;
+  border: 1px solid var(--grey); border-radius: 28px; background: #fff;
+  font: 400 16px/1 var(--sans); color: var(--navy);
+  -webkit-appearance: none; appearance: none; transition: border-color .2s;
+}
+.jobs-field input::placeholder { color: rgba(25, 33, 52, .7); }
+.jobs-field input:focus, .jobs-field select:focus { outline: none; border-color: var(--navy); }
+.jobs-field svg { position: absolute; right: 22px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: #192134; pointer-events: none; }
+
+/* list */
+.jobs { list-style: none; margin-top: 48px; border-top: 1px solid var(--grey); }
+.job { border-bottom: 1px solid var(--grey); }
+.job a { display: grid; grid-template-columns: minmax(0, 1fr) 300px 300px 24px; align-items: center; gap: 24px; padding: 28px 0; color: var(--navy); }
+.job__title { font-weight: 400; font-size: 20px; line-height: 26px; transition: color .2s; }
+.job__dept, .job__loc { font-size: 14px; line-height: 20px; color: rgba(25, 33, 52, .7); }
+.job svg { width: 16px; height: 16px; color: var(--red); justify-self: end; transition: transform .25s; }
+.job a:hover .job__title { color: #0b63ce; }
+.job a:hover svg { transform: translateX(4px); }
+.job a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.jobs__empty { padding: 48px 0; color: rgba(25, 33, 52, .7); }
+
+/* pager */
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; }
+.pager__status { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(25, 33, 52, .7); }
+.pager__pages { display: flex; align-items: center; gap: 8px; }
+.pager__list { display: flex; gap: 8px; list-style: none; }
+.pager__list button, .pager__step { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--navy); font: 500 14px/1 var(--mono); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
+.pager__step { border: 1px solid var(--grey); }
+.pager__step svg { width: 16px; height: 16px; }
+.pager__step--prev svg { transform: rotate(180deg); }
+.pager__step:disabled { opacity: .35; cursor: default; }
+.pager__list button:hover { background: rgba(0, 37, 62, .06); }
+.pager__list button[aria-current="page"] { background: var(--navy); color: #fff; }
+.pager__gap { width: 44px; display: grid; place-items: center; color: rgba(25, 33, 52, .7); }
+
+@media (max-width: 900px) {
+  .feature { height: 520px; }
+  .feature__role { font-size: 30px; line-height: 36px; }
+  .feature__nav { left: 24px; right: auto; top: 24px; bottom: auto; }
+  .jobs-filters { grid-template-columns: 1fr; }
+  .job a { grid-template-columns: 1fr 16px; gap: 4px 16px; }
+  .job__title { grid-column: 1; }
+  .job__dept, .job__loc { grid-column: 1; }
+  .job svg { grid-column: 2; grid-row: 1 / span 3; }
+  .pager { flex-direction: column; align-items: flex-start; }
+}

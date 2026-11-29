@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Careers — Smith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../../assets/fonts/Gilroy-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/Gilroy-Medium.woff2" as="font" type="font/woff2" crossorigin />
+
+  <link rel="stylesheet" href="../../vendor/lenis.css" />
+  <link rel="stylesheet" href="../../css/style.css?v=53" />
+  <link rel="stylesheet" href="../../css/careers.css?v=853edd87" />
+</head>
+<body class="page-careers">
+
+  <!-- shared icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="2.2" r="1.3"/><circle cx="16.85" cy="3.5" r="1.3"/><circle cx="20.4" cy="7.05" r="1.3"/><circle cx="21.7" cy="12" r="1.3"/><circle cx="20.4" cy="16.85" r="1.3"/><circle cx="16.85" cy="20.4" r="1.3"/><circle cx="12" cy="21.7" r="1.3"/><circle cx="7.05" cy="20.4" r="1.3"/><circle cx="3.5" cy="16.85" r="1.3"/><circle cx="2.2" cy="12" r="1.3"/><circle cx="3.5" cy="7.05" r="1.3"/><circle cx="7.05" cy="3.5" r="1.3"/><circle cx="14.15" cy="6.65" r="1.05"/><circle cx="17.25" cy="9.75" r="1.05"/><circle cx="17.25" cy="14.15" r="1.05"/><circle cx="14.15" cy="17.25" r="1.05"/><circle cx="9.75" cy="17.25" r="1.05"/><circle cx="6.65" cy="14.15" r="1.05"/><circle cx="6.65" cy="9.75" r="1.05"/><circle cx="9.75" cy="6.65" r="1.05"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M21 21H6.2c-1.1 0-1.7 0-2.1-.2a2 2 0 0 1-.9-.9C3 19.5 3 18.9 3 17.8V3m18 4-5.4 5.4c-.2.2-.3.3-.4.3h-.4c-.1 0-.2-.1-.4-.3l-1.9-1.9c-.2-.2-.3-.3-.4-.3h-.4c-.1 0-.2.1-.4.3L7 15m14-8h-4m4 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- =====================================================
+       HEADER — fixed nav (Nav Bar AA) + live market ticker
+       ===================================================== -->
+  <header class="header">
+    <div class="nav">
+      <div class="nav__brand">
+        <a href="../../" class="logo" aria-label="Smith home"><img src="../../assets/img/logo.svg" alt="Smith" width="120" height="41" /></a>
+        <nav class="switch" aria-label="Business unit">
+          <a class="switch__btn is-active" href="../../" aria-current="page">Electronics</a>
+          <a class="switch__btn" href="https://isadoraagency.github.io/smith-solar/" data-site-switch>
+            <!-- sun icon, from the Smith Solar nav toggle -->
+            <svg class="switch__icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.25V3.75M3.98559 5.48559L2.92493 4.42493M14.0143 5.48559L15.075 4.42493M4.5 11.25C4.5 8.76472 6.51472 6.75 9 6.75C11.4853 6.75 13.5 8.76472 13.5 11.25M4.5 11.25H13.5M4.5 11.25H1.5M13.5 11.25H16.5M14.25 14.25H3.75" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Solar
+          </a>
+        </nav>
+      </div>
+
+      <div class="nav__right">
+        <button type="button" class="nav__lang">EN <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m1 1 4 4 4-4"/></svg></button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteMenu"><span class="menu-btn__label">Menu</span><svg class="menu-btn__open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="menu-btn__close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <a href="#contact" class="cta">Talk to an Expert</a>
+      </div>
+    </div>
+
+    <!-- full-screen menu (sm-nav-desktop v2, state=open) — js/nav-menu.js -->
+    <div class="site-menu" id="siteMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-lenis-prevent>
+      <div class="site-menu__inner">
+        <ul class="site-menu__primary" aria-label="Menu">
+            <li><button type="button" class="site-menu__item" data-panel="services" aria-controls="panel-services">Services<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></li>
+            <li><a href="#" class="site-menu__item">Products<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+            <li><button type="button" class="site-menu__item" data-panel="industries" aria-controls="panel-industries">Industries<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></li>
+            <li><a href="#" class="site-menu__item">Quality<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+            <li><a href="#" class="site-menu__item">Market Intelligence<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+            <li><button type="button" class="site-menu__item is-current" data-panel="company" aria-controls="panel-company">Company<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></li>
+            <li class="site-menu__login-row"><a href="#" class="site-menu__login"><svg class="site-menu__user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg><span>Log in</span></a></li>
+        </ul>
+        <div class="site-menu__panels">
+          <div class="site-menu__panel" id="panel-services" data-panel="services" hidden>
+            <p class="site-menu__title">Services</p>
+            <ul><li><a href="../../services/procurement-v3/">Procurement<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Supply Chain<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Operational Capabilities<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li></ul>
+          </div>
+          <div class="site-menu__panel site-menu__panel--cols" id="panel-industries" data-panel="industries" hidden>
+            <p class="site-menu__title">Industries</p>
+            <ul><li><a href="../../industries/aerospace-defense/">Aerospace &amp; Defense<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Automation<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Automotive<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Computing<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Consumer Electronics<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Data Centers<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">E-Commerce<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Education<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Gaming<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">IoT<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Medical<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Oil &amp; Gas<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li></ul>
+          </div>
+          <div class="site-menu__panel site-menu__panel--groups" id="panel-company" data-panel="company" hidden>
+            <p class="site-menu__title">Company</p>
+            <div class="site-menu__groups">
+              <div class="site-menu__group"><p class="site-menu__group-title">About Us</p><ul><li><a href="../../company/about-v2/" aria-current="page">Smith Advantage<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Leadership<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Locations<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Careers<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Newsroom<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li></ul></div>
+              <div class="site-menu__group"><p class="site-menu__group-title">Our Values</p><ul><li><a href="#">Corporate Social Responsibility<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Sustainability<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li><li><a href="#">Structure &amp; Finance<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =====================================================
+         1. HERO (sm-module--hero, 3038:13149)
+         The title rises, the photo bubbles pop on along the circuit;
+         on scroll the red-lockers bubble grows into the video card.
+         ===================================================== -->
+    <section class="scene chero" id="top" data-nav="dark">
+      <div class="canvas">
+        <div class="chero__product" aria-hidden="true"><img src="../../assets/img/careers/hero-product.jpg" alt="" /></div>
+        <h1 class="chero__title" id="heroTitle">Build what’s next with Smith.</h1>
+        <div class="chero__bubble chero__bubble--warehouse"><img src="../../assets/img/careers/bubble-warehouse.jpg" alt="Smith warehouse team walking between racks" /></div>
+        <svg class="chero__circuit" viewBox="0 0 1464 131.941" aria-hidden="true">
+          <path class="chero__line" d="M0 17.4633H157.831C177.106 17.4633 195.501 25.5307 208.558 39.71C213.87 45.4786 218.158 52.111 221.24 59.3218L231.765 83.9514C239.812 102.78 258.323 114.986 278.799 114.964L650.312 114.572C670.796 114.551 689.296 102.324 697.345 83.4881L712.527 47.963C720.553 29.1825 739.007 17 759.431 17H1464" />
+          <rect class="chero__node chero__node--blue" x="76.97" y="4.97" width="24" height="24" />
+          <rect class="chero__node chero__node--red" x="500.97" y="102.97" width="24" height="24" />
+        </svg>
+        <div class="chero__bubble chero__bubble--lab"><img src="../../assets/img/careers/bubble-lab.jpg" alt="A Smith technician inspecting components under a microscope" /></div>
+        <div class="chero__bubble chero__bubble--video" id="heroVideoBubble"><img src="../../assets/img/careers/bubble-video.jpg" alt="" /></div>
+        <div class="chero__foot">
+          <p class="chero__lede">Join a global team at the center of technology and the changing electronic-component market.</p>
+          <a href="#positions" class="link link--inverse">View Open Positions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. VIDEO (sm-module--culture, 3038:13714)
+         ===================================================== -->
+    <section class="frame video" data-nav="dark" style="--fh:948">
+      <div class="frame__canvas">
+        <div class="video__card" id="videoCard">
+          <img class="video__poster" src="../../assets/img/careers/video-poster.jpg" alt="A Smith employee talking about working at Smith" />
+          <button type="button" class="video__play" id="videoPlay" aria-label="Play the Life at Smith video">
+            <svg viewBox="0 0 28 32" aria-hidden="true"><path d="M27 16 1 31V1z" fill="#fff"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- the bubble → video morph rides above the page while it plays -->
+    <div class="morph" id="morph" aria-hidden="true"><img src="../../assets/img/careers/video-poster.jpg" alt="" /></div>
+
+    <!-- =====================================================
+         3. GLOBE (sm-module--culture 3038:13740 → why-smith-on-scroll 3069:9747)
+         Pinned: the first line gives way to the second while the
+         office photos orbit the globe and settle around it.
+         ===================================================== -->
+    <section class="scene globe" data-nav="dark">
+      <div class="canvas">
+        <p class="t-h2 globe__line globe__line--a" id="globeLineA">A global company that still feels personal.</p>
+        <p class="t-h2 globe__line globe__line--b" id="globeLineB">Smith has expanded across four continents while keeping its entrepreneurial, relationship-driven culture intact.</p>
+        <div class="globe__orbit" id="globeOrbit">
+          <div class="globe__ball" id="globeBall"><img src="../../assets/img/careers/globe-a.jpg" alt="" /></div>
+          <figure class="globe__photo" data-x="296" data-y="320" data-w="248" data-h="186"><img src="../../assets/img/careers/orbit-1.jpg" alt="Smith colleagues working together at their desks" /></figure>
+          <figure class="globe__photo" data-x="878" data-y="258" data-w="254" data-h="192"><img class="globe__photo-img--office" src="../../assets/img/careers/orbit-4.jpg" alt="A Smith quality lab" /></figure>
+          <figure class="globe__photo" data-x="691" data-y="533" data-w="314" data-h="236"><img src="../../assets/img/careers/orbit-2.jpg" alt="A group of Smith colleagues smiling together" /></figure>
+          <figure class="globe__photo" data-x="323" data-y="696" data-w="194" data-h="146"><img src="../../assets/img/careers/orbit-3.jpg" alt="A Smith technician at test equipment" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. WHY SMITH (sm-module--culture 3069:15879, content from 2489:3996)
+         Pinned: one benefit at a time rises from below, same
+         pattern as the Smith Solar statement cards.
+         ===================================================== -->
+    <section class="scene why" data-nav="dark" aria-label="Why Smith">
+      <div class="why__bg" aria-hidden="true"><img src="../../assets/img/careers/why-bg.jpg" alt="" /></div>
+      <div class="canvas">
+        <h2 class="sr-only">Why Smith</h2>
+        <ol class="why__track" id="whyTrack">
+          <li class="why__item">
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+            <div class="why__card"><img class="why__icon" src="../../assets/img/careers/icon-hub.svg" alt="" /><div><h3 class="why__title">Career Growth</h3><p class="why__text">Build expertise and create your own path.</p></div></div>
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+          </li>
+          <li class="why__item">
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+            <div class="why__card"><img class="why__icon" src="../../assets/img/careers/icon-dots.svg" alt="" /><div><h3 class="why__title">Global Collaboration</h3><p class="why__text">Work with colleagues and customers around the world.</p></div></div>
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+          </li>
+          <li class="why__item">
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+            <div class="why__card"><img class="why__icon" src="../../assets/img/careers/icon-radar.svg" alt="" /><div><h3 class="why__title">Access to Leadership</h3><p class="why__text">Learn from leaders with decades of Smith experience.</p></div></div>
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+          </li>
+          <li class="why__item">
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+            <div class="why__card"><img class="why__icon" src="../../assets/img/careers/icon-flower.svg" alt="" /><div><h3 class="why__title">Entrepreneurial Culture</h3><p class="why__text">Bring ideas, take initiative, and make an impact.</p></div></div>
+            <span class="why__rail" aria-hidden="true"><i></i><i></i></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. PEOPLE (sm-module--people 3069:9821, quotes from 3069:9757)
+         Pinned: the portraits trade places along the circuit and
+         each quote takes its turn.
+         ===================================================== -->
+    <section class="scene people" data-nav="dark">
+      <div class="canvas">
+        <h2 class="t-h2 people__title" id="peopleTitle">Recognized by the people who know Smith best.</h2>
+        <svg class="people__line people__line--a" viewBox="0 0 656.5 100.537" aria-hidden="true"><path d="M0 99.0367H247.831C267.106 99.0367 285.501 90.9693 298.558 76.79C303.87 71.0214 308.158 64.389 311.24 57.1782L321.765 32.5486C329.813 13.7162 348.319 1.5 368.799 1.5L656.5 1.5" /></svg>
+        <svg class="people__line people__line--b" viewBox="0 0 870.5 100.537" aria-hidden="true"><path d="M0 99.0367H461.831C481.106 99.0367 499.501 90.9693 512.558 76.79C517.87 71.0214 522.159 64.389 525.24 57.1782L535.766 32.5486C543.813 13.7162 562.319 1.5 582.799 1.5L870.5 1.5" /></svg>
+        <span class="people__node people__node--blue" aria-hidden="true"></span>
+        <span class="people__node people__node--red" aria-hidden="true"></span>
+        <div class="people__photo" data-slot="0"><img src="../../assets/img/careers/person-2.jpg" alt="" /></div>
+        <div class="people__photo" data-slot="1"><img src="../../assets/img/careers/person-1.jpg" alt="" /></div>
+        <div class="people__photo" data-slot="2"><img src="../../assets/img/careers/person-3.jpg" alt="" /></div>
+        <div class="people__text" aria-live="polite">
+          <blockquote class="people__quote" id="peopleQuote">“There is a lot to learn, and it’s a wonderful company to work for.”</blockquote>
+          <p class="people__name" id="peopleName">Daniel Cho</p>
+          <p class="people__role" id="peopleRole">Assistant Manager, Commodity Program Services</p>
+        </div>
+        <ol class="people__steps" aria-label="Quotes">
+          <li><button type="button" aria-label="Quote 1 of 3"></button></li>
+          <li><button type="button" aria-label="Quote 2 of 3"></button></li>
+          <li><button type="button" aria-label="Quote 3 of 3"></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. AWARDS (sm-awards 3069:10167, all awards from 3069:10247)
+         Pinned: the badges turn past like a carousel on scroll.
+         ===================================================== -->
+    <section class="scene awards" data-nav="dark" aria-label="Awards">
+      <div class="canvas">
+        <div class="awards__ring" id="awardsRing">
+          <img class="awards__badge" src="../../assets/img/careers/award-career-growth-2025.png" alt="Comparably Best Company Career Growth 2025 badge" />
+          <img class="awards__badge" src="../../assets/img/careers/award-culture-2025.png" alt="Comparably Best Company Culture 2025 badge" />
+          <img class="awards__badge" src="../../assets/img/careers/award-women-2026.png" alt="Comparably Best Company for Women 2026 badge" />
+          <img class="awards__badge" src="../../assets/img/careers/award-diversity-2026.png" alt="Comparably Best Company for Diversity 2026 badge" />
+        </div>
+        <div class="awards__body" aria-live="polite">
+          <p class="awards__title" id="awardTitle">Best Company Career Growth</p>
+          <p class="awards__meta"><span id="awardSource">Comparably</span><i aria-hidden="true"></i><span id="awardYear">2025</span></p>
+        </div>
+        <a href="https://www.comparably.com/companies/smith-associates" class="link link--inverse awards__link" target="_blank" rel="noopener">View all awards on Comparably <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         7. OPEN POSITIONS (sm-module--open-positions 3069:15709)
+         Featured carousel of three live roles, then the full list
+         from Smith's Workday site with search, filters and pages.
+         ===================================================== -->
+    <section class="positions" id="positions" data-nav="light">
+      <div class="positions__inner">
+        <h2 class="t-h2 positions__title" id="positionsTitle">Find your next opportunity.</h2>
+
+        <div class="feature" id="feature" aria-roledescription="carousel" aria-label="Featured positions">
+          <div class="feature__slides">
+            <article class="feature__slide is-active" data-req="REQ-1946">
+              <img src="../../assets/img/careers/position-tokyo.jpg" alt="" />
+              <div class="feature__body">
+                <h3 class="feature__role">Business Development Manager</h3>
+                <p class="feature__where">Tokyo. Full time</p>
+                <p class="feature__meta">Posted 30+ Days Ago <i aria-hidden="true"></i> REQ-1946</p>
+                <a class="btn btn--primary feature__apply" href="https://smithweb.wd108.myworkdayjobs.com/SMITH2/job/Tokyo/Business-Development-Manager--Tokyo-_REQ-1946" target="_blank" rel="noopener">Apply</a>
+              </div>
+            </article>
+            <article class="feature__slide" data-req="REQ-1941">
+              <img src="../../assets/img/careers/orbit-1.jpg" alt="" />
+              <div class="feature__body">
+                <h3 class="feature__role">Commodity Manager</h3>
+                <p class="feature__where">Hong Kong. Full time</p>
+                <p class="feature__meta">Posted 30+ Days Ago <i aria-hidden="true"></i> REQ-1941</p>
+                <a class="btn btn--primary feature__apply" href="https://smithweb.wd108.myworkdayjobs.com/SMITH2/job/Causeway-Bay-Hong-Kong/Commodity-Manager_REQ-1941" target="_blank" rel="noopener">Apply</a>
+              </div>
+            </article>
+            <article class="feature__slide" data-req="REQ-2438">
+              <img src="../../assets/img/about-v2/quality-2.jpg" alt="" />
+              <div class="feature__body">
+                <h3 class="feature__role">Counterfeit Detection Lab Administrator</h3>
+                <p class="feature__where">Haarlem. Full time</p>
+                <p class="feature__meta">Posted 13 Days Ago <i aria-hidden="true"></i> REQ-2438</p>
+                <a class="btn btn--primary feature__apply" href="https://smithweb.wd108.myworkdayjobs.com/SMITH2/job/Haarlem-The-Netherlands/Counterfeit-Detection-Lab-Administrator_REQ-2438-1" target="_blank" rel="noopener">Apply</a>
+              </div>
+            </article>
+          </div>
+          <div class="feature__nav">
+            <button type="button" class="feature__arrow feature__arrow--prev" id="featurePrev" aria-label="Previous position"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <ol class="feature__dots" id="featureDots">
+              <li><button type="button" aria-label="Position 1 of 3" aria-current="true"><span></span></button></li>
+              <li><button type="button" aria-label="Position 2 of 3"><span></span></button></li>
+              <li><button type="button" aria-label="Position 3 of 3"><span></span></button></li>
+            </ol>
+            <button type="button" class="feature__arrow" id="featureNext" aria-label="Next position"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <form class="jobs-filters" id="jobsFilters" role="search" onsubmit="return false">
+          <label class="jobs-field jobs-field--search">
+            <span class="sr-only">Search roles</span>
+            <input type="search" id="jobsSearch" placeholder="Search roles" autocomplete="off" />
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </label>
+          <label class="jobs-field">
+            <span class="sr-only">Department</span>
+            <select id="jobsDept"><option value="">All Departments</option></select>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </label>
+          <label class="jobs-field">
+            <span class="sr-only">Location</span>
+            <select id="jobsLoc"><option value="">All Locations</option></select>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </label>
+        </form>
+
+        <ul class="jobs" id="jobsList" aria-live="polite"></ul>
+        <p class="jobs__empty" id="jobsEmpty" hidden>No positions match. Try another search or clear the filters.</p>
+
+        <nav class="pager" id="pager" aria-label="Pages">
+          <p class="pager__status" id="pagerStatus"></p>
+          <div class="pager__pages">
+            <button type="button" class="pager__step pager__step--prev" id="pagerPrev" aria-label="Previous page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <ol class="pager__list" id="pagerList"></ol>
+            <button type="button" class="pager__step" id="pagerNext" aria-label="Next page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- video lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Life at Smith video" hidden>
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close video">×</button>
+      <div class="lightbox__frame" id="lightboxFrame"></div>
+    </div>
+
+    <!-- =====================================================
+         FOOTER  (sm-footer)
+         ===================================================== -->
+    <footer class="footer">
+      <div class="footer__cta">
+        <p class="footer__quote">Markets move overnight.<br />So do we.</p>
+
+        <!-- one-line circuit, same motif as the About section -->
+        <svg class="footer__circuit" viewBox="0 0 1440 80" aria-hidden="true">
+          <path class="footer__circuit-line" d="M-10 60 H360 C400 60 405 20 445 20 H980 C1020 20 1025 60 1065 60 H1450" />
+          <circle class="marker marker--red" cx="700" cy="20" r="12" />
+          <g transform="translate(1250 60) rotate(45)"><rect class="marker marker--blue" x="-8.5" y="-8.5" width="17" height="17" /></g>
+          <circle class="marker marker--white" cx="180" cy="60" r="12" />
+        </svg>
+      </div>
+
+      <div class="footer__info">
+        <img class="footer__logo" src="../../assets/img/logo.svg" alt="Smith" width="141" height="48" />
+        <div class="footer__address">
+          <h3>World Headquarters</h3>
+          <p>5306 Hollister Street <span>|</span> Houston, TX 77040 <span>|</span> <a href="tel:18004687866">1.800.468.7866</a></p>
+          <a href="#" class="link link--inverse">Global Locations <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="footer__social">
+          <h3>Social Media</h3>
+          <ul>
+            <li><a href="#" aria-label="X"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M16.2 2.7H19L12.9 9.7l7.2 9.5h-5.6L10 13.4l-5 5.8H2.1l6.6-7.5-6.9-9h5.8l4 5.3 4.6-5.3Zm-1 14.9h1.6L6.7 4.3H5.1l10.1 13.3Z"/></svg></a></li>
+            <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M12.3 19.2v-6.9h2.4l.4-2.7h-2.8V7.8c0-.8.3-1.3 1.4-1.3h1.5V4c-.3 0-1.1-.1-2.1-.1-2.2 0-3.6 1.3-3.6 3.7v2H7.3v2.7h2.2v6.9h2.8Z"/></svg></a></li>
+            <li><a href="#" aria-label="WeChat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 4.5C5.9 4.5 3 6.9 3 9.9c0 1.7.9 3.2 2.4 4.2L4.8 16l2.3-1.2c.7.2 1.5.3 2.4.3l.5-.1a4.6 4.6 0 0 1-.2-1.3c0-3 2.8-5.3 6.3-5.3h.4c-.6-2.2-3.3-3.9-7-3.9z"/><path fill="currentColor" d="M21 13.8c0-2.4-2.4-4.3-5.3-4.3s-5.3 1.9-5.3 4.3 2.4 4.3 5.3 4.3c.6 0 1.2-.1 1.8-.3l1.9 1-.5-1.6c1.3-.8 2.1-2 2.1-3.4z"/><circle cx="7.3" cy="8.6" r=".9" fill="var(--eye)"/><circle cx="11.6" cy="8.6" r=".9" fill="var(--eye)"/><circle cx="14" cy="13" r=".75" fill="var(--eye)"/><circle cx="17.4" cy="13" r=".75" fill="var(--eye)"/></svg></a></li>
+            <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+            <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M6.6 8.2h-3v10.1h3V8.2Z"/><circle cx="5.1" cy="5.05" r="1.75"/><path d="M9.1 8.2h2.8v1.5c.4-.9 1.5-1.8 3.2-1.8 2.9 0 3.5 1.9 3.5 4.4v6h-3v-5.2c0-1.1 0-2.7-1.7-2.7-1.8 0-1.9 1.3-1.9 2.7v5.2H9.1V8.2Z"/></svg></a></li>
+            <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M19.7 6.5c-.1-.8-.8-1.4-1.6-1.6-1.5-.4-7.2-.4-7.2-.4s-5.6 0-7.1.4c-.8.2-1.5.8-1.7 1.6-.3 1.5-.3 4.4-.3 4.4s0 3 .3 4.4c.2.9.9 1.5 1.7 1.7 1.5.4 7.1.4 7.1.4s5.7 0 7.2-.4c.8-.2 1.5-.8 1.6-1.7.4-1.4.4-4.4.4-4.4s0-2.9-.4-4.4Z"/><path d="m9.1 13.7 4.8-2.7-4.8-2.8v5.5Z" fill="var(--eye)"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__legal">
+        <ul>
+          <li><a href="#">Terms of Use and Privacy &amp; Cookies Policy</a></li>
+          <li><a href="#">Terms and Conditions of Sale</a></li>
+          <li><a href="#">Standards &amp; Commitments</a></li>
+          <li><a href="#">Fraud Prevention</a></li>
+        </ul>
+        <div class="footer__meta">
+          <span>© 2026 N.F. Smith &amp; Associates, L.P. All rights reserved.</span>
+          <span>Site by Isadora Agency</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- floating chat (sm-chat) -->
+  <button type="button" class="chat" id="chatBtn" aria-expanded="false" aria-controls="chatPanel">
+    <span class="chat__icon" aria-hidden="true"><svg><use href="#i-mark"/></svg></span>
+    Chat with Us
+  </button>
+
+  <section class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with Ana Souza" hidden>
+    <header class="chat-panel__head">
+      <span class="chat-panel__avatar" aria-hidden="true">AS</span>
+      <div class="chat-panel__who">
+        <h2>Ana Souza</h2>
+        <p>Account manager São Paulo · replies in minutes</p>
+      </div>
+      <button type="button" class="chat-panel__close" id="chatClose" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="chat-panel__thread" id="chatThread" data-lenis-prevent>
+      <p class="msg msg--them">Hi, I’m Ana from Smith. Tell me which parts you need and I’ll check availability and pricing for you.</p>
+      <div class="chat-panel__quick" id="chatQuick">
+        <button type="button">Request a Quote</button>
+        <button type="button">Check Stock</button>
+        <button type="button">Talk to a Trader</button>
+      </div>
+    </div>
+    <form class="chat-panel__composer" id="chatForm">
+      <label class="sr-only" for="chatInput">Message</label>
+      <input id="chatInput" type="text" placeholder="Type a part number or question" autocomplete="off" />
+      <button type="submit" aria-label="Send"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </form>
+  </section>
+
+
+  <script src="../../vendor/gsap.min.js"></script>
+  <script src="../../vendor/ScrollTrigger.min.js"></script>
+  <script src="../../vendor/lenis.min.js"></script>
+  <script src="../../js/careers-jobs.js?v=9e978adb"></script>
+  <script src="../../js/careers.js?v=fef90143"></script>
+  <script src="../../js/nav-menu.js?v=6"></script>
+</body>
+</html>
