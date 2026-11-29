@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
-  <link rel="stylesheet" href="../../css/careers.css?v=853edd87" />
+  <link rel="stylesheet" href="../../css/careers.css?v=097ada15" />
 </head>
 <body class="page-careers">
 
@@ -137,11 +137,14 @@
           <div class="globe__ball" id="globeBall"><img src="../../assets/img/careers/globe-a.jpg" alt="" /></div>
           <figure class="globe__photo" data-x="296" data-y="320" data-w="248" data-h="186"><img src="../../assets/img/careers/orbit-1.jpg" alt="Smith colleagues working together at their desks" /></figure>
           <figure class="globe__photo" data-x="878" data-y="258" data-w="254" data-h="192"><img class="globe__photo-img--office" src="../../assets/img/careers/orbit-4.jpg" alt="A Smith quality lab" /></figure>
-          <figure class="globe__photo" data-x="691" data-y="533" data-w="314" data-h="236"><img src="../../assets/img/careers/orbit-2.jpg" alt="A group of Smith colleagues smiling together" /></figure>
+          <figure class="globe__photo" id="globeGroup" data-x="691" data-y="533" data-w="314" data-h="236"><img src="../../assets/img/careers/orbit-2.jpg" alt="A group of Smith colleagues smiling together" /></figure>
           <figure class="globe__photo" data-x="323" data-y="696" data-w="194" data-h="146"><img src="../../assets/img/careers/orbit-3.jpg" alt="A Smith technician at test equipment" /></figure>
         </div>
       </div>
     </section>
+
+    <!-- the group photo grows out of the globe into the Why Smith background -->
+    <div class="morph morph--group" id="groupMorph" aria-hidden="true"><img src="../../assets/img/careers/orbit-2.jpg" alt="" /></div>
 
     <!-- =====================================================
          4. WHY SMITH (sm-module--culture 3069:15879, content from 2489:3996)
@@ -149,7 +152,13 @@
          pattern as the Smith Solar statement cards.
          ===================================================== -->
     <section class="scene why" data-nav="dark" aria-label="Why Smith">
-      <div class="why__bg" aria-hidden="true"><img src="../../assets/img/careers/why-bg.jpg" alt="" /></div>
+      <!-- one photo per benefit (2–4 from smithweb.com/company/careers); the first is the group photo that grows out of the globe -->
+      <div class="why__bg" aria-hidden="true">
+        <img class="is-on" src="../../assets/img/careers/why-bg.jpg" alt="" />
+        <img src="../../assets/img/careers/why-bg-4.jpg" alt="" />
+        <img src="../../assets/img/careers/why-bg-3.jpg" alt="" />
+        <img src="../../assets/img/careers/why-bg-2.jpg" alt="" />
+      </div>
       <div class="canvas">
         <h2 class="sr-only">Why Smith</h2>
         <ol class="why__track" id="whyTrack">
@@ -196,12 +205,12 @@
           <blockquote class="people__quote" id="peopleQuote">“There is a lot to learn, and it’s a wonderful company to work for.”</blockquote>
           <p class="people__name" id="peopleName">Daniel Cho</p>
           <p class="people__role" id="peopleRole">Assistant Manager, Commodity Program Services</p>
+          <ol class="people__steps" aria-label="Quotes">
+            <li><button type="button" aria-label="Quote 1 of 3"></button></li>
+            <li><button type="button" aria-label="Quote 2 of 3"></button></li>
+            <li><button type="button" aria-label="Quote 3 of 3"></button></li>
+          </ol>
         </div>
-        <ol class="people__steps" aria-label="Quotes">
-          <li><button type="button" aria-label="Quote 1 of 3"></button></li>
-          <li><button type="button" aria-label="Quote 2 of 3"></button></li>
-          <li><button type="button" aria-label="Quote 3 of 3"></button></li>
-        </ol>
       </div>
     </section>
 
@@ -293,6 +302,7 @@
           </label>
         </form>
 
+        <div class="jobs-head" aria-hidden="true"><span>Position</span><span>Department</span><span>Location</span><span></span></div>
         <ul class="jobs" id="jobsList" aria-live="polite"></ul>
         <p class="jobs__empty" id="jobsEmpty" hidden>No positions match. Try another search or clear the filters.</p>
 
@@ -401,7 +411,7 @@
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
   <script src="../../js/careers-jobs.js?v=9e978adb"></script>
-  <script src="../../js/careers.js?v=fef90143"></script>
+  <script src="../../js/careers.js?v=e49cff1c"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>

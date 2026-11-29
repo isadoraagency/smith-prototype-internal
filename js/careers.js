@@ -249,6 +249,35 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
 })();
 
 /* ---------------------------------------------------------
+   6b. Globe → Why Smith — the group photo grows out of the
+       globe until it fills the screen as the first background
+   --------------------------------------------------------- */
+(() => {
+  const group = $('#globeGroup');
+  const layer = $('#groupMorph');
+  const firstBg = $('.why__bg img');
+  const place = (p) => {
+    if (reduceMotion || p <= 0.001 || p >= 0.999) {
+      layer.style.visibility = 'hidden';
+      group.style.visibility = p <= 0.001 || reduceMotion ? '' : 'hidden';
+      firstBg.style.visibility = p >= 0.999 || reduceMotion ? '' : 'hidden';
+      return;
+    }
+    const e = easeInOut(p);
+    const a = group.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const L = lerp(a.left, 0, e), T = lerp(a.top, 0, e), W = lerp(a.width, vw, e), H = lerp(a.height, vh, e);
+    layer.style.cssText = `visibility:visible;left:${L}px;top:${T}px;width:${W}px;height:${H}px;border-radius:${lerp(16 * S(), 0, e)}px`;
+    layer.style.setProperty('--shade', (0.5 * e).toFixed(3));
+    group.style.visibility = 'hidden';
+    firstBg.style.visibility = 'hidden';
+  };
+  const st = ScrollTrigger.create({ trigger: '.why', start: 'top bottom', end: 'top top', onUpdate: (s) => place(s.progress), onRefresh: (s) => place(s.progress) });
+  gsap.ticker.add(() => { const p = st.progress; if (p > 0.001 && p < 0.999) place(p); });
+  place(0);
+})();
+
+/* ---------------------------------------------------------
    7. Why Smith — pinned: each benefit rises from below and tips
       flat at the centre while the last one leaves (Smith Solar)
    --------------------------------------------------------- */
@@ -262,6 +291,17 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
   const set = items.map((c) => ({ rx: gsap.quickSetter(c, 'rotationX', 'deg'), rz: gsap.quickSetter(c, 'rotationZ', 'deg'), z: gsap.quickSetter(c, 'z', 'px'), s: gsap.quickSetter(c, 'scale'), o: gsap.quickSetter(c, 'opacity') }));
   gsap.set(items, { transformPerspective: 1400, transformOrigin: '50% 100%' });
   const travel = () => H + centers[centers.length - 1] - T;
+  // the photo behind the cards changes with the card in focus
+  const bgs = $$('.why__bg img');
+  let active = 0, bgOn = 0;
+  const setBg = (i) => {
+    if (i === bgOn) return;
+    const from = bgs[bgOn], to = bgs[i];
+    bgOn = i;
+    bgs.forEach((b) => { b.style.zIndex = b === to ? 2 : b === from ? 1 : 0; });
+    to.classList.add('is-on');
+    gsap.fromTo(to, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out', overwrite: true, onComplete: () => bgs.forEach((b) => { if (b !== to) b.classList.toggle('is-on', false); }) });
+  };
   const update = () => {
     const y = gsap.getProperty(track, 'y');
     const spanIn = H + ch / 2 - T, spanOut = T + ch / 2;
@@ -275,7 +315,9 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
       set[i].s(1 - 0.06 * leave);
       set[i].o(Math.min(1, enter * 1.8) * (1 - 0.9 * leave));
       card.style.setProperty('--dots', clamp01((enter - 0.8) / 0.2) * (1 - clamp01(leave * 4)));
+      if (enter > 0.6 && leave < 0.4) active = i;
     });
+    setBg(active);
   };
   ScrollTrigger.addEventListener('refreshInit', measure);
   measure();
@@ -284,7 +326,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
   gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * items.length * 0.9), pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true }, onUpdate: update })
     .to(track, { y: () => -travel(), duration: 1, ease: 'none' })
     .to({}, { duration: 0.1 });
-  gsap.fromTo('.why__bg img', { yPercent: -3, scale: 1.12 }, { yPercent: 3, scale: 1.04, ease: 'none', scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true } });
 })();
 
 /* ---------------------------------------------------------
@@ -308,13 +349,18 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
   photos.forEach((p) => { p.style.width = p.style.height = '360px'; });
   const placeAll = (k) => photos.forEach((el, i) => {
     let f = ((i - k) % N + N) % N;
-    const a = SLOTS[Math.floor(f) % N], b = SLOTS[(Math.floor(f) + 1) % N], t = easeInOut(f - Math.floor(f));
+    const ia = Math.floor(f) % N, ib = (ia + 1) % N;
+    let t = f - Math.floor(f);
+    if (ia === 0) t = clamp01((t - 0.45) / 0.55);   // arriving in the centre: lands early
+    if (ib === 0) t = clamp01(t / 0.55);            // leaving the centre: waits until it is covered
+    t = easeInOut(t);
+    const a = SLOTS[ia], b = SLOTS[ib];
     const d = lerp(a.d, b.d, t);
     el.style.transform = `translate3d(${lerp(a.x, b.x, t)}px, ${lerp(a.y, b.y, t)}px, 0) scale(${d / 360})`;
     el.style.transformOrigin = '0 0';
     el.style.filter = `blur(${lerp(a.b, b.b, t) * 360 / d}px)`;
     el.style.opacity = lerp(a.o, b.o, t);
-    el.style.zIndex = Math.round(lerp(a.o, b.o, t) * 10);
+    el.style.zIndex = ia === 0 ? 12 : ib === 0 ? 11 : Math.round(lerp(a.o, b.o, t) * 10);
   });
   let shown = 0;
   const show = (i) => {
