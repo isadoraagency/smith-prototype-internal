@@ -134,6 +134,9 @@
 .people__node--red { left: 1048px; top: 326px; background: var(--red); transform: rotate(45deg); }
 .people__photo { position: absolute; left: 0; top: 0; border-radius: 50%; overflow: hidden; will-change: transform, filter, opacity; }
 .people__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* placeholder until Smith supplies a headshot */
+.people__photo--mono { background: #0a3350; box-shadow: inset 0 0 0 3px var(--blue); display: grid; place-items: center; }
+.people__photo--mono span { font-weight: 500; font-size: 120px; line-height: 1; letter-spacing: -0.02em; color: var(--paper); }
 .people__text { position: absolute; left: 805px; top: 468px; width: 635px; padding: 0 48px; display: flex; flex-direction: column; gap: 16px; }
 .people__quote { font-weight: 400; font-size: 32px; line-height: 40px; color: var(--paper); }   /* sm/h4 */
 .people__name { font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; margin-top: 0; }
