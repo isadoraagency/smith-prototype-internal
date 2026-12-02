@@ -110,39 +110,60 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 const LEADERS = { "exec": [ [ "Mark Bollinger", "Chief Administrative Officer" ], [ "Art Figueroa", "Chief Operating Officer" ], [ "Mike Pursley", "Chief Trading Officer" ], [ "Kent Pang", "Chief Trading Officer" ], [ "Todd Burke", "Chief Commercial Officer" ], [ "Choon Byun", "Chairman, APAC" ], [ "Todd Snow", "Chief Procurement Officer" ], [ "Mike Mercado", "Chief Information Officer" ], [ "Thuy Tran", "Chief Risk Officer" ], [ "Denise Halaska", "Chief People Officer" ] ], "pres": [ [ "Jennifer Kabbara", "President of Innovation, Systems, and Development" ], [ "Minji Hong", "President, APAC" ], [ "Cleat Kimbrough", "President of Global Trading" ], [ "Renato Souza", "President of Global Business Development" ] ], "trade": [ [ "Ned Davenport", "Vice President of Sales" ], [ "James Sherwood", "Vice President of Sales" ], [ "Jessica Ruiz", "Vice President, Americas" ], [ "Mike Sutter", "Vice President, North America" ], [ "Janos Boszormenyi", "Vice President, EMEA" ], [ "Rocky Xu", "Vice President of Global Purchasing" ], [ "Edvina Esslinger", "Vice President of Purchasing, EMEA" ], [ "Sean Kim", "Vice President, APAC" ], [ "Gordon Qiu", "Vice President, China" ], [ "Lindsey Garland", "Vice President of Global Account Management" ], [ "Anthony Chilelli", "Vice President of Business Development, North America" ], [ "Juline Longo", "Vice President of Enterprise Programs" ], [ "Parker Deardorff", "Vice President of Data Center Services" ], [ "Kaitlin Pollara", "Vice President of Data Center Services" ], [ "Adam Jordan", "Vice President of Solar Services" ] ], "biz": [ [ "Terry Fu", "Senior Vice President of Operations and Quality, APAC" ], [ "Chris Dang", "Vice President of Global Quality Control and QMS" ], [ "Ray Castaneda", "Vice President of Operations and Quality, NA and EMEA" ], [ "Dale Bahn", "Vice President of Operations – Data Center Services" ], [ "Fadi Bunni", "Vice President – Head of Global Accounting" ], [ "Jessie Lam", "Vice President of Trading Administration" ], [ "Adrian Burke", "Vice President of Global Facilities" ], [ "Tony Chavez", "Vice President of Global Security" ], [ "Megan Pedigo", "Vice President of Global Supply Chain Assurance" ], [ "Don Dao", "Vice President of Global Trading Support" ], [ "Kishore Gottumukkala", "Vice President of IT Engineering" ], [ "Lisa Cairns, PhD", "Vice President of Sustainability and Learning & Development" ], [ "Charlene Birkhoff", "Vice President of Credit" ], [ "Connie Chung", "Vice President of Accounting, APAC" ] ] };
 
 /* ---------------------------------------------------------
-   4. Hero → intro. On load the title rises word by word, the
-      circuit draws itself, its nodes pop and the leader bubbles
-      pop on and bob. Scrolling pins the scene: the title lifts
-      out and the intro statement rises into its place.
+   4. Hero → intro. On load the title rises line by line, the
+      circuit draws itself, its diamonds pop and the leader
+      bubbles pop on and bob. Scrolling pins the scene: the
+      title lines lift and fade out, then the intro statement
+      rises line by line into its place.
+      Load and scroll drive different layers (.ln__in on load,
+      .ln on scroll) so the two never fight over one transform.
    --------------------------------------------------------- */
-(() => {
+// wrap each rendered line of `el` in a mask: <span.ln><span.ln__in>…</span></span>
+function splitLines(el) {
+  const words = splitWords(el);
+  const rows = [];
+  words.forEach((w) => { const top = w.offsetTop; const row = rows.find((r) => Math.abs(r.top - top) < 4); row ? row.words.push(w) : rows.push({ top, words: [w] }); });
+  el.textContent = '';
+  return rows.map((r) => {
+    const ln = document.createElement('span'); ln.className = 'ln';
+    const inner = document.createElement('span'); inner.className = 'ln__in';
+    inner.textContent = r.words.map((w) => w.textContent).join(' ');
+    ln.appendChild(inner); el.appendChild(ln);
+    return ln;
+  });
+}
+(async () => {
   const title = $('#heroTitle'), intro = $('#introText');
-  const tWords = splitWords(title, true), iWords = splitWords(intro, true);
-  gsap.set([title, intro], { visibility: 'visible' });
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;   // line breaks depend on Gilroy
+  const tLines = splitLines(title), iLines = splitLines(intro);
+  const tIn = tLines.map((l) => l.firstChild), iIn = iLines.map((l) => l.firstChild);
   const line = prepLine($('.lhero__line'));
+  const nodes = $$('.lhero__node');
   const bubbles = $$('.lhero__bubble');
-  if (reduceMotion) { gsap.set(line, DRAWN); gsap.set(intro, { autoAlpha: 0 }); return; }
-  gsap.set(iWords, { yPercent: 110 });
-  gsap.timeline({ delay: 0.15 })
-    .from(tWords, { yPercent: 110, duration: 1.1, stagger: 0.06, ease: 'expo.out' }, 0.05)
-    .to(line, { ...DRAWN, duration: 1.6, ease: 'power2.inOut' }, 0.3)
-    .from('.lhero__node', { scale: 0, rotation: 45, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.25, ease: 'back.out(2.6)' }, 0.9)
-    .from(bubbles, { scale: 0, autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'back.out(1.6)' }, 0.55);
-  // each bubble bobs on its own rhythm (on the inner image, so it never fights the scroll drift)
-  const bobs = bubbles.map((b, i) => ({ set: gsap.quickSetter(b.firstElementChild, 'y', 'px'), ph: i * 1.7, amp: 4 + i * 1.5 }));
-  gsap.ticker.add((t) => bobs.forEach((b) => b.set(Math.sin(t * 0.9 + b.ph) * b.amp)));
+  gsap.set([title, intro], { visibility: 'visible' });
+
+  if (reduceMotion) gsap.set(line, DRAWN);
+  else {
+    gsap.timeline({ delay: 0.1 })
+      .from(tIn, { yPercent: 105, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0)
+      .to(line, { ...DRAWN, duration: 1.8, ease: 'power2.inOut' }, 0.25)
+      .from(nodes, { scale: 0, rotation: -90, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.25, ease: 'back.out(2.6)' }, 1)
+      .from(bubbles, { scale: 0, autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'back.out(1.6)' }, 0.5);
+    // each bubble bobs on its own rhythm (on the inner image, so it never fights the entrance)
+    const bobs = bubbles.map((b, i) => ({ set: gsap.quickSetter(b.firstElementChild, 'y', 'px'), ph: i * 1.7, amp: 4 + i * 1.5 }));
+    gsap.ticker.add((t) => bobs.forEach((b) => b.set(Math.sin(t * 0.9 + b.ph) * b.amp)));
+  }
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 } });
-    tl.to(tWords, { yPercent: -110, duration: 0.3, stagger: 0.03, ease: 'power2.in' }, 0)
-      .to(iWords, { yPercent: 0, duration: 0.45, stagger: 0.02, ease: 'power3.out' }, 0.22)
-      // the bubbles swell a touch at their own depth and settle back where the intro frame has them
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=110%', pin: true, scrub: 0.5, anticipatePin: 1, refreshPriority: 1 } });
+    tl.fromTo(tLines, { yPercent: 0, autoAlpha: 1 }, { yPercent: -40, autoAlpha: 0, duration: 0.3, stagger: 0.06, ease: 'power2.in' }, 0)
+      .fromTo(iIn, { yPercent: 105 }, { yPercent: 0, duration: 0.35, stagger: 0.07, ease: 'power3.out' }, 0.42)
       .fromTo(bubbles.map((b) => b.firstElementChild), { scale: 1 }, { scale: (i) => 1 + 0.06 * parseFloat(bubbles[i].dataset.depth), duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
       .to({}, { duration: 0.15 });
-    return () => gsap.set([...tWords, ...iWords], { clearProps: 'transform' }); gsap.set(bubbles.map((b) => b.firstElementChild), { scale: 1 });
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
   });
-  mm.add('(max-width: 900px)', () => { gsap.set(iWords, { yPercent: 0 }); });
+  mm.add('(max-width: 900px)', () => { gsap.set(iIn, { yPercent: 0 }); });
 })();
 
 /* ---------------------------------------------------------
