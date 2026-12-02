@@ -35,8 +35,7 @@
    ========================================================= */
 .nhero { background: var(--navy); color: #fff; padding: 200px var(--gutter) 96px; }
 .nhero__row { display: flex; align-items: flex-end; gap: 96px; }
-.nhero__title { flex: none; width: min(640px, 48%); font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; }   /* sm/h1 */
-.nhero__lead { flex: 1; font-size: 20px; line-height: 30px; color: var(--paper); }                                                  /* sm/p1 */
+.nhero__title { flex: none; width: min(640px, 100%); font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; }   /* sm/h1 */
 
 .nfeat {
   margin-top: 48px;
@@ -154,7 +153,6 @@
   .nhero { padding: 132px 20px 64px; }
   .nhero__row { flex-direction: column; align-items: flex-start; gap: 16px; }
   .nhero__title { width: auto; font-size: 40px; line-height: 46px; }
-  .nhero__lead { font-size: 18px; line-height: 27px; }
   .nfeat { margin-top: 32px; height: auto; grid-template-columns: 1fr; gap: 16px; }
   .ncard--featured { min-height: 480px; }
   .ncard--featured .ncard__body { padding: 24px; }

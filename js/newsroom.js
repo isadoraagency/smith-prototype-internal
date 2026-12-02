@@ -157,20 +157,18 @@ const NEWS = [
 ];
 
 /* ---------------------------------------------------------
-   4. Hero — the title rises word by word, the lead fades up,
-      the featured card unmasks from the bottom while its photo
+   4. Hero — the title rises word by word, the featured card unmasks from the bottom while its photo
       settles from a slight zoom, then the two recent cards
       stagger in. The featured photo drifts as the page scrolls.
    --------------------------------------------------------- */
 (async () => {
-  const title = $('.nhero__title'), lead = $('.nhero__lead');
+  const title = $('.nhero__title');
   const feat = $('.ncard--featured'), recent = $$('.nfeat__recent .ncard');
   if (document.fonts && document.fonts.ready) await document.fonts.ready;
   const words = splitWords(title, true);
   if (reduceMotion) return;
   gsap.timeline({ delay: 0.1 })
     .from(words, { yPercent: 110, duration: 1.1, stagger: 0.08, ease: 'expo.out' }, 0)
-    .from(lead, { y: 24, autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, 0.25)
     .fromTo(feat, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'expo.inOut' }, 0.3)
     .from($('img', feat), { scale: 1.18, duration: 1.8, ease: 'expo.out' }, 0.45)
     .from($$('.ncard__meta, .ncard__title, .ncard__link', feat), { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 1)
