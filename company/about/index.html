@@ -5,7 +5,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About Smith — Smith</title>
+  <title>Smith Advantage — Smith</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
-  <link rel="stylesheet" href="../../css/about.css?v=6" />
+  <link rel="stylesheet" href="../../css/about-v2.css?v=12" />
 </head>
 <body class="page-about">
 
@@ -84,73 +84,17 @@
   </header>
 
   <main id="main">
-    <!-- 1. HERO (sm-module--hero) -->
-    <section class="frame about-hero grid-dots" id="top" data-nav="dark" style="--fh:716">
-      <div class="frame__canvas">
-        <div class="about-hero__copy">
-          <h1 class="about-hero__title" id="heroTitle">Built over four decades.<br />Still moving forward.</h1>
-          <p class="about-hero__lead">Smith began as a family business in Houston in 1984. Today, Smith is a global electronic-component distributor and supply chain partner helping companies navigate changing markets with greater intelligence, confidence, and control.</p>
-        </div>
-        <figure class="about-hero__media"><img src="../../assets/img/about/hero.jpg" alt="Two Smith team members walking down a warehouse aisle" /></figure>
-      </div>
-    </section>
-
-    <!-- 2. AT A GLANCE (sm-module--at-a-glance) -->
-    <section class="frame glance" data-nav="light" style="--fh:425">
-      <div class="frame__canvas">
-        <h2 class="t-h2 glance__title" id="glanceTitle">Smith at a Glance</h2>
-        <ul class="glance__stats">
-              <li class="stat"><p class="stat__value" data-count="1984" data-pre="" data-post="">1984</p><p class="stat__label">Founded</p></li>
-              <li class="stat"><p class="stat__value" data-count="3.4" data-pre="$" data-post="B">$3.4B</p><p class="stat__label">2025 Revenue</p></li>
-              <li class="stat"><p class="stat__value" data-count="800" data-pre="" data-post="+">800<b>+</b></p><p class="stat__label">Employees</p></li>
-              <li class="stat"><p class="stat__value" data-count="5" data-pre="" data-post="">5</p><p class="stat__label">Global Presence</p></li>
-        </ul>
-        <article class="factsheet">
-          <div class="factsheet__thumb"><img src="../../assets/img/logo.svg" alt="" /></div>
-          <div class="factsheet__body">
-            <h3 class="factsheet__title">Company overview, capabilities, footprint, leadership &amp; quality credentials</h3>
-            <p class="factsheet__meta">PDF · [ X MB ]</p>
-            <a href="#" class="link factsheet__link">Download Fact Sheet <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. PEOPLE BUSINESS (sm-module--people-business) -->
-    <section class="frame people" data-nav="light" style="--fh:988">
-      <div class="frame__canvas">
-        <h2 class="t-h2 people__title" id="peopleTitle">Business changes.<br />Relationships endure.</h2>
-        <p class="t-p1 people__text">Smith has over 40 years of experience in the electronic-component supply chain. Customers collaborate with knowledgeable professionals who understand their needs and leverage Smith’s global resources.</p>
-        <div class="people__video" data-nav="dark">
-          <img src="../../assets/img/about/people-business.jpg" alt="" />
-          <button type="button" class="people__play" aria-label="Play the Smith people-business video"><img src="../../assets/img/about/icon-play.svg" width="28" height="32" alt="" /></button>
-          <p class="people__caption">[ Smith “people business” video ]</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. BUILT DIFFERENTLY (sm-module--built-differently) -->
-    <section class="frame built grid-dots" data-nav="dark" style="--fh:730">
-      <div class="frame__canvas">
-        <h2 class="t-h2 built__title" id="builtTitle">Built differently from the beginning.</h2>
-        <ul class="pillars">
-            <li class="pillar"><i class="pillar__dot" aria-hidden="true"></i><h3 class="pillar__title">Relationships</h3><p class="pillar__text">Experienced people who know their customers and their markets.</p></li>
-            <li class="pillar"><i class="pillar__dot" aria-hidden="true"></i><h3 class="pillar__title">Intelligence</h3><p class="pillar__text">Market insight that helps customers anticipate change and make better decisions.</p></li>
-            <li class="pillar"><i class="pillar__dot" aria-hidden="true"></i><h3 class="pillar__title">Quality</h3><p class="pillar__text">Global testing infrastructure and rigorous quality controls that protect every transaction.</p></li>
-            <li class="pillar"><i class="pillar__dot" aria-hidden="true"></i><h3 class="pillar__title">Global Reach</h3><p class="pillar__text">Teams and operational capabilities across the world’s major electronics markets.</p></li>
-            <li class="pillar"><i class="pillar__dot" aria-hidden="true"></i><h3 class="pillar__title">Stability</h3><p class="pillar__text">Privately held, financially strong, and built to make decisions for the long term.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 5. TIMELINE (sm-module--timeline) as a depth slider — pinned; scroll or
-         drag rolls the photo stack through 3D depth, the year rolls like an
-         odometer, the index on the right jumps to any year -->
-    <section class="scene dp grid-dots" id="timeline" data-nav="dark" aria-roledescription="carousel" aria-label="Smith timeline">
+    <!-- =====================================================
+         1. HERO + TIMELINE (sm-module--hero, 2994:12561)
+         Pinned: scroll or drag rolls the photo drum through the
+         years, the year rolls like an odometer, the index on the
+         right and the arrows jump to any year.
+         ===================================================== -->
+    <section class="scene dp" id="top" data-nav="dark" aria-roledescription="carousel" aria-label="Smith timeline">
       <div class="canvas">
-        <h2 class="dp__title" id="tlTitle">Four decades of seeing what’s next.</h2>
+        <h1 class="dp__title" id="heroTitle">Built over four decades.<br />Still moving forward.</h1>
         <div class="dp__info">
-          <p class="dp__year odo" id="dpYear" aria-hidden="true"><span class="odo__col" data-d="1"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col" data-d="9"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col" data-d="8"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col" data-d="4"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></p>
+          <p class="dp__year odo" id="dpYear" aria-hidden="true"><span class="odo__col"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__col"><span class="odo__strip"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></p>
           <p class="dp__text" id="dpText" aria-live="polite">Smith is founded in Houston by the Ackerley family.</p>
           <div class="dp__controls">
             <button type="button" class="dp__btn dp__btn--prev" id="tlPrev" aria-label="Previous year" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
@@ -160,95 +104,162 @@
         </div>
         <div class="dp__stage" id="dpStage">
           <ol class="dp__stack" id="dpStack">
-            <li class="dp-slide" data-i="0"><img src="../../assets/img/about/1984.jpg" alt="Smith in 1984" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="1"><img src="../../assets/img/about/1997.jpg" alt="Smith in 1997" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="2"><img src="../../assets/img/about/1999.jpg" alt="Smith in 1999" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="3"><img src="../../assets/img/about/2002.jpg" alt="Smith in 2002" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="4"><img src="../../assets/img/about/2005.jpg" alt="Smith in 2005" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="5"><img src="../../assets/img/about/2011.jpg" alt="Smith in 2011" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="6"><img src="../../assets/img/about/2014.jpg" alt="Smith in 2014" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="7"><img src="../../assets/img/about/2017.jpg" alt="Smith in 2017" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="8"><img src="../../assets/img/about/2022.jpg" alt="Smith in 2022" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="9"><img src="../../assets/img/about/2023.jpg" alt="Smith in 2023" loading="lazy" draggable="false" /></li>
-            <li class="dp-slide" data-i="10"><img src="../../assets/img/about/2025.jpg" alt="Smith in 2025" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/1984.jpg" alt="Smith in 1984" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/1997.jpg" alt="Smith in 1997" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/1999.jpg" alt="Smith in 1999" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2002.jpg" alt="Smith in 2002" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2005.jpg" alt="Smith in 2005" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2011.jpg" alt="Smith in 2011" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2014.jpg" alt="Smith in 2014" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2017.jpg" alt="Smith in 2017" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2022.jpg" alt="Smith in 2022" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2023.jpg" alt="Smith in 2023" loading="lazy" draggable="false" /></li>
+            <li class="dp-slide"><img src="../../assets/img/about/2025.jpg" alt="Smith in 2025" loading="lazy" draggable="false" /></li>
           </ol>
         </div>
         <nav class="dp-index" aria-label="Timeline years">
           <ol>
-            <li class="dp-index__item is-active"><button type="button" data-i="0" aria-label="Go to 1984"><i></i>1984</button></li>
-            <li class="dp-index__item"><button type="button" data-i="1" aria-label="Go to 1997"><i></i>1997</button></li>
-            <li class="dp-index__item"><button type="button" data-i="2" aria-label="Go to 1999"><i></i>1999</button></li>
-            <li class="dp-index__item"><button type="button" data-i="3" aria-label="Go to 2002"><i></i>2002</button></li>
-            <li class="dp-index__item"><button type="button" data-i="4" aria-label="Go to 2005"><i></i>2005</button></li>
-            <li class="dp-index__item"><button type="button" data-i="5" aria-label="Go to 2011"><i></i>2011</button></li>
-            <li class="dp-index__item"><button type="button" data-i="6" aria-label="Go to 2014"><i></i>2014</button></li>
-            <li class="dp-index__item"><button type="button" data-i="7" aria-label="Go to 2017"><i></i>2017</button></li>
-            <li class="dp-index__item"><button type="button" data-i="8" aria-label="Go to 2022"><i></i>2022</button></li>
-            <li class="dp-index__item"><button type="button" data-i="9" aria-label="Go to 2023"><i></i>2023</button></li>
-            <li class="dp-index__item"><button type="button" data-i="10" aria-label="Go to 2025"><i></i>2025</button></li>
+            <li class="dp-index__item is-active"><button type="button" aria-label="Go to 1984"><i></i>1984</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 1997"><i></i>1997</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 1999"><i></i>1999</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2002"><i></i>2002</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2005"><i></i>2005</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2011"><i></i>2011</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2014"><i></i>2014</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2017"><i></i>2017</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2022"><i></i>2022</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2023"><i></i>2023</button></li>
+            <li class="dp-index__item"><button type="button" aria-label="Go to 2025"><i></i>2025</button></li>
           </ol>
         </nav>
-        <div hidden><template data-i="0">Smith is founded in Houston by the Ackerley family.</template><template data-i="1">Smith opens a sales and distribution hub in Hong Kong.</template><template data-i="2">Smith opens a sales and distribution hub in Amsterdam.</template><template data-i="3">Smith earns ISO 9001 certification.</template><template data-i="4">Smith’s sales exceed $500 million.</template><template data-i="5">Smith completes a green renovation of its Houston headquarters.</template><template data-i="6">A new 57,000 sq. ft. Houston operational hub extends service capabilities.</template><template data-i="7">Smith’s sales exceed $1 billion.</template><template data-i="8">Smith’s sales exceed $4 billion.</template><template data-i="9">Smith opens its fifth distribution hub, in Singapore.</template><template data-i="10">With 800 employees worldwide, Smith is the leading independent distributor of electronic components.</template></div>
+        <div hidden><template>Smith is founded in Houston by the Ackerley family.</template><template>Smith opens a sales and distribution hub in Hong Kong.</template><template>Smith opens a sales and distribution hub in Amsterdam.</template><template>Smith earns ISO 9001 certification.</template><template>Smith’s sales exceed $500 million.</template><template>Smith completes a green renovation of its Houston headquarters.</template><template>A new 57,000 sq. ft. Houston operational hub extends service capabilities.</template><template>Smith’s sales exceed $1 billion.</template><template>Smith’s sales exceed $4 billion.</template><template>Smith opens its fifth distribution hub, in Singapore.</template><template>With 800 employees worldwide, Smith is the leading independent distributor of electronic components.</template></div>
       </div>
     </section>
 
-    <!-- 6. FRANCHISES (sm-module--franchises) -->
-    <section class="frame franchises" data-nav="light" style="--fh:566">
+    <!-- =====================================================
+         2. SMITH AT A GLANCE (sm-module--global-reach, 3001:13951)
+         ===================================================== -->
+    <section class="frame glance" data-nav="dark" style="--fh:666">
+      <div class="frame__canvas">
+        <h2 class="t-h2 glance__title" id="glanceTitle">Smith at a Glance</h2>
+        <ul class="glance__stats">
+          <li class="stat"><p class="stat__value" data-count="800" data-pre="" data-post="+">800<b>+</b></p><p class="stat__label">Employees</p></li>
+          <li class="stat"><p class="stat__value" data-count="3.4" data-pre="$" data-post="B"><b>$</b>3.4B</p><p class="stat__label">2025 Sales</p></li>
+          <li class="stat"><p class="stat__value" data-count="16" data-pre="$" data-post="B"><b>$</b>16B</p><p class="stat__label">Historic Sales since 2021</p></li>
+          <li class="stat"><p class="stat__value" data-count="11" data-pre="#" data-post=""><b>#</b>11</p><p class="stat__label">Houston Business Journal Fastest-Growing Company Award 2026</p></li>
+        </ul>
+        <a href="#" class="link glance__link">Download Fact Sheet <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4 6.5l4 4 4-4M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. BUILT DIFFERENTLY (3001:14938) — pinned; the strip of
+         five pillars scrolls sideways under the title
+         ===================================================== -->
+    <section class="frame proven" id="advantage" data-nav="dark" style="--fh:1088">
+      <div class="frame__canvas">
+        <h2 class="proven__title" id="builtTitle">Built differently from the beginning</h2>
+        <div class="proven__track" id="provenTrack">
+          <article class="pcol">
+            <div class="pcol__entry"><h3 class="pcol__title">Relationships</h3><p class="pcol__text">Experienced people who know their customers and their markets.</p></div>
+            <figure class="pcol__photo"><img src="../../assets/img/about-v2/relationships-2.jpg" alt="Two Smith colleagues in conversation at a meeting table" loading="lazy" /></figure>
+          </article>
+          <article class="pcol pcol--card">
+            <img class="pcol__dots" src="../../assets/img/about-v2/intelligence-dots.jpg" alt="" loading="lazy" />
+            <div class="pcol__entry pcol__entry--bottom"><h3 class="pcol__title">Intelligence</h3><p class="pcol__text">Market insight that helps customers anticipate change and make better decisions.</p></div>
+          </article>
+          <article class="pcol">
+            <div class="pcol__entry"><h3 class="pcol__title">Quality</h3><p class="pcol__text">Global testing infrastructure and rigorous quality controls that protect every transaction</p></div>
+            <figure class="pcol__photo"><img src="../../assets/img/about-v2/quality-2.jpg" alt="A Smith technician testing components at a test fixture" loading="lazy" /></figure>
+          </article>
+          <article class="pcol pcol--card">
+            <img class="pcol__dots pcol__dots--globe" src="../../assets/img/about-v2/globe-dots.jpg" alt="" loading="lazy" />
+            <div class="pcol__entry pcol__entry--bottom"><h3 class="pcol__title">Global Reach</h3><p class="pcol__text">Teams and operational capabilities across the world’s major electronics markets.</p></div>
+          </article>
+          <article class="pcol">
+            <div class="pcol__entry"><h3 class="pcol__title">Stability</h3><p class="pcol__text">Privately held, financially strong, and built to make decisions for the long term.</p></div>
+            <figure class="pcol__photo"><img src="../../assets/img/about-v2/stability-2.jpg" alt="Two Smith colleagues talking in the office" loading="lazy" /></figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. FRANCHISES (sm-module--franchises, 2994:12757)
+         ===================================================== -->
+    <section class="frame franchises" data-nav="dark" style="--fh:622">
       <div class="frame__canvas">
         <h2 class="t-h2 franchises__title" id="franTitle">Global sourcing backed by trusted franchises</h2>
-        <ul class="logo-grid">
-            <li class="logo-tile"><img src="../../assets/img/about/logos/american-opto-plus.png" alt="American Opto Plus" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/au-optronics.png" alt="AU Optronics" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/cal-chip.png" alt="Cal-Chip Electronics" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/harvatek.png" alt="Harvatek" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/holy-stone.png" alt="Holy Stone International" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/super-micro.svg" alt="Super Micro Computer" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/taica.png" alt="Taica" loading="lazy" /></li>
-            <li class="logo-tile"><img src="../../assets/img/about/logos/viking.png" alt="Viking Tech America" loading="lazy" /></li>
+        <ul class="logo-belt">
+          <li><img src="../../assets/img/about-v2/logos/american-opto-plus.png" alt="American Opto Plus" style="width:119px;height:36px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/au-optronics.png" alt="AU Optronics" style="width:111px;height:39px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/cal-chip.png" alt="Cal-Chip Electronics" style="width:137px;height:31px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/harvatek.png" alt="Harvatek" style="width:150px;height:19px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/viking.png" alt="Viking Tech America" style="width:147px;height:29px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/holy-stone.png" alt="Holy Stone International" style="width:103px;height:42px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/super-micro.svg" alt="Super Micro Computer" style="width:75px;height:40px" /></li>
+          <li><img src="../../assets/img/about-v2/logos/taica.png" alt="Taica" style="width:143px;height:30px" /></li>
         </ul>
       </div>
     </section>
 
-    <!-- 7. RECOGNITION (sm-module--recognition) -->
-    <section class="frame recog grid-dots" data-nav="dark" style="--fh:510">
+    <!-- =====================================================
+         5. RECOGNITION (sm-module--about, 3001:14556) — the award
+         cards hang off routes that draw themselves in
+         ===================================================== -->
+    <section class="frame recog" data-nav="light" style="--fh:900">
       <div class="frame__canvas">
-        <h2 class="t-h2 recog__title" id="recogTitle">Recognized across the industry.</h2>
-        <a href="#" class="link link--on-dark recog__all">View All Awards &amp; Recognition <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <svg class="recog__lines" viewBox="0 0 1440 900" aria-hidden="true">
+          <g transform="translate(573 0)">
+            <path class="recog__route" d="M697.746 -421L697.746 -279.416C697.746 -250.694 682.423 -224.153 657.549 -209.792C651.464 -206.279 644.946 -203.579 638.159 -201.761L591.746 -189.324C562.559 -181.504 542.281 -155.031 542.332 -124.815L542.898 211.566C542.949 241.804 563.277 268.249 592.485 276.076L649.121 291.251C678.238 299.053 698.485 325.439 698.485 355.583L698.485 1349"/>
+            <path class="recog__route" d="M542.3 -15L542.3 140.99C542.3 168.529 528.358 194.195 505.257 209.185C498.812 213.367 491.806 216.615 484.448 218.83L441.89 231.647C414.062 240.027 395.03 265.674 395.073 294.737L395.626 664.03C395.67 693.111 414.744 718.735 442.589 727.12L496.24 743.277C524 751.636 543 777.202 543 806.193L543 1543"/>
+            <path class="recog__route" d="M115.533 1169L115.533 1011.17C115.533 991.894 107.465 973.499 93.2861 960.442C87.5175 955.13 80.8851 950.842 73.6743 947.76L49.0447 937.235C30.2159 929.188 18.0101 910.677 18.0317 890.201L18.4238 518.688C18.4454 498.204 30.672 479.704 49.508 471.655L85.0331 456.473C103.814 448.447 115.996 429.993 115.996 409.569L115.996 -295"/>
+            <rect class="recog__node" x="394.973" y="321" width="24" height="24" transform="rotate(45 394.973 321)" fill="#D53B2D"/>
+            <rect class="recog__node" x="16.9688" y="744" width="24" height="24" transform="rotate(45 16.9688 744)" fill="#2C8BFF"/>
+          </g>
+          <circle class="recog__node" cx="689" cy="372" r="12" fill="#D53B2D"/>
+          <circle class="recog__node" cx="1115" cy="66" r="12" fill="#2C8BFF"/>
+        </svg>
+        <div class="recog__intro">
+          <h2 class="t-h2 recog__title" id="recogTitle">Recognized across the industry</h2>
+          <a href="#" class="link recog__all">View All Awards &amp; Recognition <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
         <ul class="awards">
-            <li class="award"><img class="award__icon" src="../../assets/img/about/icon-sun.svg" width="48" height="48" alt="" /><h3 class="award__title">#1 Independent Distributor</h3><p class="award__meta">Electronics Sourcing North America</p></li>
-            <li class="award"><img class="award__icon" src="../../assets/img/about/icon-flower.svg" width="48" height="48" alt="" /><h3 class="award__title">22× Top-Ranked Independent Distributor</h3><p class="award__meta">Supply Chain Connect, since 2000</p></li>
-            <li class="award"><img class="award__icon" src="../../assets/img/about/icon-radar.svg" width="48" height="48" alt="" /><h3 class="award__title">#8 Top International Electronic Distributor</h3><p class="award__meta">ESM China, 2022</p></li>
-            <li class="award"><img class="award__icon" src="../../assets/img/about/icon-hub.svg" width="48" height="48" alt="" /><h3 class="award__title">Best Company Culture</h3><p class="award__meta">Comparably, 2022</p></li>
+          <li class="award" style="left:529px;top:78px"><img class="award__icon" src="../../assets/img/about/icon-sun.svg" width="48" height="48" alt="" /><h3 class="award__title">#1 Independent Distributor</h3><p class="award__meta">Electronics Sourcing North America</p></li>
+          <li class="award" style="left:720px;top:414px"><img class="award__icon" src="../../assets/img/about/icon-radar.svg" width="48" height="48" alt="" /><h3 class="award__title">#8 Top International Electronic Distributor</h3><p class="award__meta">ESM China, 2022</p></li>
+          <li class="award" style="left:1085px;top:312px"><img class="award__icon" src="../../assets/img/about/icon-flower.svg" width="48" height="48" alt="" /><h3 class="award__title">22× Top-Ranked Independent Distributor</h3><p class="award__meta">Supply Chain Connect, since 2000</p></li>
+          <li class="award" style="left:1042px;top:724px"><img class="award__icon" src="../../assets/img/about/icon-hub.svg" width="48" height="48" alt="" /><h3 class="award__title">Best Company Culture</h3><p class="award__meta">Comparably, 2022</p></li>
         </ul>
       </div>
     </section>
 
-    <!-- 8. EXPERIENCE + EXPLORE (sm-module--experience) -->
+    <!-- =====================================================
+         6. EXPERIENCE + EXPLORE (sm-module--experience, 3008:4833)
+         ===================================================== -->
     <section class="frame exp" data-nav="light" style="--fh:900">
       <div class="frame__canvas">
-        <div class="exp__intro">
-          <h2 class="t-h2" id="expTitle">Experience matters most when you keep evolving.</h2>
-          <div class="exp__stat">
-            <p class="exp__num"><span id="expNum">40</span>+</p>
-            <p class="t-p1 exp__label">Years connecting the global electronics supply chain, since 1984.</p>
+        <div class="exp__card" data-nav="dark">
+          <div class="exp__media"><img src="../../assets/img/about-v2/experience-plate.jpg" alt="" loading="lazy" /></div>
+          <!-- the relay floats over the studio backdrop and turns with scroll (CSS 3D standing in for WebGL) -->
+          <div class="exp__stage" aria-hidden="true">
+            <span class="exp__shadow" id="expShadow"></span>
+            <div class="exp__part" id="expPart"><img src="../../assets/img/about-v2/experience-relay.png?v=2" alt="" loading="lazy" /></div>
           </div>
-        </div>
-        <div class="exp__content">
-          <p class="t-p1 exp__text">Smith’s next chapter builds on principles that have sustained the company for over 40 years: strong relationships, market expertise, and adaptability. Today, these strengths are enhanced by advanced technology and global infrastructure.</p>
+          <h2 class="t-h2 exp__title" id="expTitle">Get to know Smith</h2>
+          <p class="exp__sub">The people, places and commitments behind 40 years of keeping supply chains moving.</p>
           <div class="explore">
             <h3 class="explore__title">Explore Smith</h3>
             <ul class="explore__list">
-                <li><a href="#" class="xlink"><span class="xlink__title">Leadership</span><span class="xlink__text">Meet the people leading Smith</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                <li><a href="#" class="xlink"><span class="xlink__title">Locations</span><span class="xlink__text">Explore Smith’s global presence</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                <li><a href="#" class="xlink"><span class="xlink__title">Responsibility</span><span class="xlink__text">See Smith’s commitments and impact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                <li><a href="../../company/careers/" class="xlink"><span class="xlink__title">Careers</span><span class="xlink__text">Build your career at Smith</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                <li><a href="#" class="xlink"><span class="xlink__title">Newsroom</span><span class="xlink__text">Read company news and announcements</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#" class="xlink"><span class="xlink__title">Leadership</span><span class="xlink__text">Meet the people leading Smith</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#" class="xlink"><span class="xlink__title">Locations</span><span class="xlink__text">Explore Smith’s global presence</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#" class="xlink"><span class="xlink__title">Responsibility</span><span class="xlink__text">See Smith’s commitments and impact</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="../../company/careers/" class="xlink"><span class="xlink__title">Careers</span><span class="xlink__text">Build your career at Smith</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+              <li><a href="#" class="xlink"><span class="xlink__title">Newsroom</span><span class="xlink__text">Read company news and announcements</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-
     <!-- =====================================================
          FOOTER  (sm-footer)
          ===================================================== -->
@@ -336,7 +347,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/about.js?v=10"></script>
+  <script src="../../js/about-v2.js?v=11"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
