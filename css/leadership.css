@@ -1,0 +1,219 @@
+/* =========================================================
+   SMITH — Company / Leadership (Figma "About Us / Leadership", 3036:6467)
+   Hero → intro statement → founders ("121 Scroll" pinned panel)
+   → CEO quote (pinned unmask) → leadership team (tabs + cards)
+   → Request a Speaker. Header, footer, chat, buttons: style.css.
+   ========================================================= */
+
+.page-leadership { background: var(--navy); }
+
+.frame { position: relative; height: calc(var(--fh) * 1px * var(--sw, 1)); overflow: hidden; }
+.frame__canvas {
+  position: absolute; left: 0; top: 0;
+  width: 1440px; height: calc(var(--fh) * 1px);
+  transform: scale(var(--sw, 1)); transform-origin: 0 0;
+}
+.t-h2 { font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: -0.01em; }   /* sm/h2 */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.wd { display: inline-block; }
+.label { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* =========================================================
+   1. Hero
+   ========================================================= */
+.lhero { background: var(--navy); color: #fff; padding: 200px var(--gutter) 96px; }
+.lhero__title {
+  font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em;   /* sm/h1 */
+  max-width: 640px;
+}
+.lhero__line { display: block; }
+.lhero__ch { display: inline-block; will-change: transform; }
+.lhero__caret {
+  display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 10px;
+  background: var(--red); vertical-align: baseline;
+}
+
+/* =========================================================
+   2. Intro statement
+   ========================================================= */
+.lintro { background: var(--navy); color: #fff; padding: 96px var(--gutter); border-top: 1px solid rgba(255, 255, 255, .08); }
+.lintro__text { max-width: 1089px; font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: -0.01em; }
+
+/* =========================================================
+   3. Founders — "121 Scroll"
+   The section pins; inside a dark rounded panel the rows sit
+   on hairlines. Scroll moves the row list so the active row is
+   centred: its portrait grows to full size, its copy brightens,
+   and the neighbouring portraits peek in above and below.
+   ========================================================= */
+.founders {
+  --ph: max(460px, min(720px, calc(100vh - 290px)));   /* panel height */
+  --rowh: calc(var(--ph) * .72);                         /* a row leaves room for the neighbours to peek */
+  position: relative; background: var(--paper); color: var(--navy);
+  padding: 96px var(--gutter);
+  display: flex; flex-direction: column; gap: 48px;
+}
+.founders__title { max-width: 760px; }
+.founders__stage { position: relative; }
+.fpanel {
+  position: relative; overflow: hidden;
+  height: var(--ph);
+  border-radius: 24px; background: var(--navy); color: #fff;
+  clip-path: inset(0 round 24px);
+}
+.fpanel__rows { list-style: none; position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+.frow {
+  height: var(--rowh);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 48px;
+  padding: 0 48px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.frow:first-child { border-top-color: transparent; }
+.frow__head { display: flex; align-items: baseline; gap: 12px; align-self: center; }
+.frow__num { font-weight: 500; font-size: 32px; line-height: 40px; color: rgba(255, 255, 255, .4); font-variant-numeric: tabular-nums; }
+.frow__name { font-weight: 400; font-size: 32px; line-height: 40px; }   /* sm/h4 */
+.frow__media {
+  height: calc(var(--rowh) - 72px); aspect-ratio: 4 / 5;
+  border-radius: 16px; overflow: hidden; background: #2a3a48;
+  will-change: transform;
+}
+.frow__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frow__body { max-width: 340px; justify-self: end; display: flex; flex-direction: column; gap: 16px; }
+.frow__label { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
+.frow__text { font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .8); }
+.frow__link { font-size: 16px; }
+.frow__head, .frow__body { will-change: opacity; }
+
+.fpanel__progress {
+  position: absolute; right: 20px; top: 50%; width: 2px; height: 96px; margin-top: -48px;
+  background: rgba(255, 255, 255, .16); border-radius: 2px; overflow: hidden;
+}
+.fpanel__progress i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--red); transform-origin: 0 0; transform: scaleY(0); }
+
+/* =========================================================
+   4. CEO spotlight
+   ========================================================= */
+.ceo { background: var(--navy); color: #fff; padding: 96px var(--gutter); }
+.ceo__inner { max-width: 1344px; margin: 0 auto; display: flex; align-items: center; gap: 96px; }
+.ceo__media {
+  flex: 0 0 auto; width: min(480px, 36vw); aspect-ratio: 480 / 560;
+  border-radius: 24px; overflow: hidden; background: #2a3a48;
+}
+.ceo__media img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.ceo__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.ceo__icon { width: 48px; height: 36px; }
+.ceo__quote { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; }   /* sm/h3 */
+.ceo__by { display: flex; flex-direction: column; gap: 4px; }
+.ceo__name { font-style: normal; font-weight: 500; font-size: 24px; line-height: 30px; }   /* sm/h5 */
+.ceo__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+
+/* =========================================================
+   5. Leadership team — tabs + sm-leader-card
+   ========================================================= */
+.team { background: var(--paper); color: var(--navy); padding: 96px var(--gutter); }
+.team__title { max-width: 1344px; margin: 0 auto; }
+.team__tabs { max-width: 1344px; margin: 32px auto 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+.team__tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 12px 4px; border-radius: 999px;
+  font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(0, 37, 62, .7);
+  transition: color .25s, background-color .35s, padding .35s;
+}
+.team__tab::before {
+  content: ""; width: 0; height: 8px; border-radius: 2px; background: var(--red);
+  margin-right: -8px; transition: width .35s, margin .35s;
+}
+.team__tab:hover { color: var(--navy); }
+.team__tab[aria-selected="true"] { background: #fff; color: var(--navy); padding: 12px 16px; }
+.team__tab[aria-selected="true"]::before { width: 8px; margin-right: 0; }
+.team__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.team__grid {
+  max-width: 1344px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+}
+.lcard {
+  position: relative; display: flex; align-items: center; gap: 24px;
+  min-height: 192px; padding: 32px; border-radius: 16px;
+  background: #fff; color: var(--navy);
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s;
+}
+.lcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(0, 37, 62, .45); }
+.lcard:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.lcard__portrait { position: relative; flex: none; width: 128px; height: 128px; border-radius: 50%; border: 1px solid var(--grey); display: grid; place-items: center; transition: border-color .35s; }
+.lcard__media { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; background: #d9d8d0; }
+.lcard__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; filter: grayscale(1); transform: scale(1.02); transition: filter .5s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.lcard__node { position: absolute; right: 10px; top: 10px; width: 10px; height: 10px; border-radius: 2px; background: var(--blue); transform: rotate(45deg); transition: background-color .35s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.lcard__meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.lcard__name { font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
+.lcard__role { color: rgba(0, 37, 62, .7); }
+.lcard__arrow { flex: none; width: 28px; height: 28px; display: grid; place-items: center; color: var(--red); transition: transform .3s; }
+.lcard__arrow svg { width: 20px; height: 20px; }
+.lcard:hover .lcard__portrait, .lcard:focus-visible .lcard__portrait { border-color: var(--red); }
+.lcard:hover .lcard__media img, .lcard:focus-visible .lcard__media img { filter: grayscale(0); transform: scale(1.08); }
+.lcard:hover .lcard__node, .lcard:focus-visible .lcard__node { background: var(--red); transform: rotate(225deg); }
+.lcard:hover .lcard__arrow { transform: translateX(4px); }
+
+/* =========================================================
+   6. Conversion — Request a Speaker
+   ========================================================= */
+.lspk { background: var(--navy); color: #fff; }
+.lspk__img { position: absolute; left: 0; top: -60px; width: 1440px; height: 720px; max-width: none; object-fit: cover; will-change: transform; }
+.lspk .frame__canvas::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .5); z-index: 1; }   /* overlay/image */
+.lspk__title, .lspk__row { z-index: 2; }
+.lspk__title { position: absolute; left: 56px; top: 64px; width: 658px; }
+.lspk__row { position: absolute; left: 56px; top: 420px; display: flex; align-items: stretch; gap: 16px; }
+.board-dots--red i { background: var(--red); }
+.lspk__card {
+  width: 564px; height: 100px; flex: none;
+  display: flex; align-items: center; gap: 24px; padding: 24px;
+  border-radius: 16px; background: rgba(0, 0, 0, .5); color: #fff;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.lspk__card p { flex: 1; font-weight: 500; font-size: 20px; line-height: 26px; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1180px) {
+  .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ceo__inner { gap: 56px; }
+  .ceo__quote { font-size: 32px; line-height: 40px; }
+  .frow { gap: 32px; padding: 0 32px; }
+  .frow__name, .frow__num { font-size: 26px; line-height: 32px; }
+}
+@media (max-width: 900px) {
+  .lhero { padding: 140px 20px 64px; }
+  .lhero__title { font-size: 40px; line-height: 46px; }
+  .lintro, .founders, .ceo, .team { padding: 64px 20px; }
+  .lintro__text, .t-h2 { font-size: 32px; line-height: 38px; }
+  .founders { gap: 32px; }
+  /* no pin on small screens: the rows simply stack */
+  .fpanel { height: auto; min-height: 0; }
+  .fpanel__rows { position: static; transform: none !important; }
+  .frow { height: auto; grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; }
+  .frow__media { height: auto; width: 100%; max-width: 360px; transform: none !important; }
+  .frow__head, .frow__body { opacity: 1 !important; }
+  .frow__body { justify-self: start; max-width: none; }
+  .fpanel__progress { display: none; }
+  .ceo__inner { flex-direction: column; align-items: stretch; gap: 32px; }
+  .ceo__media { width: 100%; max-width: 420px; }
+  .ceo__quote { font-size: 26px; line-height: 32px; }
+  .team__grid { grid-template-columns: 1fr; }
+  .team__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 24px -20px 32px; padding: 0 20px; gap: 20px; }
+  .team__tabs::-webkit-scrollbar { display: none; }
+  .team__tab { flex: none; }
+  .lspk { height: auto; }
+  .lspk .frame__canvas { position: relative; width: auto; height: auto; transform: none; padding: 64px 20px; display: flex; flex-direction: column; gap: 160px; }
+  .lspk__img { left: 0; top: 0; width: 100%; height: 100%; }
+  .lspk__title, .lspk__row { position: relative; left: auto; top: auto; width: auto; }
+  .lspk__row .board-dots { display: none; }
+  .lspk__card { width: 100%; height: auto; flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .lcard { padding: 20px; gap: 16px; min-height: 0; }
+  .lcard__portrait { width: 96px; height: 96px; }
+  .lcard__media { width: 84px; height: 84px; }
+  .lcard__node { right: 6px; top: 6px; }
+}
