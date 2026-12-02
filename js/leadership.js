@@ -262,7 +262,7 @@ function splitLines(el) {
     grid.innerHTML = LEADERS[group].map(([name, role]) => {
       const s = slug(name);
       return `<li><a class="lcard" href="https://smithweb.com/staff/${s}/" target="_blank" rel="noopener">
-        <span class="lcard__portrait"><span class="lcard__media"><img src="${IMG}${s}.jpg" alt="" loading="lazy" width="112" height="112" /></span><i class="lcard__node" aria-hidden="true"></i></span>
+        <span class="lcard__portrait"><span class="lcard__media"><img src="${IMG}${s}.jpg?v=2" alt="" loading="lazy" width="112" height="112" /></span><i class="lcard__node" aria-hidden="true"></i></span>
         <span class="lcard__meta"><span class="lcard__name">${name}</span><span class="lcard__role label">${role}</span></span>
         <span class="lcard__arrow">${arrow}</span></a></li>`;
     }).join('');
