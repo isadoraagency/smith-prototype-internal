@@ -84,8 +84,12 @@
 .ceo__icon { width: 48px; height: 36px; }
 .ceo__quote { max-width: 963px; font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; }   /* sm/h3 */
 .ceo__by { display: flex; align-items: center; gap: 24px; }
-.ceo__portrait { border-color: transparent; }
-.ceo__portrait .lcard__media img { filter: none; object-position: 50% 100%; }
+/* Figma sm-leader-card on the quote (3185:11891): no ring, square power-blue node
+   6.67px in from the top-right corner, portrait pre-cropped and graded in Figma */
+.ceo .ceo__portrait { border: 0; display: block; }
+.ceo .ceo__portrait .lcard__media { position: absolute; left: 8px; top: 8px; }
+.ceo .ceo__portrait .lcard__media img { filter: none; transform: none; object-position: 50% 50%; }
+.ceo .ceo__portrait .lcard__node { right: 6.67px; top: 6.67px; transform: none; transition: none; }
 .ceo__meta { display: flex; flex-direction: column; gap: 8px; }
 .ceo__name { font-style: normal; font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
 .ceo__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }

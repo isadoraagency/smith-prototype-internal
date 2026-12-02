@@ -244,7 +244,7 @@ function splitLines(el) {
   gsap.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#ceoQuote', start: 'top 78%', end: 'bottom 45%', scrub: true } });
   gsap.timeline({ scrollTrigger: { trigger: '#ceoBy', start: 'top 88%' } })
     .from('#ceoBy .lcard__portrait', { scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' })
-    .from('#ceoBy .lcard__node', { rotate: -180, scale: 0, duration: 0.6, ease: 'back.out(3)' }, '-=0.4')
+    .fromTo('#ceoBy .lcard__node', { rotate: -180, scale: 0 }, { rotate: 0, scale: 1, duration: 0.6, ease: 'back.out(3)' }, '-=0.4')
     .from('#ceoBy .ceo__meta > *', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.5');
 })();
 
