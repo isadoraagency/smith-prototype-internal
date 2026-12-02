@@ -251,17 +251,20 @@ function splitLines(el) {
 /* ---------------------------------------------------------
    7. Leadership team — tabs switch the group; the cards rise
       in with a short stagger. Every card links to the person's
-      profile on smithweb.com.
+      profile: in the prototype when built, else on smithweb.com.
    --------------------------------------------------------- */
 (() => {
   const grid = $('#teamGrid'), tabs = $$('.team__tab');
   const IMG = '../../assets/img/leadership/people/';
+  const PROFILES = ['mark-bollinger'];
   const slug = (n) => n.toLowerCase().replace(/,/g, '').replace(/\s+/g, '-');
   const arrow = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   function render(group, animate) {
     grid.innerHTML = LEADERS[group].map(([name, role]) => {
       const s = slug(name);
-      return `<li><a class="lcard" href="https://smithweb.com/staff/${s}/" target="_blank" rel="noopener">
+      const local = PROFILES.includes(s);   // profiles built in the prototype open in place
+      const href = local ? `${s}/` : `https://smithweb.com/staff/${s}/`;
+      return `<li><a class="lcard" href="${href}"${local ? '' : ' target="_blank" rel="noopener"'}>
         <span class="lcard__portrait"><span class="lcard__media"><img src="${IMG}${s}.jpg?v=2" alt="" loading="lazy" width="112" height="112" /></span><i class="lcard__node" aria-hidden="true"></i></span>
         <span class="lcard__meta"><span class="lcard__name">${name}</span><span class="lcard__role label">${role}</span></span>
         <span class="lcard__arrow">${arrow}</span></a></li>`;

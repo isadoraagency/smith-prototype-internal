@@ -1,0 +1,83 @@
+/* =========================================================
+   SMITH — Company / Leadership profile (Figma "About Us /
+   Leadership Profile", 3232:12283). Navy hero with portrait,
+   quote and bio → paper band with three aside cards.
+   Header, footer, chat, links: style.css.
+   ========================================================= */
+
+.page-profile { background: var(--navy); }
+
+/* =========================================================
+   1. Hero
+   ========================================================= */
+.phero { background: var(--navy); color: #fff; padding: 160px var(--gutter) 96px; display: flex; flex-direction: column; gap: 48px; }
+
+.pcrumb ol { list-style: none; display: flex; gap: 12px; font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
+.pcrumb li { display: flex; gap: 12px; color: #b9caeb; }
+.pcrumb li + li::before { content: "/"; }
+.pcrumb li:last-child a { color: #fff; }
+.pcrumb a { color: inherit; transition: color .2s; }
+.pcrumb a:hover { color: #fff; }
+
+.pprofile { display: flex; align-items: flex-start; gap: 96px; max-width: 1194px; }
+.pprofile__media { position: relative; flex: none; width: min(462px, 34vw); aspect-ratio: 462 / 534; border-radius: 24px; overflow: hidden; background: #d9d9d4; }
+.pprofile__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pprofile__social {
+  position: absolute; right: 24px; bottom: 24px;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--blue); color: #000; transition: background .2s, translate .2s;   /* transform is GSAP's */
+}
+.pprofile__social svg { width: 22px; height: 22px; }
+.pprofile__social:hover { background: #fff; translate: 0 -2px; }
+.pprofile__social:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.pprofile__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 64px; }
+.pquote { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.pquote__icon { width: 40px; height: 30px; }
+.pquote__text { font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; color: #fff; }   /* sm/h1 */
+
+.pbio { display: flex; flex-direction: column; gap: 24px; }
+.pbio__id { display: flex; flex-direction: column; gap: 12px; }
+.pbio__name { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; color: #fff; }   /* sm/h3 */
+.pbio__role { font-family: var(--mono); font-size: 14px; line-height: 20px; letter-spacing: .06em; text-transform: uppercase; color: #b9caeb; }   /* sm/label-lg */
+.pbio > p { font-size: 20px; line-height: 30px; color: #b9caeb; }   /* sm/p1 */
+
+/* =========================================================
+   2. Body — three aside cards
+   ========================================================= */
+.pbody { background: var(--paper); color: var(--navy); padding: 96px var(--gutter); display: flex; align-items: stretch; gap: 24px; }
+.pcard { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px; border-radius: 24px; background: #fff; }
+.pcard__title { font-weight: 500; font-size: 24px; line-height: 30px; }   /* sm/h5 */
+.pchips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.pchip { padding: 4px 8px; border: 1px solid #5d6276; border-radius: 999px; font-family: var(--mono); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.plist { list-style: none; width: 100%; }
+.plist > li { border-top: 1px solid var(--grey); }
+.plist__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 16px; line-height: 24px; color: var(--navy); }
+li.plist__row { border-top: 1px solid var(--grey); }
+.plist__row svg { flex: none; width: 16px; height: 16px; color: var(--red); transition: transform .3s; }
+a.plist__row span { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+a.plist__row:hover span { transform: translateX(6px); }
+a.plist__row:hover svg { transform: translateX(4px); }
+a.plist__row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.pcard__link { padding: 0 4px; }
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1180px) {
+  .pprofile { gap: 56px; }
+  .pquote__text { font-size: 44px; line-height: 50px; }
+  .pbody { flex-wrap: wrap; }
+  .pcard { flex: 1 1 calc(50% - 12px); }
+}
+@media (max-width: 900px) {
+  .phero { padding: 132px 20px 64px; gap: 32px; }
+  .pprofile { flex-direction: column; gap: 40px; }
+  .pprofile__media { width: 100%; max-width: 462px; }
+  .pprofile__copy { gap: 40px; }
+  .pquote__text { font-size: 32px; line-height: 40px; }
+  .pbio__name { font-size: 32px; line-height: 38px; }
+  .pbio > p { font-size: 18px; line-height: 27px; }
+  .pbody { padding: 64px 20px; flex-direction: column; gap: 16px; }
+  .pcard { flex: none; width: 100%; padding: 24px; }
+}
