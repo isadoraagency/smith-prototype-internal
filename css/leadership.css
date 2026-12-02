@@ -18,97 +18,79 @@
 .wd { display: inline-block; }
 .label { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
 
+/* ---------- pinned 1440 × 900 canvases (same system as Careers) ---------- */
+.scene { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+.canvas {
+  position: absolute; left: 50%; top: 50%;
+  width: 1440px; height: 900px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+}
+
 /* =========================================================
-   1. Hero
+   1. Hero → intro (sm-module--hero)
    ========================================================= */
-.lhero { background: var(--navy); color: #fff; padding: 200px var(--gutter) 96px; }
+.lhero { background: var(--navy); color: #fff; }
 .lhero__title {
+  position: absolute; left: 48px; top: 200px; width: 640px;
   font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em;   /* sm/h1 */
-  max-width: 640px;
 }
-.lhero__line { display: block; }
-.lhero__ch { display: inline-block; will-change: transform; }
-.lhero__caret {
-  display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 10px;
-  background: var(--red); vertical-align: baseline;
+.lhero__intro {
+  position: absolute; left: 48px; top: 96px; width: 1089px;
+  font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: -0.01em;   /* sm/h2 */
 }
+.js .lhero__title, .js .lhero__intro { visibility: hidden; }
+.lhero__circuit { position: absolute; left: -32px; top: 616px; width: 1464px; height: 131.941px; overflow: visible; }
+.lhero__line { fill: none; stroke: var(--cyan); stroke-width: 3; }
+.lhero__node { transform-box: fill-box; transform-origin: 50% 50%; transform: rotate(45deg); }
+.lhero__node--blue { fill: var(--blue); }
+.lhero__node--red { fill: var(--red); }
+.lhero__bubble { position: absolute; border-radius: 50%; overflow: hidden; background: #d6e5eb; will-change: transform; }
+.lhero__bubble img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.lhero__bubble--a { left: 77px; top: 483px; width: 275px; height: 275px; }
+.lhero__bubble--b { left: 760px; top: 450px; width: 112px; height: 112px; }
+.lhero__bubble--c { left: 1044px; top: 223px; width: 202px; height: 202px; }
+.lhero__bubble--d { left: 474px; top: 682px; width: 152px; height: 152px; }
 
 /* =========================================================
-   2. Intro statement
+   2. Founders — "121 Scroll" on navy
+   Every founder is one <li>: the name block sits left, the
+   profile right, the portrait in the centre column. Only the
+   founder in focus shows its text; js/leadership.js places and
+   sizes the portraits as the scroll moves.
    ========================================================= */
-.lintro { background: var(--navy); color: #fff; padding: 96px var(--gutter); border-top: 1px solid rgba(255, 255, 255, .08); }
-.lintro__text { max-width: 1089px; font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: -0.01em; }
+.lfound { background: var(--navy); color: #fff; }
+.lfound__title { position: absolute; left: 48px; top: 86px; width: 635px; }
+.lfound__list { list-style: none; }
+.lfound__head { position: absolute; left: 48px; top: 482px; width: 300px; display: flex; flex-direction: column; gap: 2px; }
+.lfound__name { font-weight: 400; font-size: 32px; line-height: 40px; }   /* sm/h4 */
+.lfound__role { font-size: 18px; line-height: 27px; }                     /* sm/p2 */
+.lfound__media {
+  position: absolute; left: 720px; top: 293px; width: 413px; height: 526px;
+  margin-left: -206.5px; border-radius: 24px; overflow: hidden; background: #2a3a48;
+  will-change: transform, width, height;
+}
+.lfound__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lfound__copy { position: absolute; left: 1007px; top: 427px; width: 340px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.lfound__bio { font-size: 20px; line-height: 30px; }   /* sm/p1 */
+.lfound__item:not(.is-active) .lfound__head,
+.lfound__item:not(.is-active) .lfound__copy { visibility: hidden; }
 
 /* =========================================================
-   3. Founders — "121 Scroll"
-   The section pins; inside a dark rounded panel the rows sit
-   on hairlines. Scroll moves the row list so the active row is
-   centred: its portrait grows to full size, its copy brightens,
-   and the neighbouring portraits peek in above and below.
-   ========================================================= */
-.founders {
-  --ph: max(460px, min(720px, calc(100vh - 290px)));   /* panel height */
-  --rowh: calc(var(--ph) * .72);                         /* a row leaves room for the neighbours to peek */
-  position: relative; background: var(--paper); color: var(--navy);
-  padding: 96px var(--gutter);
-  display: flex; flex-direction: column; gap: 48px;
-}
-.founders__title { max-width: 760px; }
-.founders__stage { position: relative; }
-.fpanel {
-  position: relative; overflow: hidden;
-  height: var(--ph);
-  border-radius: 24px; background: var(--navy); color: #fff;
-  clip-path: inset(0 round 24px);
-}
-.fpanel__rows { list-style: none; position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
-.frow {
-  height: var(--rowh);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 48px;
-  padding: 0 48px;
-  border-top: 1px solid rgba(255, 255, 255, .14);
-}
-.frow:first-child { border-top-color: transparent; }
-.frow__head { display: flex; align-items: baseline; gap: 12px; align-self: center; }
-.frow__num { font-weight: 500; font-size: 32px; line-height: 40px; color: rgba(255, 255, 255, .4); font-variant-numeric: tabular-nums; }
-.frow__name { font-weight: 400; font-size: 32px; line-height: 40px; }   /* sm/h4 */
-.frow__media {
-  height: calc(var(--rowh) - 72px); aspect-ratio: 4 / 5;
-  border-radius: 16px; overflow: hidden; background: #2a3a48;
-  will-change: transform;
-}
-.frow__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.frow__body { max-width: 340px; justify-self: end; display: flex; flex-direction: column; gap: 16px; }
-.frow__label { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .7); }
-.frow__text { font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .8); }
-.frow__link { font-size: 16px; }
-.frow__head, .frow__body { will-change: opacity; }
-
-.fpanel__progress {
-  position: absolute; right: 20px; top: 50%; width: 2px; height: 96px; margin-top: -48px;
-  background: rgba(255, 255, 255, .16); border-radius: 2px; overflow: hidden;
-}
-.fpanel__progress i { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--red); transform-origin: 0 0; transform: scaleY(0); }
-
-/* =========================================================
-   4. CEO spotlight
+   3. CEO spotlight
    ========================================================= */
 .ceo { background: var(--navy); color: #fff; padding: 96px var(--gutter); }
-.ceo__inner { max-width: 1344px; margin: 0 auto; display: flex; align-items: center; gap: 96px; }
-.ceo__media {
-  flex: 0 0 auto; width: min(480px, 36vw); aspect-ratio: 480 / 560;
-  border-radius: 24px; overflow: hidden; background: #2a3a48;
-}
-.ceo__media img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
-.ceo__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.ceo__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
 .ceo__icon { width: 48px; height: 36px; }
-.ceo__quote { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; }   /* sm/h3 */
-.ceo__by { display: flex; flex-direction: column; gap: 4px; }
-.ceo__name { font-style: normal; font-weight: 500; font-size: 24px; line-height: 30px; }   /* sm/h5 */
-.ceo__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--paper); }
+.ceo__quote { max-width: 963px; font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; }   /* sm/h3 */
+.ceo__by { display: flex; align-items: center; gap: 24px; }
+.ceo__portrait { border-color: transparent; }
+.ceo__portrait .lcard__media img { filter: none; object-position: 50% 100%; }
+.ceo__meta { display: flex; flex-direction: column; gap: 8px; }
+.ceo__name { font-style: normal; font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
+.ceo__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
 
 /* =========================================================
-   5. Leadership team — tabs + sm-leader-card
+   4. Leadership team — tabs + sm-leader-card
    ========================================================= */
 .team { background: var(--paper); color: var(--navy); padding: 96px var(--gutter); }
 .team__title { max-width: 1344px; margin: 0 auto; }
@@ -156,7 +138,7 @@
 .lcard:hover .lcard__arrow { transform: translateX(4px); }
 
 /* =========================================================
-   6. Conversion — Request a Speaker
+   5. Conversion — Request a Speaker
    ========================================================= */
 .lspk { background: var(--navy); color: #fff; }
 .lspk__img { position: absolute; left: 0; top: -60px; width: 1440px; height: 720px; max-width: none; object-fit: cover; will-change: transform; }
@@ -178,27 +160,31 @@
    ========================================================= */
 @media (max-width: 1180px) {
   .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ceo__inner { gap: 56px; }
   .ceo__quote { font-size: 32px; line-height: 40px; }
-  .frow { gap: 32px; padding: 0 32px; }
-  .frow__name, .frow__num { font-size: 26px; line-height: 32px; }
 }
+/* small screens: the pinned canvases become plain stacked sections */
 @media (max-width: 900px) {
-  .lhero { padding: 140px 20px 64px; }
+  .scene { height: auto; min-height: 0; overflow: visible; }
+  .canvas { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none; }
+  .lhero .canvas { padding: 140px 20px 64px; display: flex; flex-direction: column; gap: 32px; }
+  .lhero__title, .lhero__intro { position: static; width: auto; visibility: visible !important; }
   .lhero__title { font-size: 40px; line-height: 46px; }
-  .lintro, .founders, .ceo, .team { padding: 64px 20px; }
-  .lintro__text, .t-h2 { font-size: 32px; line-height: 38px; }
-  .founders { gap: 32px; }
-  /* no pin on small screens: the rows simply stack */
-  .fpanel { height: auto; min-height: 0; }
-  .fpanel__rows { position: static; transform: none !important; }
-  .frow { height: auto; grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; }
-  .frow__media { height: auto; width: 100%; max-width: 360px; transform: none !important; }
-  .frow__head, .frow__body { opacity: 1 !important; }
-  .frow__body { justify-self: start; max-width: none; }
-  .fpanel__progress { display: none; }
-  .ceo__inner { flex-direction: column; align-items: stretch; gap: 32px; }
-  .ceo__media { width: 100%; max-width: 420px; }
+  .lhero__intro { font-size: 26px; line-height: 32px; }
+  .lhero__circuit { display: none; }
+  .lhero .canvas::after { content: ""; display: block; height: 1px; background: rgba(255, 255, 255, .14); order: 1; }
+  .lhero__bubble { position: relative; left: auto; top: auto; order: 2; }
+  .lhero__bubble--a { width: 140px; height: 140px; }
+  .lhero__bubble--b, .lhero__bubble--c, .lhero__bubble--d { display: none; }
+  .lfound .canvas { padding: 64px 20px; display: flex; flex-direction: column; gap: 32px; }
+  .lfound__title { position: static; width: auto; }
+  .lfound__list { display: flex; flex-direction: column; gap: 48px; }
+  .lfound__item { display: flex; flex-direction: column; gap: 20px; }
+  .lfound__head, .lfound__copy, .lfound__media { position: static; width: auto; visibility: visible !important; opacity: 1 !important; }
+  .lfound__media { order: -1; margin: 0; width: 100% !important; max-width: 360px; height: auto !important; aspect-ratio: 413 / 526; transform: none !important; }
+  .lfound__bio { font-size: 18px; line-height: 27px; }
+  .t-h2 { font-size: 32px; line-height: 38px; }
+  .ceo, .team { padding: 64px 20px; }
+  .ceo__copy { gap: 28px; }
   .ceo__quote { font-size: 26px; line-height: 32px; }
   .team__grid { grid-template-columns: 1fr; }
   .team__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 24px -20px 32px; padding: 0 20px; gap: 20px; }

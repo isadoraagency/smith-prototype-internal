@@ -110,87 +110,91 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 const LEADERS = { "exec": [ [ "Mark Bollinger", "Chief Administrative Officer" ], [ "Art Figueroa", "Chief Operating Officer" ], [ "Mike Pursley", "Chief Trading Officer" ], [ "Kent Pang", "Chief Trading Officer" ], [ "Todd Burke", "Chief Commercial Officer" ], [ "Choon Byun", "Chairman, APAC" ], [ "Todd Snow", "Chief Procurement Officer" ], [ "Mike Mercado", "Chief Information Officer" ], [ "Thuy Tran", "Chief Risk Officer" ], [ "Denise Halaska", "Chief People Officer" ] ], "pres": [ [ "Jennifer Kabbara", "President of Innovation, Systems, and Development" ], [ "Minji Hong", "President, APAC" ], [ "Cleat Kimbrough", "President of Global Trading" ], [ "Renato Souza", "President of Global Business Development" ] ], "trade": [ [ "Ned Davenport", "Vice President of Sales" ], [ "James Sherwood", "Vice President of Sales" ], [ "Jessica Ruiz", "Vice President, Americas" ], [ "Mike Sutter", "Vice President, North America" ], [ "Janos Boszormenyi", "Vice President, EMEA" ], [ "Rocky Xu", "Vice President of Global Purchasing" ], [ "Edvina Esslinger", "Vice President of Purchasing, EMEA" ], [ "Sean Kim", "Vice President, APAC" ], [ "Gordon Qiu", "Vice President, China" ], [ "Lindsey Garland", "Vice President of Global Account Management" ], [ "Anthony Chilelli", "Vice President of Business Development, North America" ], [ "Juline Longo", "Vice President of Enterprise Programs" ], [ "Parker Deardorff", "Vice President of Data Center Services" ], [ "Kaitlin Pollara", "Vice President of Data Center Services" ], [ "Adam Jordan", "Vice President of Solar Services" ] ], "biz": [ [ "Terry Fu", "Senior Vice President of Operations and Quality, APAC" ], [ "Chris Dang", "Vice President of Global Quality Control and QMS" ], [ "Ray Castaneda", "Vice President of Operations and Quality, NA and EMEA" ], [ "Dale Bahn", "Vice President of Operations – Data Center Services" ], [ "Fadi Bunni", "Vice President – Head of Global Accounting" ], [ "Jessie Lam", "Vice President of Trading Administration" ], [ "Adrian Burke", "Vice President of Global Facilities" ], [ "Tony Chavez", "Vice President of Global Security" ], [ "Megan Pedigo", "Vice President of Global Supply Chain Assurance" ], [ "Don Dao", "Vice President of Global Trading Support" ], [ "Kishore Gottumukkala", "Vice President of IT Engineering" ], [ "Lisa Cairns, PhD", "Vice President of Sustainability and Learning & Development" ], [ "Charlene Birkhoff", "Vice President of Credit" ], [ "Connie Chung", "Vice President of Accounting, APAC" ] ] };
 
 /* ---------------------------------------------------------
-   4. Hero — each line rises letter by letter out of a mask,
-      then a red caret drops in after "forward."
+   4. Hero → intro. On load the title rises word by word, the
+      circuit draws itself, its nodes pop and the leader bubbles
+      pop on and bob. Scrolling pins the scene: the title lifts
+      out and the intro statement rises into its place.
    --------------------------------------------------------- */
 (() => {
-  const title = $('#heroTitle');
-  const chars = [];
-  $$('.lhero__line', title).forEach((line) => {
-    const words = line.textContent.trim().split(/\s+/);
-    line.textContent = '';
-    words.forEach((w, i) => {
-      const wm = document.createElement('span'); wm.className = 'wm';
-      [...w].forEach((c) => { const ch = document.createElement('span'); ch.className = 'lhero__ch'; ch.textContent = c; wm.appendChild(ch); chars.push(ch); });
-      line.appendChild(wm);
-      if (i < words.length - 1) line.appendChild(document.createTextNode(' '));
-    });
-  });
-  const caret = document.createElement('span'); caret.className = 'lhero__caret'; caret.setAttribute('aria-hidden', 'true');
-  $$('.lhero__line', title).pop().appendChild(caret);
-  if (reduceMotion) return;
+  const title = $('#heroTitle'), intro = $('#introText');
+  const tWords = splitWords(title, true), iWords = splitWords(intro, true);
+  gsap.set([title, intro], { visibility: 'visible' });
+  const line = prepLine($('.lhero__line'));
+  const bubbles = $$('.lhero__bubble');
+  if (reduceMotion) { gsap.set(line, DRAWN); gsap.set(intro, { autoAlpha: 0 }); return; }
+  gsap.set(iWords, { yPercent: 110 });
   gsap.timeline({ delay: 0.15 })
-    .from(chars, { yPercent: 110, rotate: 8, duration: 0.9, ease: 'expo.out', stagger: 0.022, transformOrigin: '0% 100%' })
-    .from(caret, { scale: 0, rotate: -90, duration: 0.6, ease: 'back.out(3)' }, '-=0.35')
-    .to(caret, { opacity: 0, repeat: 3, yoyo: true, duration: 0.35, ease: 'steps(1)' });
-  // the title drifts up and fades a little as the page leaves the hero
-  gsap.to(title, { yPercent: -18, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: '.lhero', start: 'top top', end: 'bottom top', scrub: true } });
+    .from(tWords, { yPercent: 110, duration: 1.1, stagger: 0.06, ease: 'expo.out' }, 0.05)
+    .to(line, { ...DRAWN, duration: 1.6, ease: 'power2.inOut' }, 0.3)
+    .from('.lhero__node', { scale: 0, rotation: 45, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.25, ease: 'back.out(2.6)' }, 0.9)
+    .from(bubbles, { scale: 0, autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'back.out(1.6)' }, 0.55);
+  // each bubble bobs on its own rhythm (on the inner image, so it never fights the scroll drift)
+  const bobs = bubbles.map((b, i) => ({ set: gsap.quickSetter(b.firstElementChild, 'y', 'px'), ph: i * 1.7, amp: 4 + i * 1.5 }));
+  gsap.ticker.add((t) => bobs.forEach((b) => b.set(Math.sin(t * 0.9 + b.ph) * b.amp)));
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 } });
+    tl.to(tWords, { yPercent: -110, duration: 0.3, stagger: 0.03, ease: 'power2.in' }, 0)
+      .to(iWords, { yPercent: 0, duration: 0.45, stagger: 0.02, ease: 'power3.out' }, 0.22)
+      // the bubbles swell a touch at their own depth and settle back where the intro frame has them
+      .fromTo(bubbles.map((b) => b.firstElementChild), { scale: 1 }, { scale: (i) => 1 + 0.06 * parseFloat(bubbles[i].dataset.depth), duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 0)
+      .to({}, { duration: 0.15 });
+    return () => gsap.set([...tWords, ...iWords], { clearProps: 'transform' }); gsap.set(bubbles.map((b) => b.firstElementChild), { scale: 1 });
+  });
+  mm.add('(max-width: 900px)', () => { gsap.set(iWords, { yPercent: 0 }); });
 })();
 
 /* ---------------------------------------------------------
-   5. Intro statement — lights up word by word
-   --------------------------------------------------------- */
-lightUp($('#introText'), 'top 80%', 'bottom 45%');
-
-/* ---------------------------------------------------------
-   6. Founders — "121 Scroll". The section pins; scroll moves
-      the row list so that row `pos` sits in the middle of the
-      panel. Each row reads its distance from the middle: the
-      centred portrait is full size and its copy bright, the
-      neighbours shrink, dim and peek in from the edges.
+   5. Founders — "121 Scroll". The scene pins; the portraits
+      form one centre column that scrolls up through a fixed
+      slot. The portrait in focus opens to 413 × 526, the others
+      wait at 288 × 367; portraits that have passed fade out.
+      The name (left) and profile (right) change with the focus.
    --------------------------------------------------------- */
 (() => {
-  const section = $('#founders'), panel = $('#fpanel'), list = $('#frows'), prog = $('#fprog');
-  const rows = $$('.frow', list);
-  const parts = rows.map((r) => ({ row: r, head: $('.frow__head', r), media: $('.frow__media', r), img: $('.frow__media img', r), body: $('.frow__body', r) }));
-  const bodyWords = rows.map((r) => splitWords($('.frow__text', r), true));
-  const n = rows.length;
+  const items = $$('.lfound__item');
+  const media = items.map((li) => $('.lfound__media', li));
+  const n = items.length;
+  const BIG = [413, 526], SMALL = [288, 367], GAP = 30;
+  const texts = items.map((li) => [$('.lfound__name', li), $('.lfound__role', li), $('.lfound__link', li)]);
+  const bioWords = items.map((li) => splitWords($('.lfound__bio', li), true));
   let active = 0;
 
   function layout(pos) {
-    const ph = panel.clientHeight, rh = rows[0].offsetHeight;
-    gsap.set(list, { y: ph / 2 - (pos + 0.5) * rh });
-    parts.forEach((p, i) => {
-      const d = Math.min(Math.abs(i - pos), 1);
-      gsap.set(p.media, { scale: 1 - 0.22 * d, opacity: 1 - 0.45 * d });
-      gsap.set(p.img, { scale: 1.12 - 0.12 * (1 - d), yPercent: (i - pos) * 8 });
-      gsap.set([p.head, p.body], { opacity: 1 - 0.75 * d });
+    const size = media.map((_, i) => { const d = Math.min(Math.abs(i - pos), 1); return [lerp(BIG[0], SMALL[0], d), lerp(BIG[1], SMALL[1], d)]; });
+    // top of each card if the column started at 0, then shift so card `pos` sits at the slot
+    const tops = []; let acc = 0;
+    size.forEach((s, i) => { tops[i] = acc; acc += s[1] + GAP; });
+    const k = Math.min(Math.floor(pos), n - 1), f = pos - k;
+    const shift = tops[k] + f * (size[k][1] + GAP);
+    media.forEach((m, i) => {
+      const d = i - pos;
+      gsap.set(m, { width: size[i][0], height: size[i][1], marginLeft: -size[i][0] / 2, y: tops[i] - shift, opacity: d < 0 ? Math.max(0, 1 + d * 1.4) : 1 });
     });
-    prog.style.transform = `scaleY(${n > 1 ? pos / (n - 1) : 1})`;
-    const next = Math.round(pos);
+    const next = clamp(Math.round(pos), 0, n - 1);
     if (next !== active) { active = next; enter(active); }
   }
   function enter(i) {
-    rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+    items.forEach((li, k) => li.classList.toggle('is-active', k === i));
     if (reduceMotion) return;
-    gsap.fromTo(bodyWords[i], { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: 'expo.out', stagger: 0.012, overwrite: true });
-    gsap.fromTo($('.frow__name', rows[i]), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: 'expo.out', overwrite: true });
+    const [name, role, link] = texts[i];
+    gsap.fromTo([name, role], { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'expo.out', overwrite: true });
+    gsap.fromTo(bioWords[i], { yPercent: 105 }, { yPercent: 0, duration: 0.7, stagger: 0.012, ease: 'expo.out', overwrite: true });
+    gsap.fromTo(link, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5, delay: 0.2, ease: 'power2.out', overwrite: true });
   }
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    // the panel opens out of a narrower card as it arrives
-    if (!reduceMotion) gsap.fromTo(panel, { clipPath: 'inset(6% 4% 6% 4% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none',
-      scrollTrigger: { trigger: section, start: 'top 85%', end: 'top top', scrub: true } });
     const st = ScrollTrigger.create({
-      trigger: section, start: 'top top', end: () => '+=' + window.innerHeight * 0.9 * Math.max(1, n - 1),
+      trigger: '#founders', start: 'top top', end: () => '+=' + window.innerHeight * 0.9 * Math.max(1, n - 1),
       pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: (self) => layout(self.progress * (n - 1)),
       onRefresh: (self) => layout(self.progress * (n - 1)),
     });
     layout(0);
-    // settle on the nearest row once scrolling stops (Lenis-aware, so it doesn't fight the smoothing)
-    // directional: a nudge of 12% past a row carries on to the next one
+    if (!reduceMotion) gsap.from('.lfound__title', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '#founders', start: 'top 70%' } });
+    // settle on the nearest founder once scrolling stops; a nudge of 12% carries on to the next
     let rest = 0;
     const settle = () => {
       if (reduceMotion || n < 2) return;
@@ -202,41 +206,29 @@ lightUp($('#introText'), 'top 80%', 'bottom 45%');
       if (Math.abs(window.scrollY - y) > 4) scrollToY(y);
     };
     ScrollTrigger.addEventListener('scrollEnd', settle);
-    // keyboard / click: focusing a row brings it to the middle
-    rows.forEach((r, i) => r.addEventListener('focusin', () => { if (i !== active) scrollToY(st.start + (st.end - st.start) * (n > 1 ? i / (n - 1) : 0)); }));
-    return () => { ScrollTrigger.removeEventListener('scrollEnd', settle); gsap.set([list, ...parts.flatMap((p) => [p.media, p.img, p.head, p.body])], { clearProps: 'all' }); };
+    items.forEach((li, i) => li.addEventListener('focusin', () => { if (i !== active) scrollToY(st.start + (st.end - st.start) * (n > 1 ? i / (n - 1) : 0)); }));
+    return () => { ScrollTrigger.removeEventListener('scrollEnd', settle); gsap.set(media, { clearProps: 'all' }); };
   });
 })();
 
 /* ---------------------------------------------------------
-   7. CEO quote — same family as the founders panel: the
-      section pins, the portrait unmasks from the bottom while
-      its photo settles, the quote mark tips in and the quote
-      lights up word by word; the name rises at the end.
+   6. CEO quote — the quote mark tips in, the quote lights up
+      word by word as it crosses the screen, then Nick's card
+      rises and its node spins in.
    --------------------------------------------------------- */
 (() => {
-  const media = $('#ceoMedia'), img = $('#ceoMedia img'), icon = $('#ceoIcon'), by = $('#ceoBy');
   const words = splitWords($('#ceoQuote'));
   if (reduceMotion) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#ceo', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, anticipatePin: 1 } });
-    tl.fromTo(media, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 0.35, ease: 'power2.out' }, 0)
-      .fromTo(img, { scale: 1.35, yPercent: 8 }, { scale: 1, yPercent: 0, duration: 0.5, ease: 'power2.out' }, 0)
-      .fromTo(icon, { scale: 0, rotate: -45, transformOrigin: '50% 50%' }, { scale: 1, rotate: 0, duration: 0.12, ease: 'back.out(2.5)' }, 0.12)
-      .fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.012, duration: 0.08, ease: 'none' }, 0.18)
-      .fromTo(by.children, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.1, ease: 'power2.out' }, '>-0.05')
-      .to({}, { duration: 0.15 });
-    return () => gsap.set([media, img, icon, words, ...by.children], { clearProps: 'all' });
-  });
-  mm.add('(max-width: 900px)', () => {
-    gsap.from(media, { clipPath: 'inset(100% 0% 0% 0% round 24px)', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: media, start: 'top 80%' } });
-    gsap.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#ceoQuote', start: 'top 80%', end: 'bottom 50%', scrub: true } });
-  });
+  gsap.from('#ceoIcon', { scale: 0, rotate: -45, duration: 0.7, ease: 'back.out(2.5)', scrollTrigger: { trigger: '#ceo', start: 'top 75%' } });
+  gsap.fromTo(words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#ceoQuote', start: 'top 78%', end: 'bottom 45%', scrub: true } });
+  gsap.timeline({ scrollTrigger: { trigger: '#ceoBy', start: 'top 88%' } })
+    .from('#ceoBy .lcard__portrait', { scale: 0.6, opacity: 0, duration: 0.8, ease: 'back.out(1.8)' })
+    .from('#ceoBy .lcard__node', { rotate: -180, scale: 0, duration: 0.6, ease: 'back.out(3)' }, '-=0.4')
+    .from('#ceoBy .ceo__meta > *', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.5');
 })();
 
 /* ---------------------------------------------------------
-   8. Leadership team — tabs switch the group; the cards rise
+   7. Leadership team — tabs switch the group; the cards rise
       in with a short stagger. Every card links to the person's
       profile on smithweb.com.
    --------------------------------------------------------- */
@@ -278,7 +270,7 @@ lightUp($('#introText'), 'top 80%', 'bottom 45%');
 })();
 
 /* ---------------------------------------------------------
-   9. Request a Speaker — the photo drifts; the button opens
+   8. Request a Speaker — the photo drifts; the button opens
       the chat
    --------------------------------------------------------- */
 (() => {

@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
-  <link rel="stylesheet" href="../../css/leadership.css?v=ded4bac3" />
+  <link rel="stylesheet" href="../../css/leadership.css?v=8f3737ca" />
 </head>
 <body class="page-leadership">
 
@@ -85,72 +85,78 @@
 
   <main id="main">
     <!-- =====================================================
-         1. HERO (3036:6468) — the title rises letter by letter,
-            line by line; a red caret settles after "forward."
+         1. HERO → INTRO (3185:11630 / 3185:11900)
+         One pinned 1440 × 900 scene: the title rises in, the circuit
+         draws itself and the leader bubbles pop on along it. On
+         scroll the title lifts away and the intro statement rises
+         into its place while the bubbles drift at their own pace.
          ===================================================== -->
-    <section class="lhero" id="top" data-nav="dark" aria-labelledby="heroTitle">
-      <h1 class="lhero__title" id="heroTitle"><span class="lhero__line">Leadership that moves</span> <span class="lhero__line">Smith forward.</span></h1>
-    </section>
-
-    <!-- =====================================================
-         2. INTRO (3185:5635) — lights up word by word on scroll
-         ===================================================== -->
-    <section class="lintro" data-nav="dark">
-      <p class="lintro__text" id="introText">Smith’s leaders blend decades of experience with entrepreneurial thinking since 1984. The executive team averages over 20 years of tenure.</p>
-    </section>
-
-    <!-- =====================================================
-         3. FOUNDERS (3036:6473) — "121 Scroll": a pinned dark
-            panel; each founder's row steps up through the centre,
-            the portrait strip slides with it and the neighbours
-            peek in above and below
-         ===================================================== -->
-    <section class="founders" id="founders" data-nav="light" aria-labelledby="foundersTitle">
-      <h2 class="founders__title t-h2" id="foundersTitle">More than 40 years of independent thinking.</h2>
-      <div class="founders__stage">
-        <div class="fpanel" id="fpanel">
-          <ol class="fpanel__rows" id="frows">
-            <li class="frow is-active" data-i="0">
-              <div class="frow__head"><span class="frow__num">1.</span><h3 class="frow__name">Robert Ackerley</h3></div>
-              <figure class="frow__media"><img src="../../assets/img/leadership/people/robert-ackerley.jpg" alt="Robert Ackerley" /></figure>
-              <div class="frow__body">
-                <p class="frow__label">Co-Founder &amp; Director</p>
-                <p class="frow__text">Bob’s passion for sustainability, technology, and developing homegrown IT solutions keeps Smith and his other enterprises always fresh, always growing.</p>
-                <a class="link link--inverse frow__link" href="https://smithweb.com/staff/robert-ackerley/" target="_blank" rel="noopener">View Profile<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-              </div>
-            </li>
-            <li class="frow" data-i="1">
-              <div class="frow__head"><span class="frow__num">2.</span><h3 class="frow__name">Leland Ackerley</h3></div>
-              <figure class="frow__media"><img src="../../assets/img/leadership/people/leland-ackerley.jpg" alt="Leland Ackerley" /></figure>
-              <div class="frow__body">
-                <p class="frow__label">Co-Founder &amp; Director</p>
-                <p class="frow__text">For Lee, it’s all about keeping people happy. Everything is constantly changing—except for Smith’s business relationships and integrity.</p>
-                <a class="link link--inverse frow__link" href="https://smithweb.com/staff/leland-ackerley/" target="_blank" rel="noopener">View Profile<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-              </div>
-            </li>
-          </ol>
-          <div class="fpanel__progress" aria-hidden="true"><i id="fprog"></i></div>
-        </div>
+    <section class="scene lhero" id="top" data-nav="dark" aria-labelledby="heroTitle">
+      <div class="canvas">
+        <h1 class="lhero__title" id="heroTitle">Leadership that moves Smith forward.</h1>
+        <p class="lhero__intro" id="introText">Smith’s leaders blend decades of experience with entrepreneurial thinking since 1984. The executive team averages over 20 years of tenure.</p>
+        <svg class="lhero__circuit" viewBox="0 0 1464 131.941" aria-hidden="true">
+          <g transform="translate(1464 0) scale(-1 1)">
+            <path class="lhero__line" d="M0 17.4633H157.831C177.106 17.4633 195.501 25.5307 208.558 39.71C213.87 45.4786 218.158 52.111 221.24 59.3218L231.765 83.9514C239.812 102.78 258.323 114.986 278.799 114.964L650.312 114.572C670.796 114.551 689.296 102.324 697.345 83.4881L712.527 47.963C720.553 29.1825 739.007 17 759.431 17H1464" />
+            <rect class="lhero__node lhero__node--blue" x="76.97" y="4.97" width="24" height="24" />
+            <rect class="lhero__node lhero__node--red" x="500.97" y="102.97" width="24" height="24" />
+          </g>
+        </svg>
+        <div class="lhero__bubble lhero__bubble--a" data-depth="1.4"><img src="../../assets/img/leadership/hero-p2.jpg" alt="" /></div>
+        <div class="lhero__bubble lhero__bubble--b" data-depth="0.6"><img src="../../assets/img/leadership/hero-p1.jpg" alt="" /></div>
+        <div class="lhero__bubble lhero__bubble--c" data-depth="1"><img src="../../assets/img/leadership/hero-p3.jpg" alt="" /></div>
+        <div class="lhero__bubble lhero__bubble--d" data-depth="0.8"><img src="../../assets/img/leadership/hero-p4.jpg" alt="" /></div>
       </div>
     </section>
 
     <!-- =====================================================
-         4. CEO SPOTLIGHT (3036:6494) — the portrait unmasks while
-            the quote lights up word by word
+         2. FOUNDERS (3185:11759) — "121 Scroll" on navy. The scene
+            pins; the portraits sit in one centre column and scroll
+            up through it: the portrait in focus opens to full size,
+            the next one waits smaller below, and the name (left)
+            and profile (right) change with it.
+         ===================================================== -->
+    <section class="scene lfound" id="founders" data-nav="dark" aria-labelledby="foundersTitle">
+      <div class="canvas">
+        <h2 class="lfound__title t-h2" id="foundersTitle">More than 40 years of independent thinking.</h2>
+        <ol class="lfound__list" id="flist">
+          <li class="lfound__item is-active">
+            <div class="lfound__head"><h3 class="lfound__name">Robert Ackerley</h3><p class="lfound__role">Co-Founder &amp; Director</p></div>
+            <figure class="lfound__media"><img src="../../assets/img/leadership/people/robert-ackerley.jpg" alt="Robert Ackerley" /></figure>
+            <div class="lfound__copy">
+              <p class="lfound__bio">Bob’s passion for sustainability, technology, and developing homegrown IT solutions keeps Smith and his other enterprises always fresh, always growing.</p>
+              <a class="link link--inverse lfound__link" href="https://smithweb.com/staff/robert-ackerley/" target="_blank" rel="noopener">View Profile<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+          </li>
+          <li class="lfound__item">
+            <div class="lfound__head"><h3 class="lfound__name">Leland Ackerley</h3><p class="lfound__role">Co-Founder &amp; Director</p></div>
+            <figure class="lfound__media"><img src="../../assets/img/leadership/people/leland-ackerley.jpg" alt="Leland Ackerley" /></figure>
+            <div class="lfound__copy">
+              <p class="lfound__bio">For Lee, it’s all about keeping people happy. Everything is constantly changing—except for Smith’s business relationships and integrity.</p>
+              <a class="link link--inverse lfound__link" href="https://smithweb.com/staff/leland-ackerley/" target="_blank" rel="noopener">View Profile<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. CEO SPOTLIGHT (3185:11866) — the quote mark tips in, the
+            quote lights up word by word, then Nick's card rises
          ===================================================== -->
     <section class="ceo" id="ceo" data-nav="dark" aria-label="A word from our CEO">
-      <div class="ceo__inner">
-        <figure class="ceo__media" id="ceoMedia"><img src="../../assets/img/leadership/people/nick-bedford.jpg" alt="Nick Bedford, Chief Executive Officer" /></figure>
-        <blockquote class="ceo__copy">
-          <img class="ceo__icon" id="ceoIcon" src="../../assets/img/leadership/icon-quote.svg" alt="" width="48" height="36" />
-          <p class="ceo__quote" id="ceoQuote">“Smith’s leadership stems from our ability to continually adapt to the everchanging needs of the technology industry. With a focus on service, integrity, and entrepreneurialism, we ensure our customers can rely on us for the market expertise, global reach, and framework for quality excellence that they’ve come to expect from Smith.”</p>
-          <footer class="ceo__by" id="ceoBy"><cite class="ceo__name">Nick Bedford</cite><span class="ceo__role">Chief Executive Officer</span></footer>
-        </blockquote>
-      </div>
+      <blockquote class="ceo__copy">
+        <img class="ceo__icon" id="ceoIcon" src="../../assets/img/leadership/icon-quote.svg" alt="" width="48" height="36" />
+        <p class="ceo__quote" id="ceoQuote">Smith’s leadership comes from adapting to the changing technology industry. With service, integrity, and entrepreneurialism, we provide customers with market expertise, global reach, and quality excellence they expect.”</p>
+        <footer class="ceo__by" id="ceoBy">
+          <span class="lcard__portrait ceo__portrait"><span class="lcard__media"><img src="../../assets/img/leadership/ceo-media.jpg" alt="Nick Bedford" width="112" height="112" /></span><i class="lcard__node" aria-hidden="true"></i></span>
+          <span class="ceo__meta"><cite class="ceo__name">Nick Bedford</cite><span class="ceo__role">Chief Executive Officer</span></span>
+        </footer>
+      </blockquote>
     </section>
 
     <!-- =====================================================
-         5. LEADERSHIP TEAM (3036:6505) — sm-tabs + sm-leader-card
+         4. LEADERSHIP TEAM (3036:6505) — sm-tabs + sm-leader-card
          ===================================================== -->
     <section class="team" id="team" data-nav="light" aria-labelledby="teamTitle">
       <h2 class="team__title t-h2" id="teamTitle">Meet the leadership team.</h2>
@@ -164,7 +170,7 @@
     </section>
 
     <!-- =====================================================
-         6. CONVERSION — Request a Speaker (3036:6586)
+         5. CONVERSION — Request a Speaker (3036:6586)
          ===================================================== -->
     <section class="frame lspk" id="contact" data-nav="dark" style="--fh:600">
       <div class="frame__canvas">
@@ -268,7 +274,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/leadership.js?v=c02f3f09"></script>
+  <script src="../../js/leadership.js?v=3121e304"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
