@@ -98,6 +98,19 @@
   font-size: 16px; line-height: 20px;
 }
 .sv-offices .tz-office time { margin-left: 4px; }
+/* three hubs, one ring each; the visitor's nearest office sits apart, after a rule */
+.sv-dial .tz__hours { stroke-width: 18; }
+.tz__lab { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; fill: #fff; dominant-baseline: middle; paint-order: stroke; stroke: var(--navy); stroke-width: 6px; }
+.sv-offices .tz-near {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 20px; margin-left: 8px;
+  border-left: 1px solid rgba(185, 202, 235, .35); font-size: 16px; line-height: 20px; color: #fff;
+}
+.sv-offices .tz-near[hidden] { display: none; }
+.tz-near em { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #b9caeb; margin-right: 4px; }
+.tz-near i { width: 8px; height: 8px; border-radius: 50%; background: var(--slate); }
+.tz-near.is-open i { background: var(--red); box-shadow: 0 0 0 4px rgba(213, 59, 45, .2); }
+.tz-near time { margin-left: 4px; font-family: var(--mono); font-size: 16px; letter-spacing: .04em; }
+@media (max-width: 720px) { .sv-offices .tz-near { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; } }
 .sv-clock__body {
   position: absolute; left: 50%; top: calc(332px * var(--sy, 1)); translate: -50% 0;
   display: flex; align-items: center; gap: 80px; width: max-content;

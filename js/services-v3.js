@@ -114,10 +114,44 @@ function clockState(d = new Date()) {
   });
   return { utcH, utc: `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`, desks };
 }
+// the visitor's nearest Smith office, picked from the browser's time zone (no IP
+// lookup): same zone first, then the closest UTC offset on the same continent.
+// ?tz=Europe/London previews another visitor. The live site can use the CDN's
+// country header instead.
+const SMITH_OFFICES = [
+  ['Houston', 'America/Chicago'], ['Austin', 'America/Chicago'], ['New York', 'America/New_York'], ['Tampa', 'America/New_York'],
+  ['Guadalajara', 'America/Mexico_City'], ['São Paulo', 'America/Sao_Paulo'],
+  ['Amsterdam', 'Europe/Amsterdam'], ['London', 'Europe/London'], ['Munich', 'Europe/Berlin'], ['Berlin', 'Europe/Berlin'], ['Cluj-Napoca', 'Europe/Bucharest'],
+  ['Hong Kong', 'Asia/Hong_Kong'], ['Singapore', 'Asia/Singapore'], ['Shenzhen', 'Asia/Shanghai'], ['Shanghai', 'Asia/Shanghai'], ['Taipei', 'Asia/Taipei'],
+  ['Seoul', 'Asia/Seoul'], ['Tokyo', 'Asia/Tokyo'], ['Penang', 'Asia/Kuala_Lumpur'], ['Bengaluru', 'Asia/Kolkata'],
+];
+const d0 = () => new Date();
+const utcOffset = (zone, d) => { const { h, m } = tzParts(zone, d); let o = h + m / 60 - (d.getUTCHours() + d.getUTCMinutes() / 60); if (o > 12) o -= 24; if (o < -12) o += 24; return o; };
+const nearest = (() => {
+  let zone = new URLSearchParams(location.search).get('tz');
+  try { if (zone) new Intl.DateTimeFormat('en', { timeZone: zone }); } catch (e) { zone = null; }
+  zone = zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (!zone) return null;
+  const exact = SMITH_OFFICES.find((o) => o[1] === zone);
+  if (exact) return exact;
+  const d = new Date(), mine = utcOffset(zone, d), area = zone.split('/')[0];
+  const pool = SMITH_OFFICES.filter((o) => o[1].split('/')[0] === area);
+  return (pool.length ? pool : SMITH_OFFICES).reduce((best, o) => (Math.abs(utcOffset(o[1], d) - mine) < Math.abs(utcOffset(best[1], d) - mine) ? o : best));
+})();
+const nearEl = $('#tzNear');
+function paintNear(d) {
+  if (!nearest || !nearEl) return;
+  const { h, m, wd } = tzParts(nearest[1], d);
+  nearEl.hidden = false;
+  nearEl.classList.toggle('is-open', !['Sat', 'Sun'].includes(wd) && h >= 8 && h < 18);
+  $('#tzNearName').textContent = nearest[0];
+  $('#tzNearTime').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
 const handAngle = (utcH) => (utcH / 24) * 360;
 function paintText(st) {
   $('#tzUtc').textContent = `${st.utc} UTC`;
-  $('#tzDesks').textContent = `${st.desks.filter((x) => x.open).length} of 6 desks open`;
+  $('#tzDesks').textContent = `${st.desks.filter((x) => x.open).length} of ${offices.length} hubs open`;
+  paintNear(d0());
   st.desks.forEach((x, i) => {
     offices[i].classList.toggle('is-open', x.open);
     $('time', offices[i]).textContent = x.time;
@@ -131,6 +165,15 @@ tzNow.desks.forEach((x, i) => {
   a.dataset.len = (10 / 24) * C; a.dataset.c = C;
   a.setAttribute('transform', `rotate(${(x.startUtc / 24) * 360 - 90} 320 320)`);
   a.setAttribute('stroke-dasharray', `${reduceMotion ? a.dataset.len : 0} ${C}`);
+  // the hub's name where its working day starts on the ring
+  const ang = ((x.startUtc / 24) * 360 - 90 + 9) * Math.PI / 180, lr = r - 27;
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('class', 'tz__lab');
+  t.setAttribute('x', (320 + lr * Math.cos(ang)).toFixed(1));
+  t.setAttribute('y', (320 + lr * Math.sin(ang)).toFixed(1));
+  t.setAttribute('text-anchor', 'middle');
+  t.textContent = $('span', offices[i]).textContent;
+  a.parentNode.insertBefore(t, hand);
 });
 hand.setAttribute('transform', `rotate(${handAngle(tzNow.utcH) - (reduceMotion ? 0 : 140)} 320 320)`);
 setInterval(() => paintText(clockState()), 30000);
@@ -378,22 +421,22 @@ if (!reduceMotion) {
   const tzTitle = splitWords($('#tzTitle'));
   const checks = $$('.sv-checks li', tzSec);
   gsap.set(dial, { rotateX: 58, scale: 0.72, z: -300, autoAlpha: 0, transformOrigin: '50% 60%' });
-  gsap.set(['.tz__readout', '.tz__hour'], { autoAlpha: 0 });
-  gsap.set([...offices, ...checks], { autoAlpha: 0, y: 24 });
+  gsap.set(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 0 });
+  gsap.set([...offices, nearEl, ...checks], { autoAlpha: 0, y: 24 });
   gsap.timeline({ scrollTrigger: { trigger: tzSec, start: 'top bottom', end: 'top top', scrub: 0.6 } })
     .fromTo(tzTitle, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none' }, 0.3)
     // explicit from/to values on both timelines: they share the dial, so neither may
     // record its start from whatever the other left behind (that left it squashed)
     .fromTo(dial, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, immediateRender: false }, 0.3)
     .fromTo(dial, { rotateX: 58, scale: 0.72, z: -300 }, { rotateX: 30, scale: 0.86, z: -120, duration: 0.7, ease: 'none', immediateRender: false }, 0.3)
-    .to(offices, { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4 }, 0.6);
+    .to([...offices, nearEl], { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4 }, 0.6);
   const rot = { a: handAngle(tzNow.utcH) - 140 };
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tzSec, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 } })
     .fromTo(dial, { rotateX: 30, scale: 0.86, z: -120, autoAlpha: 1 }, { rotateX: 0, scale: 1, z: 0, autoAlpha: 1, duration: 1, ease: 'power2.out', immediateRender: false }, 0)
     .to(rings, { attr: { 'stroke-dashoffset': 0 }, stagger: 0.08, duration: 0.8 }, 0)
     .to(arcs, { attr: { 'stroke-dasharray': (i, a) => `${a.dataset.len} ${a.dataset.c}` }, stagger: 0.1, duration: 0.7 }, 0.6)
     .to(rot, { a: handAngle(tzNow.utcH), duration: 1.2, ease: 'power3.out', onUpdate: () => hand.setAttribute('transform', `rotate(${rot.a} 320 320)`) }, 0.7)
-    .to(['.tz__readout', '.tz__hour'], { autoAlpha: 1, stagger: 0.05, duration: 0.4 }, 1)
+    .to(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 1, stagger: 0.05, duration: 0.4 }, 1)
     .to(checks, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.5 }, 1.1)
     .to({}, { duration: 0.8 })
     // fly through the dial into the board

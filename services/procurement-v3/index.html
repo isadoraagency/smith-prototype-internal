@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
   <link rel="stylesheet" href="../../css/services.css?v=9" />
-  <link rel="stylesheet" href="../../css/services-v3.css?v=13" />
+  <link rel="stylesheet" href="../../css/services-v3.css?v=14" />
 </head>
 <body class="page-svc page-sv3">
 
@@ -158,21 +158,21 @@
     <!-- =====================================================
          02 — ALWAYS ON (pinned)
          The live clock tilts up out of the dark, its rings draw
-         in and the desks come online.
+         in and the three hubs come online.
          ===================================================== -->
     <section class="sv-clock tz" id="time-zones" data-nav="dark">
       <div class="sv-clock__inner">
         <h2 class="sv-h2 sv-clock__title" id="tzTitle">The market doesn’t operate on one time zone. Neither does Smith.</h2>
-        <ul class="tz__offices sv-offices"><li class="tz-office" data-tz="America/Chicago"><i aria-hidden="true"></i><span>Houston</span><time>--:--</time></li><li class="tz-office" data-tz="Europe/Amsterdam"><i aria-hidden="true"></i><span>Amsterdam</span><time>--:--</time></li><li class="tz-office" data-tz="Asia/Hong_Kong"><i aria-hidden="true"></i><span>Hong Kong</span><time>--:--</time></li><li class="tz-office" data-tz="Asia/Singapore"><i aria-hidden="true"></i><span>Singapore</span><time>--:--</time></li><li class="tz-office" data-tz="Asia/Tokyo"><i aria-hidden="true"></i><span>Tokyo</span><time>--:--</time></li><li class="tz-office" data-tz="Asia/Seoul"><i aria-hidden="true"></i><span>Seoul</span><time>--:--</time></li></ul>
+        <ul class="tz__offices sv-offices"><li class="tz-office" data-tz="America/Chicago"><i aria-hidden="true"></i><span>Houston</span><time>--:--</time></li><li class="tz-office" data-tz="Europe/Amsterdam"><i aria-hidden="true"></i><span>Amsterdam</span><time>--:--</time></li><li class="tz-office" data-tz="Asia/Hong_Kong"><i aria-hidden="true"></i><span>Hong Kong</span><time>--:--</time></li><li class="tz-near" id="tzNear" hidden><em>Your nearest office</em><i aria-hidden="true"></i><span id="tzNearName"></span><time id="tzNearTime">--:--</time></li></ul>
         <div class="sv-clock__body">
           <div class="sv-clock__dial-wrap" id="svDialWrap">
             <div class="tz__clock sv-dial" id="svDial">
               <svg class="tz__dial" viewBox="0 0 640 640" aria-hidden="true">
-                <circle class="tz__ring" cx="320" cy="320" r="150"/><circle class="tz__ring" cx="320" cy="320" r="180"/><circle class="tz__ring" cx="320" cy="320" r="210"/><circle class="tz__ring" cx="320" cy="320" r="240"/><circle class="tz__ring" cx="320" cy="320" r="270"/><circle class="tz__ring" cx="320" cy="320" r="300"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="150"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="180"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="210"/><circle class="tz__hours" data-i="3" cx="320" cy="320" r="240"/><circle class="tz__hours" data-i="4" cx="320" cy="320" r="270"/><circle class="tz__hours" data-i="5" cx="320" cy="320" r="300"/>
+                <circle class="tz__ring" cx="320" cy="320" r="150"/><circle class="tz__ring" cx="320" cy="320" r="190"/><circle class="tz__ring" cx="320" cy="320" r="245"/><circle class="tz__ring" cx="320" cy="320" r="300"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="190"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="245"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="300"/>
                 <line class="tz__hand" id="tzHand" x1="320" y1="320" x2="320" y2="20"/>
                 <circle class="tz__face" cx="320" cy="320" r="110"/>
               </svg>
-              <div class="tz__readout"><b id="tzUtc">--:-- UTC</b><span id="tzDesks">— desks open</span></div>
+              <div class="tz__readout"><b id="tzUtc">--:-- UTC</b><span id="tzDesks">— hubs open</span></div>
               <span class="tz__hour" style="left:50%;top:0">00</span><span class="tz__hour" style="left:100%;top:50%">06</span>
               <span class="tz__hour" style="left:50%;top:100%">12</span><span class="tz__hour" style="left:0;top:50%">18</span>
             </div>
@@ -390,7 +390,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/services-v3.js?v=18"></script>
+  <script src="../../js/services-v3.js?v=19"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
