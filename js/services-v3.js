@@ -3,10 +3,12 @@
    GSAP + ScrollTrigger + Lenis, three.js for one scene. No build.
 
    01  the page opens on the component-testing photo among six
-       capability cards; scrolling flies the camera to each card in
-       turn (it fills the centre while its caption is read) and on to
-       Todd's portrait, which opens to full screen for his quote
-   02  the live clock tilts up out of the dark
+       capability cards; scrolling flies the camera through the field
+   01b the capabilities strip pins and slides sideways under its title
+       (sm-module--built-differently, as on Smith Advantage)
+   01c Todd's portrait opens from a card into the quote layout
+   02  the live clock tilts up out of the dark; the visitor's nearest
+       office gets the inner ring
    03  Earth at night holds behind the five lifecycle stages
        stage; it plays on its own and follows hover / focus
    04  the background turns to paper; the photo is revealed by a mask
@@ -43,6 +45,7 @@ function fit() {
   root.setProperty('--s', Math.min(w / 1440, h / 900).toFixed(4));
   root.setProperty('--sw', (w / 1440).toFixed(4));
   root.setProperty('--sy', clamp(h / 900, 0.72, 1.2).toFixed(4));
+  root.setProperty('--sp', Math.min(w / 1440, h / 1088).toFixed(4));    // the capabilities strip's 1440 × 1088 frame
   // the dial is 497px in the 1440 × 900 frame
   const dial = w <= 900 ? Math.min(w * 0.82, h * 0.5) : 497 * Math.min(w / 1440, h / 900);
   root.setProperty('--dk', (dial / 640).toFixed(4));
@@ -106,8 +109,8 @@ const tzParts = (zone, d) => {
 };
 function clockState(d = new Date()) {
   const utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
-  const desks = offices.map((o) => {
-    const { h, m, wd } = tzParts(o.dataset.tz, d);
+  const desks = ringZones.map((zone) => {
+    const { h, m, wd } = tzParts(zone, d);
     let off = (h + m / 60) - utcH; if (off > 12) off -= 24; if (off < -12) off += 24;
     const open = !['Sat', 'Sun'].includes(wd) && h >= 8 && h < 18;
     return { time: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`, open, startUtc: (8 - off + 24) % 24 };
@@ -139,6 +142,13 @@ const nearest = (() => {
   return (pool.length ? pool : SMITH_OFFICES).reduce((best, o) => (Math.abs(utcOffset(o[1], d) - mine) < Math.abs(utcOffset(best[1], d) - mine) ? o : best));
 })();
 const nearEl = $('#tzNear');
+// the rings: the three hubs, plus the nearest office on the inner ring when it isn't
+// one of them (otherwise the inner ring and its arc are removed: no empty rings)
+const hubNames = offices.map((o) => $('span', o).textContent);
+const nearRing = !!nearest && !hubNames.includes(nearest[0]);
+if (!nearRing) { $$('.tz__ring--near, .tz__hours--near', tzSec).forEach((el) => el.remove()); arcs.length = offices.length; }
+const ringZones = [...offices.map((o) => o.dataset.tz), ...(nearRing ? [nearest[1]] : [])];
+const ringNames = [...hubNames, ...(nearRing ? [nearest[0]] : [])];
 function paintNear(d) {
   if (!nearest || !nearEl) return;
   const { h, m, wd } = tzParts(nearest[1], d);
@@ -150,11 +160,13 @@ function paintNear(d) {
 const handAngle = (utcH) => (utcH / 24) * 360;
 function paintText(st) {
   $('#tzUtc').textContent = `${st.utc} UTC`;
-  $('#tzDesks').textContent = `${st.desks.filter((x) => x.open).length} of ${offices.length} hubs open`;
+  $('#tzDesks').textContent = `${st.desks.slice(0, offices.length).filter((x) => x.open).length} of ${offices.length} hubs open`;
   paintNear(d0());
   st.desks.forEach((x, i) => {
-    offices[i].classList.toggle('is-open', x.open);
-    $('time', offices[i]).textContent = x.time;
+    if (offices[i]) {
+      offices[i].classList.toggle('is-open', x.open);
+      $('time', offices[i]).textContent = x.time;
+    }
     arcs[i].classList.toggle('is-closed', !x.open);
   });
 }
@@ -172,7 +184,7 @@ tzNow.desks.forEach((x, i) => {
   t.setAttribute('x', (320 + lr * Math.cos(ang)).toFixed(1));
   t.setAttribute('y', (320 + lr * Math.sin(ang)).toFixed(1));
   t.setAttribute('text-anchor', 'middle');
-  t.textContent = $('span', offices[i]).textContent;
+  t.textContent = ringNames[i];
   a.parentNode.insertBefore(t, hand);
 });
 hand.setAttribute('transform', `rotate(${handAngle(tzNow.utcH) - (reduceMotion ? 0 : 140)} 320 320)`);
@@ -219,21 +231,12 @@ if (!reduceMotion) {
   const world = $('#svWorld');
   const cards = $$('.sv-card', world);
   const hero = $('.sv-card--hero');
-  const endCard = $('.sv-card--end');
-  const capCards = cards.filter((c) => c.dataset.cap !== undefined);
-  const caps = $$('#svCaps li').map((li) => ({ title: $('b', li).textContent, text: $('span', li).textContent }));
-  const sets = $$('.sv-set', intro);
-  const slots = $$('.sv-set__slot', intro);                 // one per capability, in order
   const titleWords = splitWords($('#svTitle'), true);
-  const voice = $('#leader');
-  const quoteWords = splitWords($('#svQuote'));
 
   /* geometry, measured from the Figma frame (1440 × 900):
      a card's width there gives its depth (perspective P), its centre
      gives its place in the world */
-  const P = 1000, HERO_W = 438, END_W = 300;
-  const depthFor = (screenW) => P * (1 - HERO_W / screenW);  // z where a HERO_W card looks screenW wide
-  const SET_Z = [1200, 5200];                                 // camera depth for each set of three
+  const P = 1000, HERO_W = 438, THROUGH = 9400;              // camera depth that has passed every card
   let G = {};
   function measure() {
     const W = vw(), H = vh();
@@ -249,70 +252,66 @@ if (!reduceMotion) {
       c._y = ((+c.dataset.fy - 450) * sy) / k;
       c.style.transform = `translate3d(${c._x.toFixed(1)}px, ${c._y.toFixed(1)}px, ${c._z.toFixed(1)}px)`;
     });
-    // where each capability card lines up: its slot in the set layout, from the screen centre
-    const ir = intro.getBoundingClientRect();
-    G.slots = slots.map((el) => {
-      const r = el.getBoundingClientRect();
-      return { X: r.left - ir.left + r.width / 2 - ir.width / 2, Y: r.top - ir.top + r.height / 2 - ir.height / 2, k: r.width / G.w0 };
-    });
-    const endEff = depthFor(END_W);
-    // camera stops: 0 = the field, 1 = capabilities 01–03, 2 = 04–06, 3 = Todd
-    G.stops = [{ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: SET_Z[0] }, { x: 0, y: 0, z: SET_Z[1] },
-      { x: endCard._x, y: endCard._y, z: endEff - endCard._z }];
-    G.endW = HERO_W * s * (P / (P - endEff));
   }
   measure();
 
-  /* scroll drives everything (cam.f 0 → 3): the camera pushes into the
-     field, and at each set its three cards leave their places in the
-     field and line up in a row over their copy, then rejoin the field
-     as the camera moves on */
+  // scroll pushes the camera through the field (cam.f 0 → 1): the cards rush past and are gone
   const cam = { f: 0, reveal: 0, introZ: -2600 };
-  function camAt(f) {
-    const i = clamp(Math.floor(f), 0, G.stops.length - 2);
-    const u = clamp((f - i - 0.16) / 0.68, 0, 1);            // dwell at each stop
-    const tz = smoother(u), txy = smoother(clamp(u / 0.62, 0, 1));
-    const a = G.stops[i], b = G.stops[i + 1];
-    return { x: lerp(a.x, b.x, txy), y: lerp(a.y, b.y, txy), z: lerp(a.z, b.z, tz) };
-  }
-  const lineup = (f, k) => smoother(clamp((1 - Math.abs(f - (k + 1))) / 0.6, 0, 1));   // 1 within ±0.4 of the stop
   function paintWorld() {
-    const c = camAt(cam.f);
-    const z = c.z + cam.introZ;
-    world.style.transform = `translate3d(${(-c.x).toFixed(1)}px, ${(-c.y).toFixed(1)}px, ${z.toFixed(1)}px)`;
-    const bs = [lineup(cam.f, 0), lineup(cam.f, 1)];
-    const bMax = Math.max(bs[0], bs[1]);
+    const z = THROUGH * smoother(cam.f) + cam.introZ;
+    world.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`;
     cards.forEach((card) => {
-      const cap = card.dataset.cap === undefined ? -1 : +card.dataset.cap;
-      const b = cap < 0 ? 0 : bs[cap < 3 ? 0 : 1];
-      let x = card._x, y = card._y, cz = card._z;
-      if (b > 0) {
-        // the world position that shows the card in its slot from where the camera is now
-        const sl = G.slots[cap], eff = P * (1 - 1 / sl.k);
-        x = lerp(x, sl.X / sl.k + c.x, b); y = lerp(y, sl.Y / sl.k + c.y, b); cz = lerp(cz, eff - z, b);
-      }
-      if (cap >= 0) card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${cz.toFixed(1)}px)`;
-      const eff = cz + z;                                         // > 0: in front of the screen plane
+      const eff = card._z + z;                                    // > 0: in front of the screen plane
       let o = clamp((eff + 15000) / 3000, 0, 1);                  // out of the distance
       o *= clamp((760 - eff) / 360, 0, 1);                        // gone before it reaches the camera
-      if (card !== hero && card !== endCard) o *= cam.reveal;
-      o *= 1 - 0.9 * Math.max(0, bMax - b);                       // the rest of the field steps back
-      if (card === endCard && cam.f > 2.995) o = 0;               // the portrait layer has taken over from it
+      if (card !== hero) o *= cam.reveal;
       card.style.opacity = o.toFixed(3);
       card.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     });
-    // each set's copy reads while its cards are lined up
-    sets.forEach((el, k) => {
-      const d = cam.f - (k + 1);
-      const o = clamp((0.32 - Math.abs(d)) / 0.14, 0, 1);
-      el.style.opacity = o.toFixed(3);
-      el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
-      el.style.setProperty('--ty', `${(-d * 90).toFixed(1)}px`);
-    });
   }
 
-  // where Todd's card sits when the camera stops: the voice layer starts exactly there
-  const endBox = () => { const w = G.endW, h = w * 1.25; return { left: (vw() - w) / 2, top: (vh() - h) / 2, width: w, height: h }; };
+  // arrival: the field drifts in out of depth, the headline rises
+  gsap.to(cam, { introZ: 0, reveal: 1, duration: 2.4, ease: 'expo.out', delay: 0.1, onUpdate: paintWorld });
+  gsap.from(titleWords, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'expo.out', delay: 0.5 });
+  paintWorld();
+
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: intro, start: 'top top', end: '+=140%', pin: true, scrub: 0.6, invalidateOnRefresh: true, onRefresh: () => { measure(); paintWorld(); } },
+  })
+    .to('#svTitle', { autoAlpha: 0, y: -60, duration: 0.25, ease: 'power2.in' }, 0)
+    .to(cam, { f: 1, duration: 1, onUpdate: paintWorld }, 0.05);
+
+  /* =======================================================
+     01b — the capabilities strip: the section pins and the six
+     columns slide sideways under the title; photos drift inside
+     their frames and the dotted visuals turn slightly.
+     Phones: a swipeable row (css), the columns rise in.
+     ======================================================= */
+  const builtWords = splitWords($('#svBuiltTitle'));
+  gsap.fromTo(builtWords, { opacity: 0.15 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#svBuiltTitle', start: 'top 85%', end: 'top 35%', scrub: true } });
+  gsap.from('.sv-pcol', { y: 60, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.sv-built', start: 'top 70%' } });
+  gsap.matchMedia().add('(min-width: 721px)', () => {
+    const track = $('#svBuiltTrack');
+    const SP = () => Math.min(vw() / 1440, vh() / 1088);
+    // canvas px: travel until the last column ends 48px in from the viewport's right edge
+    const travel = () => Math.max(0, 48 + track.scrollWidth - (vw() - 48) / SP());
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      trigger: '.sv-built', start: 'top top', end: () => '+=' + Math.round(travel() * 1.6 * SP()),
+      pin: true, scrub: 0.8, invalidateOnRefresh: true,
+    } })
+      .to(track, { x: () => -travel(), duration: 1 }, 0)
+      .fromTo('.sv-pcol__photo img', { xPercent: -6, scale: 1.12 }, { xPercent: 6, scale: 1.12, duration: 1 }, 0)
+      .fromTo('.sv-pcol__dots', { rotate: -4, scale: 1.04 }, { rotate: 3, scale: 1, duration: 1 }, 0);
+  });
+
+  /* =======================================================
+     01c — Todd: his portrait card opens out into the landscape
+     layout of sv3 / 04, the quote lights up word by word
+     ======================================================= */
+  const quoteWords = splitWords($('#svQuote'));
+  // a portrait card in the centre, the size the last card of the field had
+  const cardBox = () => { const s = Math.min(vw() / 1440, vh() / 900), w = (vw() < 720 ? 0.62 * vw() : 300 * s), h = w * 1.25; return { left: (vw() - w) / 2, top: (vh() - h) / 2, width: w, height: h }; };
   // where it settles: the landscape portrait of sv2 / 04, read from the css layout
   const toddBox = () => {
     const m = $('#svVoiceMedia'), keep = ['left', 'top', 'width', 'height'].map((k) => m.style[k]);
@@ -321,39 +320,24 @@ if (!reduceMotion) {
     ['left', 'top', 'width', 'height'].forEach((k, i) => { m.style[k] = keep[i]; });
     return b;
   };
-
-  // arrival: the field drifts in out of depth, the headline rises
-  gsap.to(cam, { introZ: 0, reveal: 1, duration: 2.4, ease: 'expo.out', delay: 0.1, onUpdate: paintWorld });
-  gsap.from(titleWords, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'expo.out', delay: 0.5 });
-  paintWorld();
-
-  // field → 01–03 → 04–06 → Todd, each set held while it is read
-  const LEG = 1.25, HOLD = 1.1, FLY = 3 * LEG + 2 * HOLD;
-  const t1 = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: intro, start: 'top top', end: '+=1050%', pin: true, scrub: 0.6, invalidateOnRefresh: true, onRefresh: () => { measure(); paintWorld(); } },
-  });
-  t1
-    .to('#svTitle', { autoAlpha: 0, y: -60, duration: 0.6, ease: 'power2.in' }, 0)
-    .to(cam, { f: 1, duration: LEG, onUpdate: paintWorld }, 0.2)
-    .to(cam, { f: 2, duration: LEG, onUpdate: paintWorld }, 0.2 + LEG + HOLD)
-    .to(cam, { f: 3, duration: LEG, onUpdate: paintWorld }, 0.2 + 2 * (LEG + HOLD))
-    // Todd's card opens out of the field into the landscape portrait, left of the quote
-    .set(voice, { autoAlpha: 1 }, 0.2 + FLY)
-    .fromTo('#svVoiceMedia', {
-      left: () => endBox().left, top: () => endBox().top, width: () => endBox().width, height: () => endBox().height,
-    }, { left: () => toddBox().left, top: () => toddBox().top, width: () => toddBox().width, height: () => toddBox().height, duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 0.2 + FLY)
-    .fromTo('#svVoiceMedia img', { objectPosition: '50% 50%' }, { objectPosition: '50% 33%', duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 0.2 + FLY)
-    .fromTo('#svVoiceShade', { opacity: 0 }, { opacity: 1, duration: 1, immediateRender: false }, 0.7 + FLY)
-    .fromTo('#svQuote', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, 1.0 + FLY)
-    .fromTo(quoteWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.06, duration: 0.3, immediateRender: false }, 1.3 + FLY)
-    .fromTo('#svVoiceContent figcaption, .sv-pill', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5, immediateRender: false }, 2.9 + FLY)
-    // quote and portrait lift away into the night for the clock
-    .to('#svVoiceContent', { autoAlpha: 0, y: -60, duration: 0.7, ease: 'power2.in' }, 4.1 + FLY)
-    .to('#svVoiceMedia', { autoAlpha: 0, y: -80, duration: 0.8, ease: 'power2.in' }, 4.2 + FLY)
-    .to({}, { duration: 0.2 });
   gsap.set('#svVoiceContent figcaption, .sv-pill, #svQuote', { autoAlpha: 0 });
   gsap.set(quoteWords, { opacity: 0.12 });
+  gsap.timeline({ scrollTrigger: { trigger: '#leader', start: 'top 80%', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } })
+    .set('#svVoiceMedia', { left: () => cardBox().left, top: () => cardBox().top, width: () => cardBox().width, height: () => cardBox().height }, 0)
+    .fromTo('#svVoiceMedia', { clipPath: 'inset(100% 0% 0% 0% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', duration: 1, ease: 'power2.out' }, 0);
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '#leader', start: 'top top', end: '+=160%', pin: true, scrub: 0.6, invalidateOnRefresh: true },
+  })
+    .fromTo('#svVoiceMedia', {
+      left: () => cardBox().left, top: () => cardBox().top, width: () => cardBox().width, height: () => cardBox().height,
+    }, { left: () => toddBox().left, top: () => toddBox().top, width: () => toddBox().width, height: () => toddBox().height, duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 0)
+    .fromTo('#svVoiceMedia img', { objectPosition: '50% 50%' }, { objectPosition: '50% 33%', duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 0)
+    .fromTo('#svVoiceShade', { opacity: 0 }, { opacity: 1, duration: 1, immediateRender: false }, 0.5)
+    .fromTo('#svQuote', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false }, 0.8)
+    .fromTo(quoteWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.06, duration: 0.3, immediateRender: false }, 1.1)
+    .fromTo('#svVoiceContent figcaption, .sv-pill', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5, immediateRender: false }, 2.7)
+    .to({}, { duration: 0.6 });
 
   /* =======================================================
      02 — the live clock

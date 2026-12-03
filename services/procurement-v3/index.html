@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
   <link rel="stylesheet" href="../../css/services.css?v=9" />
-  <link rel="stylesheet" href="../../css/services-v3.css?v=17" />
+  <link rel="stylesheet" href="../../css/services-v3.css?v=18" />
 </head>
 <body class="page-svc page-sv3">
 
@@ -91,14 +91,11 @@
     <div class="sv-bg" id="svBg" aria-hidden="true"></div>
 
     <!-- =====================================================
-         01 — THE FIELD → CAPABILITIES → TODD (pinned)
+         01 — THE FIELD (pinned)
          The page opens on the component-testing photo, pulled back
-         among six capability cards floating at different depths.
-         Scrolling flies the camera to each card in turn: it fills
-         the centre of the screen while its caption is read, then the
-         camera moves on, and the last stop is Todd's portrait, which
-         opens to full screen for his quote.
-         Card positions are measured from Figma (sv2 / 02) in js.
+         among capability cards floating at different depths.
+         Scrolling flies the camera through the field.
+         Card positions are measured from Figma (sv3 / 01) in js.
          ===================================================== -->
     <section class="sv-intro" id="top" data-nav="dark">
       <div class="sv-space" aria-hidden="true">
@@ -111,54 +108,77 @@
           <figure class="sv-card" data-cap="3" data-fx="1104" data-fy="259" data-fw="72"><img src="../../assets/img/svc/quality-testing-lab.jpg" alt="" /></figure>
           <figure class="sv-card" data-cap="4" data-fx="496" data-fy="447" data-fw="56"><img src="../../assets/img/svc/advanced-logistics.jpg" alt="" /></figure>
           <figure class="sv-card" data-cap="5" data-fx="949" data-fy="359" data-fw="46"><img src="../../assets/img/svc/supplier-network.jpg" alt="" /></figure>
-          <div class="sv-card sv-card--end" data-fx="720" data-fy="450" data-fw="34"><img src="../../assets/img/svc/leader.jpg" alt="" /></div>
         </div>
       </div>
 
       <h1 class="sv-statement" id="svTitle">Procurement that keeps your business moving, whatever the market brings.</h1>
 
-      <!-- two sets of three: each set's cards line up over these slots (js) while its copy reads -->
-      <div class="sv-set" aria-hidden="true">
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Dedicated Trader</h2><p class="sv-set__text">One named person who knows your parts, your tolerances and your build schedule, and who pulls the other five in without you having to ask.</p></article>
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Global Sourcing Network</h2><p class="sv-set__text">Qualified sources across every major electronics market, so your trader can look beyond a single channel when availability tightens.</p></article>
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Market Intelligence</h2><p class="sv-set__text">Pricing, lead-time and allocation signals from Smith’s analysts, turned into timing advice for your next buy.</p></article>
-      </div>
-      <div class="sv-set" aria-hidden="true">
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Quality &amp; Testing</h2><p class="sv-set__text">Parts are inspected and tested in Smith’s own accredited labs, against a plan written for the component and the application.</p></article>
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Advanced Logistics</h2><p class="sv-set__text">Warehousing, consolidation and scheduled delivery that match how your production line actually runs.</p></article>
-          <article class="sv-set__item"><div class="sv-set__slot"></div><h2 class="sv-set__title">Supplier Network</h2><p class="sv-set__text">Supplier relationships built since 1984 and managed through a vendor rating and qualification system.</p></article>
-      </div>
+    </section>
 
-      <!-- the portrait at the end of the flight opens into a landscape card and the quote lights up beside it (sv2 / 04) -->
-      <div class="sv-voice" id="leader">
-        <div class="sv-voice__media" id="svVoiceMedia"><img src="../../assets/img/svc/leader.jpg" alt="Todd Snow, Chief Procurement Officer, Smith" /><span class="sv-voice__shade" id="svVoiceShade"></span>
-          <a href="#" class="sv-pill">
-            <span class="sv-pill__play" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M13 10.5 22 16l-9 5.5z"/></svg></span>
-            <span>Watch Todd on Procurement</span><em>2 Min</em>
-          </a>
+    <!-- =====================================================
+         02 — WHAT SMITH PROCUREMENT BRINGS (pinned)
+         sm-module--built-differently (horizontal strip, Figma
+         3038:18303, as on Smith Advantage): the strip of six
+         capabilities slides sideways under the title.
+         ===================================================== -->
+    <section class="sv-built" id="capabilities" data-nav="dark">
+      <div class="sv-built__canvas">
+        <h2 class="sv-built__title" id="svBuiltTitle">What Smith Procurement brings to your team</h2>
+        <div class="sv-built__track" id="svBuiltTrack">
+          <article class="sv-pcol">
+            <div class="sv-pcol__entry"><h3 class="sv-pcol__title">Dedicated Trader</h3><p class="sv-pcol__text">One named person who knows your parts, your tolerances and your build schedule, and who brings in the rest of Smith when you need it.</p></div>
+            <figure class="sv-pcol__photo"><img src="../../assets/img/svc/business.jpg" alt="A Smith trader working across market screens" loading="lazy" /></figure>
+          </article>
+          <article class="sv-pcol sv-pcol--card">
+            <img class="sv-pcol__dots" src="../../assets/img/about-v2/intelligence-dots.jpg" alt="" loading="lazy" />
+            <div class="sv-pcol__entry sv-pcol__entry--bottom"><h3 class="sv-pcol__title">Market Intelligence</h3><p class="sv-pcol__text">Pricing, lead-time and allocation signals from Smith’s analysts, turned into timing advice for your next buy.</p></div>
+          </article>
+          <article class="sv-pcol">
+            <div class="sv-pcol__entry"><h3 class="sv-pcol__title">Quality &amp; Testing</h3><p class="sv-pcol__text">Parts are inspected and tested in Smith’s own accredited labs, against a plan written for the component and the application.</p></div>
+            <figure class="sv-pcol__photo"><img src="../../assets/img/svc/strip-quality.jpg" alt="A robotic gripper holding a processor" loading="lazy" /></figure>
+          </article>
+          <article class="sv-pcol sv-pcol--card">
+            <img class="sv-pcol__dots sv-pcol__dots--globe" src="../../assets/img/about-v2/globe-dots.jpg" alt="" loading="lazy" />
+            <div class="sv-pcol__entry sv-pcol__entry--bottom"><h3 class="sv-pcol__title">Global Sourcing Network</h3><p class="sv-pcol__text">Qualified sources across every major electronics market, so your trader can look beyond a single channel when availability tightens.</p></div>
+          </article>
+          <article class="sv-pcol">
+            <div class="sv-pcol__entry"><h3 class="sv-pcol__title">Advanced Logistics</h3><p class="sv-pcol__text">Warehousing, consolidation and scheduled delivery that match how your production line actually runs.</p></div>
+            <figure class="sv-pcol__photo"><img src="../../assets/img/svc/strip-logistics.jpg" alt="A Smith warehouse with stocked shelving and a loading dock" loading="lazy" /></figure>
+          </article>
+          <article class="sv-pcol">
+            <div class="sv-pcol__entry"><h3 class="sv-pcol__title">Supplier Network</h3><p class="sv-pcol__text">Supplier relationships built since 1984 and managed through a vendor rating and qualification system.</p></div>
+            <figure class="sv-pcol__photo"><img src="../../assets/img/svc/strip-supplier.jpg" alt="Two people walking between pallets of boxed stock" loading="lazy" /></figure>
+          </article>
         </div>
-        <figure class="sv-voice__content" id="svVoiceContent">
-          <blockquote class="sv-quote" id="svQuote">“Great procurement starts with understanding what matters to the customer. The stronger the relationship, the better we can anticipate change and act at the right moment to keep their business moving.”</blockquote>
-          <figcaption><b>Todd Snow</b><span>Chief Procurement Officer, Smith</span></figcaption>
-        </figure>
       </div>
+    </section>
 
-      <!-- read by screen readers and used when motion is reduced -->
-      <ul class="sv-caps" id="svCaps">
-        <li><b>Dedicated Trader</b><span>One named person who knows your parts, your tolerances and your build schedule, and who pulls the other five in without you having to ask.</span></li>
-        <li><b>Global Sourcing Network</b><span>Qualified sources across every major electronics market, so your trader can look beyond a single channel when availability tightens.</span></li>
-        <li><b>Market Intelligence</b><span>Pricing, lead-time and allocation signals from Smith’s analysts, turned into timing advice for your next buy.</span></li>
-        <li><b>Quality &amp; Testing</b><span>Parts are inspected and tested in Smith’s own accredited labs, against a plan written for the component and the application.</span></li>
-        <li><b>Advanced Logistics</b><span>Warehousing, consolidation and scheduled delivery that match how your production line actually runs.</span></li>
-        <li><b>Supplier Network</b><span>Supplier relationships built since 1984 and managed through a vendor rating and qualification system.</span></li>
-      </ul>
+    <!-- =====================================================
+         03 — TODD (pinned)
+         His portrait opens from a card into the landscape layout
+         of sv3 / 04 and the quote lights up beside it.
+         ===================================================== -->
+    <section class="sv-todd" id="leader" data-nav="dark">
+        <div class="sv-voice">
+          <div class="sv-voice__media" id="svVoiceMedia"><img src="../../assets/img/svc/leader.jpg" alt="Todd Snow, Chief Procurement Officer, Smith" /><span class="sv-voice__shade" id="svVoiceShade"></span>
+            <a href="#" class="sv-pill">
+              <span class="sv-pill__play" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16"/><path d="M13 10.5 22 16l-9 5.5z"/></svg></span>
+              <span>Watch Todd on Procurement</span><em>2 Min</em>
+            </a>
+          </div>
+          <figure class="sv-voice__content" id="svVoiceContent">
+            <blockquote class="sv-quote" id="svQuote">“Great procurement starts with understanding what matters to the customer. The stronger the relationship, the better we can anticipate change and act at the right moment to keep their business moving.”</blockquote>
+            <figcaption><b>Todd Snow</b><span>Chief Procurement Officer, Smith</span></figcaption>
+          </figure>
+        </div>
     </section>
 
 
     <!-- =====================================================
          02 — ALWAYS ON (pinned)
          The live clock tilts up out of the dark, its rings draw
-         in and the three hubs come online.
+         in and the three hubs (plus the visitor’s nearest office,
+         on the inner ring) come online.
          ===================================================== -->
     <section class="sv-clock tz" id="time-zones" data-nav="dark">
       <div class="sv-clock__inner">
@@ -168,7 +188,7 @@
           <div class="sv-clock__dial-wrap" id="svDialWrap">
             <div class="tz__clock sv-dial" id="svDial">
               <svg class="tz__dial" viewBox="0 0 640 640" aria-hidden="true">
-                <circle class="tz__ring" cx="320" cy="320" r="150"/><circle class="tz__ring" cx="320" cy="320" r="190"/><circle class="tz__ring" cx="320" cy="320" r="245"/><circle class="tz__ring" cx="320" cy="320" r="300"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="190"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="245"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="300"/>
+                <circle class="tz__ring tz__ring--near" cx="320" cy="320" r="150"/><circle class="tz__ring" cx="320" cy="320" r="190"/><circle class="tz__ring" cx="320" cy="320" r="245"/><circle class="tz__ring" cx="320" cy="320" r="300"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="190"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="245"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="300"/><circle class="tz__hours tz__hours--near" data-i="3" cx="320" cy="320" r="150"/>
                 <line class="tz__hand" id="tzHand" x1="320" y1="320" x2="320" y2="20"/>
                 <circle class="tz__face" cx="320" cy="320" r="110"/>
               </svg>
@@ -384,7 +404,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/services-v3.js?v=21"></script>
+  <script src="../../js/services-v3.js?v=22"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
