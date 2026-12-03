@@ -864,7 +864,6 @@ ul { list-style: none; }
 .testimonial figcaption { display: flex; flex-direction: column; gap: 8px; }
 .testimonial figcaption b { font-weight: 500; font-size: 24px; }
 .testimonial figcaption span { font-size: 18px; }
-.testimonial__meta { position: relative; }
 
 /* ---------- 11. CTA ---------- */
 .cta-section { min-height: 900px; }
@@ -1006,7 +1005,6 @@ ul { list-style: none; }
   /* testimonial */
   .testimonial { min-height: 644px; gap: 48px; }
   .testimonial blockquote { font-size: 30px; line-height: 1.2; }
-  .testimonial__meta { font-size: 12px; justify-content: flex-start; }
 
   /* cta */
   .cta-section { min-height: 656px; }
