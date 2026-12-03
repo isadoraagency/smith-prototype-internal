@@ -7,8 +7,7 @@
    01b the capabilities strip pins and slides sideways under its title
        (sm-module--built-differently, as on Smith Advantage)
    01c Todd's portrait opens from a card into the quote layout
-   02  the live clock tilts up out of the dark; the visitor's nearest
-       office gets the inner ring
+   02  the live clock tilts up out of the dark
    03  Earth at night holds behind the five lifecycle stages
        stage; it plays on its own and follows hover / focus
    04  the background turns to paper; the photo is revealed by a mask
@@ -109,8 +108,8 @@ const tzParts = (zone, d) => {
 };
 function clockState(d = new Date()) {
   const utcH = d.getUTCHours() + d.getUTCMinutes() / 60;
-  const desks = ringZones.map((zone) => {
-    const { h, m, wd } = tzParts(zone, d);
+  const desks = offices.map((o) => {
+    const { h, m, wd } = tzParts(o.dataset.tz, d);
     let off = (h + m / 60) - utcH; if (off > 12) off -= 24; if (off < -12) off += 24;
     const open = !['Sat', 'Sun'].includes(wd) && h >= 8 && h < 18;
     return { time: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`, open, startUtc: (8 - off + 24) % 24 };
@@ -142,13 +141,6 @@ const nearest = (() => {
   return (pool.length ? pool : SMITH_OFFICES).reduce((best, o) => (Math.abs(utcOffset(o[1], d) - mine) < Math.abs(utcOffset(best[1], d) - mine) ? o : best));
 })();
 const nearEl = $('#tzNear');
-// the rings: the three hubs, plus the nearest office on the inner ring when it isn't
-// one of them (otherwise the inner ring and its arc are removed: no empty rings)
-const hubNames = offices.map((o) => $('span', o).textContent);
-const nearRing = !!nearest && !hubNames.includes(nearest[0]);
-if (!nearRing) { $$('.tz__ring--near, .tz__hours--near', tzSec).forEach((el) => el.remove()); arcs.length = offices.length; }
-const ringZones = [...offices.map((o) => o.dataset.tz), ...(nearRing ? [nearest[1]] : [])];
-const ringNames = [...hubNames, ...(nearRing ? [nearest[0]] : [])];
 function paintNear(d) {
   if (!nearest || !nearEl) return;
   const { h, m, wd } = tzParts(nearest[1], d);
@@ -160,13 +152,11 @@ function paintNear(d) {
 const handAngle = (utcH) => (utcH / 24) * 360;
 function paintText(st) {
   $('#tzUtc').textContent = `${st.utc} UTC`;
-  $('#tzDesks').textContent = `${st.desks.slice(0, offices.length).filter((x) => x.open).length} of ${offices.length} hubs open`;
+  $('#tzDesks').textContent = `${st.desks.filter((x) => x.open).length} of ${offices.length} hubs open`;
   paintNear(d0());
   st.desks.forEach((x, i) => {
-    if (offices[i]) {
-      offices[i].classList.toggle('is-open', x.open);
-      $('time', offices[i]).textContent = x.time;
-    }
+    offices[i].classList.toggle('is-open', x.open);
+    $('time', offices[i]).textContent = x.time;
     arcs[i].classList.toggle('is-closed', !x.open);
   });
 }
@@ -184,7 +174,7 @@ tzNow.desks.forEach((x, i) => {
   t.setAttribute('x', (320 + lr * Math.cos(ang)).toFixed(1));
   t.setAttribute('y', (320 + lr * Math.sin(ang)).toFixed(1));
   t.setAttribute('text-anchor', 'middle');
-  t.textContent = ringNames[i];
+  t.textContent = $('span', offices[i]).textContent;
   a.parentNode.insertBefore(t, hand);
 });
 hand.setAttribute('transform', `rotate(${handAngle(tzNow.utcH) - (reduceMotion ? 0 : 140)} 320 320)`);
