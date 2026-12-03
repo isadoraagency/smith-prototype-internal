@@ -89,7 +89,7 @@
 .ceo .ceo__portrait { border: 0; display: block; }
 .ceo .ceo__portrait .lcard__media { position: absolute; left: 8px; top: 8px; }
 .ceo .ceo__portrait .lcard__media img { filter: none; transform: none; object-position: 50% 50%; }
-.ceo .ceo__portrait .lcard__node { right: 6.67px; top: 6.67px; transform: none; transition: none; }
+.ceo .ceo__portrait .lcard__node { left: auto; right: 6.67px; top: 6.67px; transform: none; transition: none; }
 .ceo__meta { display: flex; flex-direction: column; gap: 8px; }
 .ceo__name { font-style: normal; font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
 .ceo__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); }
@@ -131,7 +131,9 @@
 .lcard__portrait { position: relative; flex: none; width: 128px; height: 128px; border-radius: 50%; border: 1px solid var(--grey); display: grid; place-items: center; transition: border-color .35s; }
 .lcard__media { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; background: #d9d8d0; }
 .lcard__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; filter: grayscale(1); transform: scale(1.02); transition: filter .5s, transform .6s cubic-bezier(.2, .8, .2, 1); }
-.lcard__node { position: absolute; right: 10px; top: 10px; width: 10px; height: 10px; border-radius: 2px; background: var(--blue); transform: rotate(45deg); transition: background-color .35s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+/* the node sits centred on the ring's outline at 45° (like the nodes on the circuits):
+   ring radius ≈ half the padding box, × cos 45° ≈ 35.7% */
+.lcard__node { position: absolute; left: calc(50% + 35.7% - 5px); top: calc(50% - 35.7% - 5px); width: 10px; height: 10px; border-radius: 2px; background: var(--blue); transform: rotate(45deg); transition: background-color .35s, transform .45s cubic-bezier(.3, 1.6, .5, 1); }
 .lcard__meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .lcard__name { font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
 .lcard__role { color: rgba(0, 37, 62, .7); }
@@ -206,5 +208,4 @@
   .lcard { padding: 20px; gap: 16px; min-height: 0; }
   .lcard__portrait { width: 96px; height: 96px; }
   .lcard__media { width: 84px; height: 84px; }
-  .lcard__node { right: 6px; top: 6px; }
 }
