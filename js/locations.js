@@ -105,12 +105,12 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 /* ---------------------------------------------------------
    4. Locations data — every office listed on
       smithweb.com/company/locations (Nov 2026). The Americas
-      copy follows the Figma comp; lat/lon place the globe dots.
+      copy follows the Figma comp (lat/lon kept from the globe version).
    --------------------------------------------------------- */
 const REGIONS = {
   americas: {
     label: 'Americas', view: [24, -88],
-    card: { title: 'Houston (HQ)', img: 'region-americas.jpg', alt: 'Engineers at work in Smith’s Houston test lab',
+    card: { title: 'Houston (HQ)', img: 'region-americas-wide.jpg?v=1', alt: 'A Texas city and its river at dusk', pos: '50% 98%',
       addr: ['5306 Hollister Street,', 'Houston, TX 77040, US'], phone: '+1 713.430.3000', mail: 'houston@nfsmith.com',
       lat: 29.85, lon: -95.5, tz: 'America/Chicago' },
     offices: [
@@ -176,269 +176,67 @@ function localTime(tz) {
 }
 
 /* ---------------------------------------------------------
-   5. Global reach — sticky dot globe (three.js, same engine as
-      the globe prototype) beside the scrolling office list
+   5. Global reach — region tabs; per region a wide HQ card,
+      then its offices in three columns (Figma 3086:9520).
+      Rows rise in when a region opens; the card photo eases in
+      and drifts as it passes.
    --------------------------------------------------------- */
 (() => {
   const section = $('.reach');
-  const wrap = $('#globeWrap');
-  const canvas = $('#globe');
-  const markerLayer = $('#markers');
   const list = $('#offices');
   const tabs = $$('.reach__tab');
-  const deg = Math.PI / 180;
   const tel = (s) => 'tel:' + s.replace(/[^\d+]/g, '');
+  const esc = (l) => l.replace(/&/g, '&amp;');
+  const addr = (lines) => lines.map(esc).join('<br />');
 
-  // every place on the globe: region HQ cards first, then the offices
-  const PLACES = [];
-  REGION_ORDER.forEach((r) => {
-    const R = REGIONS[r];
-    PLACES.push({ ...R.card, name: R.card.title, region: r, hub: true, card: true });
-    R.offices.forEach((o) => PLACES.push({ ...o, region: r }));
-  });
-
-  /* ---------- list ---------- */
-  const addr = (lines) => lines.map((l) => l.replace(/&/g, '&amp;')).join('<br />');
-  function regionHTML(r) {
-    const R = REGIONS[r], c = R.card, ci = PLACES.findIndex((p) => p.card && p.region === r);
-    let h = `<div class="region" data-region="${r}">
-      <article class="region-card" data-place="${ci}" tabindex="0" aria-label="${c.title}">
-        <div class="region-card__img"><img src="../../assets/img/locations/${c.img}" alt="${c.alt}" loading="lazy" /></div>
-        <div class="region-card__body">
-          <h2 class="region-card__title">${c.title}</h2>
-          <div class="region-card__info"><p>${addr(c.addr)}</p><a href="${tel(c.phone)}">${c.phone}</a><a class="is-mail" href="mailto:${c.mail}">${c.mail}</a></div>
-        </div>
-      </article>`;
-    R.offices.forEach((o) => {
-      const i = PLACES.findIndex((p) => p.region === r && p.name === o.name);
-      h += `<article class="office" data-place="${i}" tabindex="0">
+  function officeHTML(o) {
+    return `<article class="office">
         <div class="office__head"><h3 class="office__name">${o.name}</h3><time class="office__time" data-tz="${o.tz}"></time></div>
         <p class="office__addr">${addr(o.addr)}</p>
         ${o.phone ? `<a class="office__phone" href="${tel(o.phone)}">${o.phone}</a>` : ''}
       </article>`;
-    });
-    return h + '</div>';
+  }
+  function regionHTML(r) {
+    const R = REGIONS[r], c = R.card;
+    // offices fill the three columns top to bottom, in order (as in Figma)
+    const per = Math.ceil(R.offices.length / 3);
+    const cols = [0, 1, 2].map((k) => R.offices.slice(k * per, (k + 1) * per));
+    return `<div class="region" data-region="${r}">
+      <article class="region-card" aria-label="${c.title}">
+        <div class="region-card__img"><img src="../../assets/img/locations/${c.img}" alt="${c.alt}" loading="lazy"${c.pos ? ` style="object-position:${c.pos}"` : ''} /></div>
+        <div class="region-card__body">
+          <h2 class="region-card__title">${c.title}</h2>
+          <p class="region-card__addr">${esc(c.addr.join(' ').replace(/,\s*$/, ''))}</p>
+          <p class="region-card__contact"><a href="${tel(c.phone)}">${c.phone}</a><a href="mailto:${c.mail}">${c.mail}</a></p>
+        </div>
+      </article>
+      <div class="offices">${cols.map((col) => `<div class="offices__col">${col.map(officeHTML).join('')}</div>`).join('')}</div>
+    </div>`;
   }
   const tickClocks = () => $$('.office__time', list).forEach((t) => { t.textContent = localTime(t.dataset.tz); });
   setInterval(tickClocks, 15000);
 
-  /* ---------- globe ---------- */
-  let globeApi = null;
-  try { globeApi = makeGlobe(); } catch (e) { wrap.classList.add('is-fallback'); }
-
-  function makeGlobe() {
-    const MASK_W = 720, MASK_H = 360;
-    const mask = Uint8Array.from(atob(window.SMITH_LAND), (c) => c.charCodeAt(0));
-    const isLand = (lat, lon) => {
-      const u = Math.min(MASK_W - 1, Math.max(0, Math.floor((lon + 180) / 360 * MASK_W)));
-      const v = Math.min(MASK_H - 1, Math.max(0, Math.floor((90 - lat) / 180 * MASK_H)));
-      const i = v * MASK_W + u;
-      return (mask[i >> 3] >> (7 - (i & 7))) & 1;
-    };
-    const toVec = (lat, lon) => new THREE.Vector3(Math.cos(lat * deg) * Math.sin(lon * deg), Math.sin(lat * deg), Math.cos(lat * deg) * Math.cos(lon * deg));
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-    camera.position.set(0, 0, 4.1);
-    const globe = new THREE.Group();
-    scene.add(globe);
-
-    // latitude rows of dots: dense bright land, sparse faint ocean (as the Figma globe)
-    const pos = [], size = [], alpha = [];
-    const phone = window.matchMedia('(max-width: 600px)').matches;
-    const STEP = phone ? 1.6 : 1.1, ROW = phone ? 220 : 330;
-    for (let lat = -84; lat <= 84; lat += STEP) {
-      const n = Math.max(1, Math.round(Math.cos(lat * deg) * ROW));
-      const off = (Math.round(lat / STEP) % 2) * 0.5;
-      for (let k = 0; k < n; k++) {
-        const lon = ((k + off) / n) * 360 - 180;
-        const land = isLand(lat, lon);
-        if (!land && k % 3) continue;
-        const p = toVec(lat, lon);
-        pos.push(p.x, p.y, p.z); size.push(land ? 1 : 0.5); alpha.push(land ? 1 : 0.22);
-      }
-    }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('aSize', new THREE.Float32BufferAttribute(size, 1));
-    geo.setAttribute('aAlpha', new THREE.Float32BufferAttribute(alpha, 1));
-    const dotMat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false,
-      uniforms: { uScale: { value: 3 }, uIntro: { value: 0 } },
-      vertexShader: `
-        attribute float aSize; attribute float aAlpha;
-        uniform float uScale; uniform float uIntro;
-        varying float vAlpha;
-        void main() {
-          vec4 wp = modelMatrix * vec4(position, 1.0);
-          vec3 n = normalize(wp.xyz);
-          float facing = dot(n, normalize(cameraPosition - wp.xyz));
-          // intro: dots light up from the top of the globe down
-          float sweep = smoothstep(uIntro * 2.4 - 1.2, uIntro * 2.4 - 1.0, -position.y);
-          vAlpha = aAlpha * smoothstep(-0.1, 0.35, facing) * (0.4 + 0.6 * facing) * (1.0 - sweep);
-          gl_PointSize = aSize * uScale * (0.55 + 0.45 * max(facing, 0.0));
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }`,
-      fragmentShader: `
-        varying float vAlpha;
-        void main() {
-          float d = length(gl_PointCoord - 0.5);
-          if (d > 0.5) discard;
-          gl_FragColor = vec4(1.0, 1.0, 1.0, vAlpha * smoothstep(0.5, 0.3, d));
-        }`,
-    });
-    globe.add(new THREE.Points(geo, dotMat));
-
-    // markers are HTML so they keep the design-system look (16px, 1px white ring)
-    const label = document.createElement('div');
-    label.className = 'gm-label'; label.setAttribute('aria-hidden', 'true');
-    const markers = PLACES.map((p, i) => {
-      const el = document.createElement('button');
-      el.type = 'button';
-      el.className = 'gm' + (p.hub ? ' gm--hub' : '');
-      el.setAttribute('aria-label', `${p.name}: show in the list`);
-      el.addEventListener('click', () => goToPlace(i));
-      el.addEventListener('mouseenter', () => preview(i));
-      el.addEventListener('mouseleave', () => preview(-1));
-      markerLayer.appendChild(el);
-      return { el, v: toVec(p.lat, p.lon), place: p };
-    });
-    markerLayer.appendChild(label);
-
-    let rotX = VIEW_ALL[0] * deg, rotY = -VIEW_ALL[1] * deg, tX = rotX, tY = rotY, vX = 0, vY = 0;
-    let dragging = false, lx = 0, ly = 0, lastInteract = -1e9, spin = true;
-    const clampX = (x) => clamp(x, -55 * deg, 65 * deg);
-    const near = (from, to) => from + ((((to - from) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
-    const look = (lat, lon) => { tY = near(rotY, -lon * deg); tX = clampX(lat * deg); vX = vY = 0; };
-
-    wrap.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.gm')) return;
-      dragging = true; lx = e.clientX; ly = e.clientY; wrap.setPointerCapture(e.pointerId); wrap.classList.add('is-dragging');
-    });
-    wrap.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const s = 3.2 / wrap.clientWidth;
-      const dx = (e.clientX - lx) * s, dy = e.pointerType === 'touch' ? 0 : (e.clientY - ly) * s;
-      lx = e.clientX; ly = e.clientY;
-      tY += dx; tX = clampX(tX + dy); vY = dx; vX = dy; lastInteract = performance.now();
-    });
-    const end = () => { dragging = false; wrap.classList.remove('is-dragging'); };
-    wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
-    canvas.addEventListener('keydown', (e) => {
-      const k = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
-      if (!k) return;
-      e.preventDefault(); tX = clampX(tX + k[0] * 12 * deg); tY += k[1] * 12 * deg; lastInteract = performance.now();
-    });
-
-    function resize() {
-      const w = wrap.clientWidth, h = wrap.clientHeight;
-      if (!w || !h) return;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      // keep the whole sphere in frame whatever the column's shape
-      camera.fov = w < h ? 2 * Math.atan(Math.tan(15 * deg) / camera.aspect) / deg : 30;
-      camera.updateProjectionMatrix();
-      dotMat.uniforms.uScale.value = Math.max(phone ? 2.2 : 1.6, (Math.min(w, h) / 640) * 3.1) * renderer.getPixelRatio();
-    }
-    new ResizeObserver(resize).observe(wrap);
-    resize();
-
-    let active = -1, hover = -1, region = 'all', visible = true, prev = performance.now();
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(wrap);
-    const tmp = new THREE.Vector3(), cam = new THREE.Vector3();
-    function frame(now) {
-      requestAnimationFrame(frame);
-      const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
-      if (!visible) return;
-      if (!dragging) {
-        tY += vY; tX = clampX(tX + vX); vY *= 0.92; vX *= 0.92;
-        if (!reduceMotion && spin && active < 0 && now - lastInteract > 3500) tY += dt * 0.1;
-      }
-      const k = reduceMotion ? 1 : 1 - Math.pow(0.0025, dt);
-      rotX += (tX - rotX) * k; rotY += (tY - rotY) * k;
-      globe.rotation.set(rotX, rotY, 0);
-      globe.updateMatrixWorld();
-      renderer.render(scene, camera);
-
-      const w = wrap.clientWidth, h = wrap.clientHeight;
-      const shown = hover >= 0 ? hover : active;
-      markers.forEach((m, i) => {
-        tmp.copy(m.v).applyMatrix4(globe.matrixWorld);
-        const facing = tmp.clone().normalize().dot(cam.copy(camera.position).sub(tmp).normalize());
-        tmp.project(camera);
-        m.x = (tmp.x * 0.5 + 0.5) * w; m.y = (-tmp.y * 0.5 + 0.5) * h;
-        m.el.style.transform = `translate(${m.x}px, ${m.y}px) scale(var(--k))`;
-        m.el.classList.toggle('is-back', facing < 0.1);
-        m.el.classList.toggle('is-dim', region !== 'all' && m.place.region !== region);
-        m.el.classList.toggle('is-active', i === shown);
-        m.facing = facing;
-      });
-      if (shown >= 0 && markers[shown].facing > 0.25) {
-        const m = markers[shown];
-        label.textContent = m.place.name.replace(/ \(.*\)$/, '');
-        label.style.transform = `translate(${m.x}px, ${m.y}px) translate(-50%, calc(-100% - 20px))`;
-        label.classList.add('is-on');
-      } else label.classList.remove('is-on');
-    }
-    requestAnimationFrame(frame);
-
-    // intro: the dots sweep on from the north pole, then the markers pop
-    if (reduceMotion) dotMat.uniforms.uIntro.value = 1;
-    else {
-      markers.forEach((m) => m.el.style.setProperty('--k', 0));
-      ScrollTrigger.create({ trigger: wrap, start: 'top 85%', once: true, onEnter: () => {
-        gsap.to(dotMat.uniforms.uIntro, { value: 1, duration: 2.2, ease: 'power2.inOut' });
-        markers.forEach((m, i) => setTimeout(() => m.el.style.removeProperty('--k'), 1100 + i * 40));
-      } });
-    }
-
-    return {
-      look,
-      setRegion(r) { region = r; spin = r === 'all'; },
-      setActive(i) { active = i; },
-      setHover(i) { hover = i; },
-    };
-  }
-
-  /* ---------- state: region tab + office in focus ---------- */
-  let region = null, activePlace = -1, rowTriggers = [];
-  const focusView = () => {
-    if (!globeApi) return;
-    if (activePlace >= 0) { const p = PLACES[activePlace]; globeApi.look(p.lat, p.lon); }
-    else { const v = region === 'all' ? VIEW_ALL : REGIONS[region].view; globeApi.look(v[0], v[1]); }
-  };
-  function setActive(i) {
-    if (i === activePlace) return;
-    activePlace = i;
-    $$('[data-place]', list).forEach((el) => el.classList.toggle('is-active', +el.dataset.place === i));
-    if (globeApi) globeApi.setActive(i);
-    focusView();
-  }
-  function preview(i) { if (globeApi) globeApi.setHover(i); }
-
+  let region = null, fx = [];
   function renderList(r) {
-    rowTriggers.forEach((t) => t.kill()); rowTriggers = [];
+    fx.forEach((t) => t.kill()); fx = [];
     list.innerHTML = (r === 'all' ? REGION_ORDER : [r]).map(regionHTML).join('');
     tickClocks();
-    const rows = $$('[data-place]', list);
-    rows.forEach((el) => {
-      const i = +el.dataset.place;
-      el.addEventListener('mouseenter', () => preview(i));
-      el.addEventListener('mouseleave', () => preview(-1));
-      el.addEventListener('focus', () => setActive(i));
-      el.addEventListener('click', (e) => { if (!e.target.closest('a')) setActive(i); });
-      // dual scroll: the row crossing the middle of the screen turns the globe
-      rowTriggers.push(ScrollTrigger.create({ trigger: el, start: 'top 55%', end: 'bottom 55%',
-        onToggle: (s) => { if (s.isActive) setActive(i); } }));
-    });
-    // above or below the list, the globe goes back to the region view
-    rowTriggers.push(ScrollTrigger.create({ trigger: list, start: 'top 55%', end: 'bottom 55%',
-      onLeave: () => setActive(-1), onLeaveBack: () => setActive(-1) }));
     ScrollTrigger.refresh();
-    if (!reduceMotion) gsap.fromTo(rows, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.04, overwrite: true });
+    if (reduceMotion) return;
+    $$('.region', list).forEach((reg, k) => {
+      const card = $('.region-card', reg), img = $('.region-card__img img', reg);
+      const body = $$('.region-card__body > *', reg), rows = $$('.office', reg);
+      const first = k === 0;   // the first region is on screen: play now; the others play as they arrive
+      const st = (el) => (first ? {} : { scrollTrigger: { trigger: el, start: 'top 85%' } });
+      fx.push(gsap.fromTo(card, { autoAlpha: 0, y: 32 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out', ...st(card) }));
+      fx.push(gsap.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.6, ease: 'expo.out', ...st(card) }));
+      fx.push(gsap.fromTo(body, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.07, delay: 0.25, ease: 'power3.out', ...st(card) }));
+      // the photo drifts inside its frame as the card passes
+      fx.push(gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true } }));
+      // offices rise in column by column, row by row
+      fx.push(gsap.fromTo(rows, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out', stagger: 0.05,
+        scrollTrigger: { trigger: $('.offices', reg), start: 'top 88%' } }));
+    });
   }
 
   function setRegion(r, { scroll = false } = {}) {
@@ -449,8 +247,7 @@ function localTime(tz) {
       t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
     });
     list.setAttribute('aria-labelledby', `tab-${r}`);
-    if (globeApi) globeApi.setRegion(r);
-    const apply = () => { activePlace = -2; renderList(r); setActive(-1); };
+    const apply = () => renderList(r);
     if (reduceMotion || !list.children.length) apply();
     else gsap.to(list.children, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power1.in', overwrite: true, onComplete: apply });
     // bring the top of the list back into view if the reader was further down
@@ -466,19 +263,6 @@ function localTime(tz) {
       n.focus(); setRegion(n.dataset.region);
     });
   });
-
-  // a marker on the globe scrolls the list to its office
-  function goToPlace(i) {
-    const p = PLACES[i];
-    if (region !== 'all' && p.region !== region) setRegion(p.region);
-    requestAnimationFrame(() => setTimeout(() => {
-      const el = $(`[data-place="${i}"]`, list);
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      scrollToY(window.scrollY + r.top - window.innerHeight * 0.45 + 10);
-      setActive(i);
-    }, region === p.region || region === 'all' ? 0 : 260));
-  }
 
   // title: words rise in
   const words = splitWords($('.reach__title'), true);

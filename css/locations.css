@@ -1,7 +1,7 @@
 /* =========================================================
    SMITH — Company / Locations (Figma "About Us / Locations V2", 3036:6277)
-   Global reach is a fluid two-column layout: the dot globe is sticky
-   while the office list scrolls (dual scroll). The conversion module
+   Global reach is fluid: per region a wide HQ photo card, then the
+   offices in three columns (sm-office-col). The conversion module
    is a 1440 × 600 canvas scaled to the page width (--sw).
    Header, footer, chat, buttons and board dots: style.css.
    ========================================================= */
@@ -52,84 +52,33 @@
 .reach__tab[aria-selected="true"]::before { width: 8px; margin-right: 0; }
 .reach__tab:focus-visible { outline: 2px solid var(--power-blue); outline-offset: 2px; }
 
-/* ---------- body: sticky globe + list ---------- */
-.reach__body {
-  width: 100%; max-width: 1344px;
-  display: grid; grid-template-columns: minmax(0, 725fr) minmax(0, 543fr); gap: 76px;
-  align-items: start;
+/* ---------- list: a wide HQ card per region, then three columns of offices ---------- */
+.reach__list { width: 100%; max-width: 1344px; }
+.region + .region { margin-top: 96px; }
+.region-card {
+  position: relative; height: 440px; border-radius: 24px; overflow: hidden;
+  display: flex; align-items: flex-end; padding: 24px; isolation: isolate;
 }
-.reach__globe-col { position: sticky; top: 112px; height: min(713px, calc(100vh - 136px)); }
-.reach__globe { position: relative; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-.reach__globe.is-dragging { cursor: grabbing; }
-.reach__globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
-.reach__globe canvas:focus-visible { outline: 2px solid var(--power-blue); outline-offset: -2px; border-radius: 16px; }
-.reach__markers { position: absolute; inset: 0; pointer-events: none; }
+.region-card__img { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.region-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.region-card__img::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }   /* overlay/image */
+.region-card__body { display: flex; flex-direction: column; gap: 8px; font-weight: 500; }
+.region-card__title { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; }   /* sm/h3 */
+.region-card__addr, .region-card__contact { font-size: 24px; line-height: 30px; }   /* sm/h5 */
+.region-card__contact { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.region-card__contact a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* markers: power blue offices, voltage red HQs and operational hubs */
-.gm {
-  position: absolute; left: 0; top: 0;
-  width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0;
-  border: 1px solid #fff; border-radius: 50%;
-  background: var(--power-blue);
-  pointer-events: auto; cursor: pointer;
-  transition: opacity .35s, --k .35s cubic-bezier(.3, 1.6, .5, 1);
-  will-change: transform;
-}
-@property --k { syntax: '<number>'; inherits: false; initial-value: 1; }
-.gm--hub { background: var(--red); }
-.gm.is-back { opacity: 0; pointer-events: none; }
-.gm.is-dim { opacity: .25; }
-.gm.is-active { --k: 1.5; z-index: 2; }
-.gm.is-active::after {
-  content: ""; position: absolute; inset: -9px; border-radius: 50%;
-  border: 1px solid currentColor; color: #fff; opacity: 0;
-  animation: gm-ping 1.8s ease-out infinite;
-}
-@keyframes gm-ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
-.gm:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.gm-label {
-  position: absolute; left: 0; top: 0; z-index: 3;
-  padding: 6px 10px; border-radius: 4px;
-  background: rgba(0, 0, 0, .5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
-  opacity: 0; transition: opacity .3s;
-}
-.gm-label.is-on { opacity: 1; }
-
-/* ---------- list (sm-office-col) ---------- */
-.reach__list { min-width: 0; }
-.region + .region { margin-top: 64px; }
-.region-card { display: flex; gap: 32px; padding-bottom: 24px; }
-.region-card__img {
-  flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border-radius: 16px; min-height: 168px;
-}
-.region-card__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.region-card__img::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .2); }
-.region-card__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.region-card__title { font-weight: 400; font-size: 28px; line-height: 34px; }
-.region-card__info { font-size: 20px; line-height: 1.55; }
-.region-card__info a { display: block; line-height: 30px; }
-.region-card__info a.is-mail { font-weight: 500; line-height: 26px; }
-
+.offices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 76px; align-items: start; }
 .office {
   display: flex; flex-direction: column; gap: 6px;
   padding: 20px 0; border-top: 1px solid var(--muted);
-  cursor: pointer;
 }
-.region-card + .office { border-top: 0; }
 .office__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; white-space: nowrap; }
-.office__name { font-weight: 500; font-size: 20px; line-height: 26px; position: relative; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.office__name::before {
-  content: ""; position: absolute; left: -16px; top: 9px; width: 8px; height: 8px; border-radius: 2px;
-  background: var(--red); opacity: 0; transform: scale(0); transition: opacity .3s, transform .35s cubic-bezier(.3, 1.6, .5, 1);
-}
-.office.is-active .office__name { transform: translateX(16px); }
-.office.is-active .office__name::before { opacity: 1; transform: scale(1); }
+.office__name { font-weight: 500; font-size: 20px; line-height: 26px; }   /* sm/h6 */
 .office__time { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
-.office__addr { font-size: 14px; line-height: 20px; color: var(--muted); }
+.office__addr { font-size: 14px; line-height: 20px; color: var(--muted); }   /* sm/p4 */
 .office__phone { font-size: 14px; line-height: 20px; color: #fff; width: fit-content; }
-.office__phone:hover, .region-card__info a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.office:focus-visible { outline: 2px solid var(--power-blue); outline-offset: 4px; }
+.office__phone:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* =========================================================
    2. Conversion (sm-module--conversion / alt 3)
@@ -153,9 +102,8 @@
    Responsive
    ========================================================= */
 @media (max-width: 1180px) {
-  .reach__body { gap: 48px; }
-  .region-card { flex-direction: column; gap: 20px; }
-  .region-card__img { flex: none; aspect-ratio: 16 / 9; }
+  .offices { gap: 32px; }
+  .office__head { flex-wrap: wrap; white-space: normal; gap: 4px 16px; }
 }
 @media (max-width: 900px) {
   .reach { padding: 120px 20px 48px; gap: 32px; align-items: stretch; }
@@ -163,18 +111,12 @@
   .reach__tabs { gap: 20px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; justify-content: flex-start; }
   .reach__tabs::-webkit-scrollbar { display: none; }
   .reach__tab { flex: none; }
-  .reach__body { grid-template-columns: 1fr; gap: 24px; }
-  .reach__globe-col { position: sticky; top: 64px; z-index: 2; height: 46vh; background: var(--navy); margin: 0 -20px; }
-  .region-card { flex-direction: row; }
-  .region-card__img { flex: 1 1 0; aspect-ratio: auto; }
-  .region-card__title { font-size: 24px; line-height: 30px; }
-  .region-card__info { font-size: 16px; }
+  .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
+  .region-card { height: 360px; border-radius: 16px; }
+  .region-card__title { font-size: 32px; line-height: 38px; }
+  .region-card__addr, .region-card__contact { font-size: 18px; line-height: 26px; }
 }
 @media (max-width: 560px) {
-  .region-card { flex-direction: column; }
-  .region-card__img { flex: none; aspect-ratio: 16 / 9; }
-  .office__head { flex-wrap: wrap; white-space: normal; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .gm.is-active::after { animation: none; }
+  .offices { grid-template-columns: 1fr; gap: 0; }
+  .region-card { height: 320px; padding: 20px; }
 }
