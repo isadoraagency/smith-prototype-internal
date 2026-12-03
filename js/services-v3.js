@@ -167,22 +167,28 @@ tzNow.desks.forEach((x, i) => {
   a.dataset.len = (10 / 24) * C; a.dataset.c = C;
   a.setAttribute('transform', `rotate(${(x.startUtc / 24) * 360 - 90} 320 320)`);
   a.setAttribute('stroke-dasharray', `${reduceMotion ? a.dataset.len : 0} ${C}`);
-  // the hub's name, set along the gap inside its ring just before its working day
-  // starts, so it never crosses an arc or another ring; flipped on the lower half to stay upright
-  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  t.setAttribute('class', 'tz__lab');
-  t.setAttribute('text-anchor', 'middle');
-  t.textContent = $('span', offices[i]).textContent;
-  const lr = r - 27.5, half = (t.textContent.length * 13 * 0.68) / 2;
-  const phi = (x.startUtc / 24) * 2 * Math.PI - Math.PI / 2 - (half + 10) / lr;
-  let rot = (phi * 180) / Math.PI + 90;
-  rot = ((rot % 360) + 360) % 360;
-  if (rot > 90 && rot < 270) rot -= 180;
+  // the hub's name, level, in a small navy chip that sits on its ring (Figma sv3 / 05):
+  // placed at a set angle past the start of its working day, so it follows the arc
+  // through daylight-saving changes; drawn above the hand
+  const LAB = [{ deg: 78, dr: 11.4 }, { deg: 54.4, dr: -18.8 }, { deg: 34.1, dr: 3.2 }][i];
+  const name = $('span', offices[i]).textContent.toUpperCase();
+  const phi = ((x.startUtc / 24) * 360 - 90 + LAB.deg) * Math.PI / 180, lr = r + LAB.dr;
   const lx = 320 + lr * Math.cos(phi), ly = 320 + lr * Math.sin(phi);
+  const w = name.length * 13 * 0.68 - 13 * 0.08, h = 16, pad = 2.6;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'tz__lab');
+  const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bgRect.setAttribute('x', (lx - w / 2 - pad).toFixed(1));
+  bgRect.setAttribute('y', (ly - h / 2 - pad).toFixed(1));
+  bgRect.setAttribute('width', (w + 2 * pad).toFixed(1));
+  bgRect.setAttribute('height', (h + 2 * pad).toFixed(1));
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
   t.setAttribute('x', lx.toFixed(1));
   t.setAttribute('y', ly.toFixed(1));
-  t.setAttribute('transform', `rotate(${rot.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})`);
-  a.parentNode.appendChild(t);                    // above the hand, so the moving hand never hides a name
+  t.setAttribute('text-anchor', 'middle');
+  t.textContent = name;
+  g.append(bgRect, t);
+  a.parentNode.appendChild(g);
 });
 hand.setAttribute('transform', `rotate(${handAngle(tzNow.utcH) - (reduceMotion ? 0 : 140)} 320 320)`);
 setInterval(() => paintText(clockState()), 30000);

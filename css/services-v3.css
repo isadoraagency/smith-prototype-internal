@@ -109,7 +109,8 @@
 .sv-offices .tz-office time { margin-left: 4px; }
 /* three hubs, one ring each; the visitor's nearest office sits apart, after a rule */
 .sv-dial .tz__hours { stroke-width: 18; }
-.tz__lab { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; fill: #fff; dominant-baseline: middle; paint-order: stroke; stroke: var(--navy); stroke-width: 6px; stroke-linejoin: round; }
+.tz__lab text { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; fill: var(--paper); dominant-baseline: central; }
+.tz__lab rect { fill: var(--navy); }
 .sv-offices .tz-near {
   display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 20px; margin-left: 8px;
   border-left: 1px solid rgba(185, 202, 235, .35); font-size: 16px; line-height: 20px; color: #fff;
