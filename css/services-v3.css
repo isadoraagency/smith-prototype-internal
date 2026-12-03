@@ -5,7 +5,7 @@
    · one background layer (.sv-bg) whose colour is scrubbed between
      scenes, so sections never meet at a hard edge
    · 01: a camera flies to each capability card in turn (CSS 3D)
-   · 03: a circuit-board assembly rendered with three.js (WebGL)
+   · 03: Earth at night behind the lifecycle stages (sticky)
    Loaded after style.css + services.css (header, footer, CTA,
    buttons, chip and market note come from those).
    ========================================================= */
@@ -124,23 +124,26 @@
 .sv-checks svg { flex: 0 0 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--blue); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- 03: the lifecycle ----------
-   a reading section, not a scene: the heading and the floating component
-   stay on screen (sticky) while all five stages scroll past on the right */
+   a reading section, not a scene: Earth at night (Figma 3316:1678) holds
+   full screen behind it (sticky) with a 50% navy overlay, the heading
+   holds on the left and all five stages scroll past on the right */
 .sv-cycle {
-  height: auto; min-height: 0; overflow: visible; padding: 0 48px;
+  height: auto; min-height: 0; overflow: clip; padding: 0 48px;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); column-gap: 64px;
 }
-.sv-cycle__aside { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 128px 0 40px; }
-.sv-cycle__title { max-width: 600px; position: relative; z-index: 1; }
-/* the component: a 1440 × 900 stage (as in Homepage R3) scaled to fit its box, in CSS 3D */
-.sv-comp { position: relative; flex: 1; min-height: 0; perspective: 1700px; perspective-origin: 52% 46%; }
-.sv-comp__world {
-  position: absolute; left: 50%; top: 46%; width: 1440px; height: 900px; margin: -466px 0 0 -724px;
-  transform-style: preserve-3d; transform-origin: 724px 466px; scale: var(--cs, 1); translate: 4% 0; will-change: transform, opacity; opacity: 0;
+.sv-cycle__bg {
+  grid-row: 1 / span 2; grid-column: 1 / -1; align-self: start;
+  position: sticky; top: 0; height: 100vh; height: 100svh; margin: 0 -48px; overflow: hidden; z-index: 0;
 }
-.sv-comp__img { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; max-width: none; will-change: transform, opacity; }
-.sv-comp__layer { opacity: 0; }
-.sv-comp__shadow { position: absolute; left: 474px; top: 610px; width: 520px; height: 90px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 8, 18, .55), rgba(0, 8, 18, 0)); filter: blur(6px); }
+/* as in Figma: the photo is 125% of the frame, right-aligned, so the horizon sits just under the heading */
+.sv-cycle__globe {
+  position: absolute; left: -25%; top: -6%; width: 125%; height: 112%; max-width: none;
+  object-fit: cover; object-position: 50% 30%; transform-origin: 60% 40%; will-change: transform;
+}
+.sv-cycle__bg::after { content: ""; position: absolute; inset: 0; background: rgba(0, 37, 62, .5); }
+.sv-cycle__aside { grid-row: 1; grid-column: 1; position: sticky; top: 0; height: 100vh; height: 100svh; padding: 128px 0 40px; z-index: 1; }
+.sv-cycle__title { max-width: 600px; position: relative; }
+.sv-cycle__list { grid-row: 1; grid-column: 2; position: relative; z-index: 1; }
 .sv-cycle__list { list-style: none; margin: 0; padding: 128px 0 22vh; }
 .sv-cycle__item { display: flex; flex-direction: column; gap: 12px; padding: 40px 0; border-top: 1px solid rgba(185, 202, 235, .2); }
 .sv-cycle__item:last-child { border-bottom: 1px solid rgba(185, 202, 235, .2); }
@@ -229,14 +232,16 @@
   .sv-metric p { display: none; }
   .sv-watch__inner { grid-template-columns: 1fr; }
   .sv-cycle { grid-template-columns: 1fr; padding: 0 24px; }
-  .sv-cycle__aside { position: relative; height: auto; padding: 112px 0 0; }
-  .sv-comp { flex: none; height: min(62vw, 420px); }
-  .sv-comp__world { translate: 0 0; }
+  .sv-cycle__bg { margin: 0 -24px; }
+  .sv-cycle__aside { grid-row: 1; grid-column: 1; position: relative; height: auto; padding: 112px 0 0; }
+  .sv-cycle__list { grid-row: 2; grid-column: 1; }
+  .sv-cycle__globe { left: -60%; width: 160%; }
   .sv-cycle__list { padding: 8px 0 96px; }
 }
 @media (max-width: 720px) {
   .sv-clock__title, .sv-quality__title { left: 16px; right: 16px; width: auto; }
   .sv-cycle { padding: 0 16px; }
+  .sv-cycle__bg { margin: 0 -16px; }
   .sv-cycle__item { padding: 28px 0; gap: 8px; }
   .sv-cycle__text { padding-left: 0; }
   .sv-set { width: calc(100vw - 32px); grid-template-columns: 1fr; gap: 24px; translate: -50% -50%; }
@@ -266,3 +271,6 @@
 .sv-static .sv-caps { position: static; width: auto; height: auto; clip: auto; white-space: normal; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; list-style: none; padding: 0 48px 96px; }
 .sv-static .sv-caps li { display: flex; flex-direction: column; gap: 8px; }
 .sv-static .sv-caps b { font-weight: 500; font-size: 24px; }
+
+/* the footer circuit is wider than a phone screen: keep it from widening the page (as on A&D) */
+.page-sv3 .footer { overflow-x: clip; }
