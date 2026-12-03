@@ -408,6 +408,7 @@ if (!reduceMotion) {
   const proofInner = $('.sv-proof__inner', proof);
   const metricRows = $$('.sv-metric', proof);
   proof.classList.add('is-fly');
+  document.body.classList.add('sv-overlap');      // the proof screen overlaps the lifecycle's last screen (css)
   const fullBox = () => ({ left: 0, top: 0, width: proofInner.clientWidth, height: proofInner.clientHeight });
   const slotBox = () => ({ left: proofSlot.offsetLeft, top: proofSlot.offsetTop, width: proofSlot.offsetWidth, height: proofSlot.offsetHeight });
   gsap.set(metricRows, { autoAlpha: 0, y: 40 });
