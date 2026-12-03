@@ -522,3 +522,144 @@
   .convert__specialist { flex-direction: column; align-items: flex-start; }
 }
 
+
+/* =========================================================
+   MOBILE (Figma "industries / aerospace-defense / mobile",
+   3282:2451). At ≤720px the pinned 1440 × 900 canvases are
+   switched off and every module flows in a single column:
+   24px gutters, 48px section padding, mobile type.
+   js/aerospace.js swaps the pinned timelines for scroll reveals.
+   ========================================================= */
+.ov__line--m, .apps__cap { display: none; }
+@media (max-width: 720px) {
+  .scene { height: auto; min-height: 0; }
+  .page-ad .footer { overflow-x: clip; }   /* the footer circuit runs 260% wide; never widen the page */
+  .scene > .canvas { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none; }
+
+  /* ---- hero → overview ---- */
+  .ad-stage { display: flex; flex-direction: column; }
+  .ad-stage .hero-media { position: relative; inset: auto; order: -1; height: 100svh; min-height: 640px; clip-path: none !important; }
+  .hero-media img { object-position: 72% 50%; }
+  .ad-hero { top: calc(max(100svh, 640px) * .62); translate: none; left: 24px; right: 24px; }
+  .ad-hero__title { font-size: 40px; line-height: 46px; }
+  .ad-stage .canvas { padding: 48px 24px; display: flex; flex-direction: column; gap: 40px; }
+  .ov__line { display: none; }
+  .ov__line--m { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 300px; overflow: visible; }
+  .ov__slot {
+    position: relative; left: auto; top: auto; z-index: 1;
+    width: 220px; height: 220px; margin: 0 auto;
+    background: url("../assets/img/ad/hero.jpg") 70% 31% / auto 205% no-repeat;
+  }
+  .ov__marker { left: 309px; top: 148px; z-index: 1; }
+  .ov__statement { position: static; width: auto; font-size: 24px; line-height: 32px; }
+  .ov__card { position: static; width: auto; min-height: 0; padding: 32px; }
+  .ov__card b { font-size: 40px; line-height: 46px; }
+  .ov__card h2 { font-size: 24px; line-height: 30px; max-width: none; }
+
+  /* ---- applications ---- */
+  .apps .canvas { display: flex; flex-direction: column; padding: 0 0 48px; }
+  .apps__ui { display: contents; }
+  .apps__intro { position: relative; order: 0; top: auto; min-height: 560px; padding: 242px 24px 0; font-size: 32px; line-height: 38px; }
+  .apps__intro br { display: none; }
+  .apps__intro br + .wm { margin-left: .27em; }
+  .apps__topwrap { inset: 0 0 auto 0; height: 560px; transform-origin: 50% 50%; }
+  .apps__top { left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+  .apps__tabs {
+    position: relative; order: 1; left: auto; top: auto;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+    padding: 0 24px; scroll-padding-inline: 24px; gap: 12px;
+  }
+  .apps__tabs::-webkit-scrollbar { display: none; }
+  .apps__tab { flex: none; white-space: nowrap; scroll-snap-align: start; }
+  /* the aircraft: the right-hand part of the 1440 canvas (x 560–1440), scaled to the screen width (--k) */
+  .apps__zoom { position: relative; order: 2; inset: auto; width: 100%; height: calc(700px * var(--k, .426)); margin-top: 24px; overflow: hidden; }
+  .apps__visual { width: 1440px; height: 900px; inset: auto; left: 0; top: 0; transform-origin: 0 0; transform: translate(calc(-560px * var(--k, .426)), calc(-170px * var(--k, .426))) scale(var(--k, .426)); }
+  .hl__label { display: none; }
+  .hl__detail { scale: 1.3; }
+  .apps__cap {
+    display: block; order: 3; min-height: 16px; padding: 0 24px; text-align: right;
+    font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan);
+  }
+  .apps__panels { position: relative; order: 4; left: auto; top: auto; width: auto; margin-top: 32px; padding: 0 24px; }
+  .apps__panel { position: static; width: auto; display: none; }
+  .apps__panel.is-active { display: block; }
+  .apps__panel h3 { font-size: 28px; line-height: 34px; }
+  .apps__panel p { margin-top: 20px; font-size: 18px; line-height: 27px; }
+  .apps__tags { flex-direction: row; flex-wrap: wrap; column-gap: 20px; row-gap: 8px; }
+  .apps__tag { height: 32px; font-size: 12px; }
+
+  /* ---- realities ---- */
+  .scene.real { background: var(--cobalt); }
+  .real .canvas { padding: 0 0 48px; }
+  .real__nosewrap { top: 280px; width: 200vw; }
+  .real__fill { display: none; }
+  .real__title { position: relative; top: auto; min-height: 560px; padding: 236px 24px 0; font-size: 28px; line-height: 34px; }
+  .real__track {
+    position: relative; left: auto; top: auto; width: auto; height: auto;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 0 24px; scroll-padding-inline: 24px; gap: 12px;
+  }
+  .real__track::-webkit-scrollbar { display: none; }
+  .rcard { flex: 0 0 300px; height: 400px; scroll-snap-align: start; box-shadow: none; }
+  .rcard h3 { font-size: 28px; line-height: 36px; }
+  .rcard p { font-size: 16px; line-height: 24px; }
+  .real__track .board-dots { flex: 0 0 6px; }
+  .real__cta { position: relative; left: auto; top: auto; width: auto; margin-top: 32px; padding: 0 24px; flex-direction: column; gap: 12px; }
+  .real__cta .board-dots { display: none; }
+  .ctacard { flex-direction: column; align-items: flex-start; gap: 12px; padding: 12px; background: rgba(0, 0, 0, .5); }
+  .ctacard__text { font-size: 18px; line-height: 24px; }
+  .scene.real .canvas { pointer-events: auto; }
+
+  /* ---- quality ---- */
+  #quality { margin-top: 0; min-height: 0; background: var(--paper); }
+  #quality::before { top: 0; }
+  .quality { padding: 48px 24px; }
+  .quality__body { row-gap: 40px; }
+  .quality__head .section__title { font-size: 32px; line-height: 38px; }
+  .quality__head p { font-size: 16px; line-height: 24px; }
+  .quality__head .btn { margin-top: 8px; }
+  .argus__title { font-size: 24px; line-height: 30px; }
+  .argus__sub { font-size: 18px; line-height: 24px; }
+  .argus__text { font-size: 16px; line-height: 24px; }
+  .argus__scan { flex-basis: 175px; height: 175px; }
+  .argus__bar { height: 40px; padding: 0 16px; }
+  .argus__status { display: none; }
+  .argus__line { top: 40px; }
+  .argus__flag { top: 36%; }
+  .argus__flag em { font-size: 10px; padding: 2px 6px; }
+  .std h3 { font-size: 20px; line-height: 26px; }
+  .std p { font-size: 16px; line-height: 24px; }
+
+  /* ---- market intelligence ---- */
+  .market { height: auto; min-height: 0; }
+  .market__stage { position: relative; inset: auto; }
+  .market__cover { display: none; }
+  .market__canvas { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none; padding: 48px 0; }
+  .market__title { position: static; padding: 0 24px; font-size: 32px; line-height: 38px; }
+  .market__rail { position: static; margin-top: 40px; }
+  .market__track {
+    width: auto; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    padding: 0 24px; scroll-padding-inline: 24px; align-items: stretch;
+  }
+  .market__track::-webkit-scrollbar { display: none; }
+  .market__track .sep { height: auto; align-self: stretch; width: 6px; flex: none; }
+  .mfeat { width: calc(100vw - 48px); height: auto; min-height: 380px; padding: 24px; gap: 20px; scroll-snap-align: start; }
+  .mfeat h3 { font-size: 28px; line-height: 36px; }
+  .mfeat__meta { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .mcard { width: 280px; height: auto; scroll-snap-align: start; }
+  .mcard h3 { font-size: 24px; line-height: 30px; }
+  .market__actions { position: static; margin-top: 40px; padding: 0 24px; flex-direction: column; align-items: flex-start; gap: 32px; }
+
+  /* ---- conversion ---- */
+  #contact { margin-top: 0; box-shadow: none; }
+  .convert { display: flex; flex-direction: column; min-height: 0; padding: 48px 24px 0; }
+  .convert .section__title { font-size: 32px; line-height: 38px; }
+  .convert__row { width: auto; margin: 32px 0 0; }
+  .convert__row > .board-dots { display: none; }
+  .convert__specialist { gap: 16px; }
+  .convert__avatar { width: 72px; height: 72px; }
+  .convert__specialist .cta-card { flex-direction: column; align-items: flex-start; height: auto; padding: 12px; gap: 12px; background: var(--navy); }
+  .convert__specialist .cta-card p { flex: none; font-size: 18px; line-height: 24px; text-align: left; }
+  .convert__backdrop { position: relative; inset: auto; order: 3; opacity: 1; height: 330px; margin: -16px -24px 0; z-index: 0; }
+  .convert__bg { left: -8%; top: auto; bottom: -24%; width: 175%; }
+}

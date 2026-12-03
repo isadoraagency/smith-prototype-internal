@@ -9,6 +9,10 @@ gsap.registerPlugin(ScrollTrigger);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+// phones (Figma mobile frame 3282:2451): no pinned canvases, one flowing column
+const mobileMQ = window.matchMedia('(max-width: 720px)');
+const isMobile = mobileMQ.matches;
+mobileMQ.addEventListener('change', () => window.location.reload());
 
 /* ---------------------------------------------------------
    1. Smooth scrolling
@@ -28,6 +32,8 @@ if (!reduceMotion) {
 function fitCanvas() {
   const s = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
   document.documentElement.style.setProperty('--s', s.toFixed(4));
+  // mobile: the Applications aircraft (canvas x 560–1440) spans the screen width
+  document.documentElement.style.setProperty('--k', (document.documentElement.clientWidth / 880).toFixed(4));
 }
 fitCanvas();
 window.addEventListener('resize', fitCanvas);
@@ -121,6 +127,7 @@ function circleTarget() {
     scale: k,
   };
 }
+if (!isMobile) {
 gsap.set(heroMedia, { clipPath: () => `circle(${Math.hypot(innerWidth, innerHeight)}px at 50% 50%)` });
 gsap.set('#ovCard', { autoAlpha: 0, y: 40 });
 gsap.set(statement, { autoAlpha: 0 });
@@ -142,6 +149,25 @@ stageTl
   .to(words, { opacity: 1, stagger: 0.05, duration: 0.3 }, 2.6)
   .to('#ovCard', { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 3.4)
   .to({}, { duration: 0.6 });
+} else {
+  // mobile: the hero is a full screen of its own; the overview below it
+  // reveals as it arrives — circle, line, marker, statement word by word, card
+  const mPath = prepLine($('.ov__path--m'));
+  if (reduceMotion) {
+    gsap.set(mPath, DRAWN); gsap.set('.ov__marker', { scale: 1, rotate: 45 }); gsap.set(words, { opacity: 1 });
+  } else {
+    gsap.to('#heroCopy', { y: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: heroMedia, start: 'top top', end: 'bottom 45%', scrub: true } });
+    gsap.to(heroImg, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: heroMedia, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.timeline({ scrollTrigger: { trigger: slot, start: 'top 85%', toggleActions: 'play none none reverse' } })
+      .fromTo(slot, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'expo.out' }, 0)
+      .to(mPath, { ...DRAWN, duration: 1.6, ease: 'power2.inOut' }, 0.2)
+      .fromTo('.ov__marker', { scale: 0, rotate: 45 }, { scale: 1, rotate: 45, duration: 0.5, ease: 'back.out(2.5)' }, 1.1);
+    gsap.fromTo(words, { opacity: 0.18 }, { opacity: 1, stagger: 0.05, ease: 'none',
+      scrollTrigger: { trigger: statement, start: 'top 80%', end: 'bottom 55%', scrub: true } });
+    gsap.from('#ovCard', { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out',
+      scrollTrigger: { trigger: '#ovCard', start: 'top 90%', toggleActions: 'play none none reverse' } });
+  }
+}
 
 /* ---------------------------------------------------------
    6. Applications — intro title → tabs, panel and aircraft;
@@ -157,7 +183,8 @@ let activeTab = 0;
 let activeTag = 0;
 let appsReady = false;
 
-gsap.set('.apps__ui, .apps__visual[data-visual="0"]', { autoAlpha: 0 });
+if (!isMobile) gsap.set('.apps__ui, .apps__visual[data-visual="0"]', { autoAlpha: 0 });
+const appsCap = $('.apps__cap');
 visuals[0].classList.add('is-active');
 $$('.apps__draw path').forEach(prepLine);
 
@@ -167,6 +194,7 @@ function showHighlight(j) {
     gsap.to(h, { autoAlpha: on ? 1 : 0, duration: on ? 0.6 : 0.3, ease: 'power2.out', overwrite: true });
     if (on) gsap.fromTo($$('.hl__detail, .hl__label', h), { scale: 0.92, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(1.6)', delay: 0.15, overwrite: true });
   });
+  if (appsCap) appsCap.textContent = activeTab === 0 && highlights[j] ? $('.hl__label', highlights[j]).textContent : '';
   const dim = activeTab === 0 && highlights[j] && highlights[j].dataset.dim === '1';
   visuals[0].classList.toggle('is-dim', !!dim);
   // the rest of the aircraft drops to 30% while a part is highlighted, so the
@@ -203,7 +231,11 @@ function setTab(i) {
   });
   setTag(-1);
 }
-tabs.forEach((t, i) => t.addEventListener('click', () => setTab(i)));
+tabs.forEach((t, i) => t.addEventListener('click', () => {
+  setTab(i);
+  // mobile: the tab row scrolls sideways, keep the chosen tab in view
+  if (isMobile) t.parentElement.scrollTo({ left: t.offsetLeft - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
+}));
 panels.forEach((p) => {
   $$('.apps__tag', p).forEach((tag, j) => {
     // hover / focus shows that part of the aircraft; a tap (touch) does the same
@@ -229,7 +261,7 @@ appsIntro.innerHTML = appsIntro.innerHTML
   .map((part) => (/^<br/i.test(part) ? part : part.trim().split(/\s+/)
     .map((w) => `<span class="wm"><span class="wd">${w}</span></span>`).join(' ')))
   .join('');
-if (!reduceMotion) {
+if (!reduceMotion && !isMobile) {
   gsap.fromTo('.apps__topwrap', { y: -760, scale: 0.42 }, {
     y: 0, scale: 1, ease: 'power2.out',
     scrollTrigger: { trigger: apps, start: 'top bottom', end: 'top top', scrub: 1 },
@@ -240,7 +272,35 @@ if (!reduceMotion) {
   });
 }
 
-const appsTl = gsap.timeline({
+if (isMobile) {
+  // mobile: the title rises in over the top-view aircraft, which turns in slowly
+  if (!reduceMotion) {
+    gsap.fromTo('.apps__intro .wd', { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.07, ease: 'expo.out',
+      scrollTrigger: { trigger: '.apps__intro', start: 'top 60%', toggleActions: 'play none none reverse' } });
+    gsap.fromTo('.apps__top', { rotate: -12, scale: 0.85 }, { rotate: 8, scale: 1.05, ease: 'none',
+      scrollTrigger: { trigger: '.apps__intro', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+  // the parts of the aircraft light up in turn while it is on screen; a tap
+  // picks one (and holds the autoplay for a while)
+  let auto = 0, holdUntil = 0;
+  const step = () => {
+    if (Date.now() < holdUntil || activeTab !== 0) return;
+    const n = $$('.apps__tag', panels[0]).length;
+    setTag((activeTag + 1 + n) % n);
+  };
+  ScrollTrigger.create({
+    trigger: '.apps__zoom', start: 'top 75%', end: 'bottom 15%',
+    onToggle: (st) => {
+      clearInterval(auto); auto = 0;
+      if (!st.isActive) return;
+      if (activeTag < 0) setTag(0);
+      if (!reduceMotion) auto = setInterval(step, 2600);
+    },
+  });
+  $$('.apps__tag, .apps__tab').forEach((el) => el.addEventListener('click', () => { holdUntil = Date.now() + 8000; }));
+}
+
+const appsTl = isMobile ? null : gsap.timeline({
   defaults: { ease: 'none' },
   scrollTrigger: {
     // the pin only covers the reveal; the list is explored by hovering it
@@ -257,14 +317,14 @@ const appsTl = gsap.timeline({
     },
   },
 });
-appsTl
+if (appsTl) appsTl
   .fromTo('.apps__intro', { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -60, duration: 1 }, 0.4)
   .fromTo('.apps__top', { autoAlpha: 0.55, scale: 1, rotate: 0 }, { autoAlpha: 0, scale: 0.7, rotate: 18, duration: 1.4, ease: 'power2.in' }, 0.3)
   .fromTo('.apps__visual[data-visual="0"]', { autoAlpha: 0, scale: 1.15, x: 80 }, { autoAlpha: 1, scale: 1, x: 0, duration: 1.4, ease: 'power2.out' }, 1.1)
   .fromTo('.apps__ui', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'power2.out' }, 1.6)
   .to({}, { duration: 0.6 });                  // 3.0: revealed, held briefly
 // keep the visual's own transform free for the scrubbed entrance
-gsap.set('.apps__visual[data-visual="0"]', { transformOrigin: '70% 50%' });
+if (!isMobile) gsap.set('.apps__visual[data-visual="0"]', { transformOrigin: '70% 50%' });
 
 /* ---------------------------------------------------------
    7. Realities — title over the nose wireframe, then the four
@@ -274,7 +334,7 @@ gsap.set('.apps__visual[data-visual="0"]', { transformOrigin: '70% 50%' });
 const rcards = $$('.rcard');
 const rseps = $$('.real__track .board-dots');
 gsap.set(rcards, { '--c': 1 });
-gsap.set('.real__track, .real__cta', { autoAlpha: 0 });
+if (!isMobile) gsap.set('.real__track, .real__cta', { autoAlpha: 0 });
 
 // Realities intro title: words (the muted half keeps its beige) that light up
 // one by one with the scroll once the section is pinned, like the overview
@@ -287,6 +347,21 @@ realTitle.innerHTML = Array.from(realTitle.childNodes).map((n) => (n.nodeType ==
   ? wrapWords(n.textContent.replace(/&/g, '&amp;'))
   : wrapWords(n.textContent.replace(/&/g, '&amp;'), ' wd--muted'))).join(' ');
 
+if (isMobile) {
+  // mobile: the title lights up word by word over the nose wireframe, the
+  // cards rise in and swipe sideways, the CTA cards follow
+  if (reduceMotion) gsap.set('.real__title .wd', { opacity: 1, color: '#ffffff' });
+  else {
+    gsap.fromTo('.real__title .wd', { opacity: 0.15 }, { opacity: 1, color: '#ffffff', stagger: 0.12, ease: 'none',
+      scrollTrigger: { trigger: '.real__title', start: 'top 45%', end: 'bottom 60%', scrub: true } });
+    gsap.fromTo('.real__nose', { scale: 1.12 }, { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '#realities', start: 'top bottom', end: 'center top', scrub: true } });
+    gsap.fromTo(rcards, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out',
+      scrollTrigger: { trigger: '.real__track', start: 'top 85%', toggleActions: 'play none none reverse' } });
+    gsap.from('.real__cta .ctacard', { autoAlpha: 0, y: 30, duration: 0.8, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.real__cta', start: 'top 90%', toggleActions: 'play none none reverse' } });
+  }
+} else {
 const realTl = gsap.timeline({
   defaults: { ease: 'power2.inOut' },
   scrollTrigger: {
@@ -332,6 +407,7 @@ realTl
   .to(lastCard, { boxShadow: '0 30px 60px rgba(0, 10, 20, 0)', duration: 0.4 }, '<')
   .to('.real__cta', { autoAlpha: 0, duration: 0.4 }, '<')
   .to({}, { duration: 0.9 });
+}
 
 /* ---------------------------------------------------------
    7b. Applications → Realities: one continuous zoom. As the
@@ -340,7 +416,7 @@ realTl
        nose to the lower left) arrives from further out and settles,
        so it reads as flying into the nose.
    --------------------------------------------------------- */
-if (!reduceMotion) {
+if (!reduceMotion && !isMobile) {
   // One camera move, no overlap: the Applications aircraft is pushed in on its
   // cockpit and slid onto the spot where the Realities close-up has its cockpit;
   // it is gone before the close-up resolves out of the same point and keeps
@@ -471,7 +547,7 @@ const track = $('#marketTrack');
 const canvasS = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
 const screenRight = () => 720 + window.innerWidth / (2 * canvasS());
 const travel = () => Math.min(0, screenRight() - 48 - track.scrollWidth);
-gsap.set('.market__actions', { autoAlpha: 0, y: 20 });
+if (!isMobile) gsap.set('.market__actions', { autoAlpha: 0, y: 20 });
 
 // title: words that light up one by one with the scroll (like the Realities title)
 const marketTitle = $('.market__title');
@@ -514,10 +590,24 @@ window.addEventListener('resize', sizePlane);
 sizePlane();
 
 
-const marketTl = gsap.timeline({
+if (isMobile) {
+  // mobile: the title lights up, the airliner pulls away with the scroll and the
+  // cards swipe sideways (featured first)
+  if (reduceMotion) gsap.set('.market__title .wd', { opacity: 1, color: '#ffffff' });
+  else {
+    gsap.fromTo('.market__title .wd', { opacity: 0.15 }, { opacity: 1, color: '#ffffff', stagger: 0.14, ease: 'none',
+      scrollTrigger: { trigger: '.market__title', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    gsap.to(planeState, { f: PLANE_N - 1, ease: 'none', onUpdate: () => drawPlane(),
+      scrollTrigger: { trigger: market, start: 'top 15%', end: 'bottom top', scrub: true } });
+    gsap.from('.market__track > a', { autoAlpha: 0, x: 60, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: '.market__rail', start: 'top 85%', toggleActions: 'play none none reverse' } });
+  }
+}
+const marketTl = isMobile ? null : gsap.timeline({
   defaults: { ease: 'none' },
   scrollTrigger: { trigger: market, start: 'top top', end: '+=600%', pin: true, scrub: 1, invalidateOnRefresh: true },
 });
+if (marketTl) {
 marketTl
   .fromTo('.market__cover', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 0)
   .fromTo('.market__bg', { scale: 1.08 }, { scale: 1, duration: 2.4 }, 0)
@@ -534,6 +624,7 @@ marketTl
 // last screen of the pin (1 of 6): Conversion slides up over the scene,
 // which only darkens a little beneath it
 marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 5, ease: 'power1.in' });
+}
 
 /* ---------------------------------------------------------
    10b. Conversion — slides up over the Market scene; its content
@@ -693,7 +784,7 @@ if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 (() => {
   const cta = document.querySelector('.real__cta');
   const chat = document.getElementById('chatBtn');
-  if (!cta || !chat) return;
+  if (!cta || !chat || isMobile) return;
   let on = false;
   gsap.ticker.add(() => {
     const v = cta.style.visibility !== 'hidden' && parseFloat(cta.style.opacity || '0') > 0.05;
