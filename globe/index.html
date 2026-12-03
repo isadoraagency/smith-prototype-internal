@@ -73,6 +73,8 @@
   }
   .marker.office { background: var(--red); }
   .marker.hub { background: var(--blue); }
+  /* both a Smith office and an operational hub: half red, half blue */
+  .marker.both { background: linear-gradient(90deg, var(--red) 50%, var(--blue) 50%); }
   .marker.dim { opacity: 0.35; }
   .marker.hidden, .marker.hidden.dim { opacity: 0; pointer-events: none; }
   .marker.featured {
@@ -93,7 +95,7 @@
     border: 1.5px solid currentColor; animation: ping 1.8s ease-out infinite;
   }
   .marker.office.active { color: var(--red); }
-  .marker.hub.active { color: var(--blue); }
+  .marker.hub.active, .marker.both.active { color: var(--blue); }
   .marker:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   @keyframes ping { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.6); opacity: 0; } }
   .tip {
@@ -153,6 +155,7 @@
     padding: 8px 12px 8px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px;
   }
   .places button i { width: 7px; height: 7px; border-radius: 50%; }
+  .places .dots { display: inline-flex; gap: 3px; }
   .places button:hover, .places button[aria-pressed="true"] { background: var(--chip-on); }
   .places button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .langs { margin: 0; font-size: 15px; font-weight: 300; }
@@ -211,7 +214,7 @@
     <div class="tabs" role="tablist" aria-label="Region">
       <button class="tab" role="tab" id="tab-all" data-region="all">All</button>
       <button class="tab" role="tab" id="tab-americas" data-region="americas">Americas</button>
-      <button class="tab" role="tab" id="tab-apac" data-region="apac">Asia Pacific</button>
+      <button class="tab" role="tab" id="tab-apac" data-region="apac">APAC</button>
       <button class="tab" role="tab" id="tab-emea" data-region="emea">EMEA</button>
     </div>
     <div class="card" role="tabpanel" id="panel">
@@ -237,19 +240,20 @@
   const IMG = { apac: "img/region-apac.jpg", americas: "img/region-americas.jpg" };   // region photos from the Figma region cards
   // Smith's 20 locations, from smithweb.com news releases and Wikipedia (Nov 2026).
   // type "office" (red) = sales office; "hub" (blue) = operational hub with testing and logistics.
+  // office: true on a hub = it is both (Houston, Amsterdam, Hong Kong): red and blue dots.
   const PLACES = [
-    { name: "São Paulo", lat: -23.55, lon: -46.63, type: "office", region: "americas", featured: true },
-    { name: "Houston", lat: 29.76, lon: -95.37, type: "hub", region: "americas", label: "Headquarters & operational hub" },
+    { name: "Houston", lat: 29.76, lon: -95.37, type: "hub", office: true, region: "americas", label: "Headquarters & operational hub", featured: true },
+    { name: "São Paulo", lat: -23.55, lon: -46.63, type: "office", region: "americas" },
     { name: "Austin", lat: 30.27, lon: -97.74, type: "office", region: "americas" },
     { name: "New York", lat: 40.71, lon: -74.01, type: "office", region: "americas" },
     { name: "Tampa", lat: 27.95, lon: -82.46, type: "office", region: "americas" },
     { name: "Guadalajara", lat: 20.66, lon: -103.35, type: "office", region: "americas" },
-    { name: "Amsterdam", lat: 52.37, lon: 4.90, type: "hub", region: "emea", label: "European headquarters & operational hub" },
+    { name: "Amsterdam", lat: 52.37, lon: 4.90, type: "hub", office: true, region: "emea", label: "European headquarters & operational hub" },
     { name: "London", lat: 51.51, lon: -0.13, type: "office", region: "emea" },
     { name: "Munich", lat: 48.14, lon: 11.58, type: "office", region: "emea" },
     { name: "Berlin", lat: 52.52, lon: 13.40, type: "office", region: "emea" },
     { name: "Cluj-Napoca", lat: 46.77, lon: 23.59, type: "office", region: "emea" },
-    { name: "Hong Kong", lat: 22.32, lon: 114.17, type: "hub", region: "apac", label: "Sales office & operational hub" },
+    { name: "Hong Kong", lat: 22.32, lon: 114.17, type: "hub", office: true, region: "apac", label: "Sales office & operational hub" },
     { name: "Singapore", lat: 1.35, lon: 103.82, type: "hub", region: "apac" },
     { name: "Shenzhen", lat: 22.54, lon: 114.06, type: "office", region: "apac" },
     { name: "Shanghai", lat: 31.23, lon: 121.47, type: "office", region: "apac" },
@@ -259,13 +263,16 @@
     { name: "Penang", lat: 5.41, lon: 100.33, type: "office", region: "apac" },
     { name: "Bengaluru", lat: 12.97, lon: 77.59, type: "office", region: "apac" },
   ];
+  const isOffice = p => p.type === "office" || !!p.office;
+  const isHub = p => p.type === "hub";
+  const dotsOf = p => (isOffice(p) ? '<i style="background:var(--red)"></i>' : "") + (isHub(p) ? '<i style="background:var(--blue)"></i>' : "");
   const kindOf = p => p.label || (p.type === "office" ? "Smith office" : "Operational hub");
   const REGIONS = {
     all:      { title: "Global reach", lon: -20, lat: 18, photo: null, langs: null,
                 desc: "Twenty locations across three regions, with operational hubs in Houston, Amsterdam, Hong Kong and Singapore." },
     americas: { title: "Americas", lon: -58, lat: -8, photo: "americas", langs: "English, Spanish, Portuguese",
                 desc: "Headquartered in Houston, with sales teams from New York to São Paulo working one-on-one with customers." },
-    apac:     { title: "Asia Pacific", lon: 116, lat: 20, photo: "apac", langs: "Mandarin, English",
+    apac:     { title: "APAC", lon: 116, lat: 20, photo: "apac", langs: "Mandarin, English",
                 desc: "Trading desk and quality liaison, working alongside the Hsinchu and Kaohsiung supply base on IC, memory and passive sourcing." },
     emea:     { title: "EMEA", lon: 12, lat: 40, photo: null, langs: "English, Dutch, German, Romanian",
                 desc: "European operations run from the Amsterdam hub, with sales offices in London, Munich, Berlin and Cluj-Napoca." },
@@ -390,7 +397,7 @@
   markerLayer.appendChild(tip);
   const markers = PLACES.map((p, i) => {
     const el = document.createElement("button");
-    el.className = `marker ${p.type}${p.featured ? " featured" : ""}`;
+    el.className = `marker ${isOffice(p) && isHub(p) ? "both" : p.type}${p.featured ? " featured" : ""}`;
     el.type = "button";
     el.setAttribute("aria-label", `${p.name}, ${kindOf(p)}`);
     el.addEventListener("mouseenter", () => showTip(i));
@@ -405,7 +412,7 @@
   const flag = document.createElement("div");
   flag.className = "flag off";
   flag.setAttribute("aria-hidden", "true");
-  flag.innerHTML = `<small>Smith office</small>${featured.name}`;
+  flag.innerHTML = `<small>${featured.label ? "Headquarters" : "Smith office"}</small>${featured.name}`;
   markerLayer.appendChild(flag);
   let tipIndex = -1;
   function showTip(i) {
@@ -443,7 +450,7 @@
     $("region").textContent = r.title;
     $("desc").textContent = r.desc;
     const list = PLACES.filter(p => key === "all" || p.region === key);
-    const no = list.filter(p => p.type === "office").length, nh = list.length - no;
+    const no = list.filter(isOffice).length, nh = list.filter(isHub).length;
     $("nOffices").textContent = `Smith Offices [ ${no} ]`;
     $("nHubs").textContent = `Operational Hubs [ ${nh} ]`;
     $("photo").hidden = !r.photo;
@@ -454,7 +461,7 @@
     list.forEach(p => {
       const li = document.createElement("li");
       const i = PLACES.indexOf(p);
-      li.innerHTML = `<button type="button" aria-pressed="false"><i style="background:var(--${p.type === "office" ? "red" : "blue"})"></i>${p.name}</button>`;
+      li.innerHTML = `<button type="button" aria-pressed="false"><span class="dots">${dotsOf(p)}</span>${p.name}</button>`;
       li.firstChild.addEventListener("click", () => focusPlace(i));
       ul.appendChild(li);
     });
