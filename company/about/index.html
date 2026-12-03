@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=54" />
-  <link rel="stylesheet" href="../../css/about-v2.css?v=12" />
+  <link rel="stylesheet" href="../../css/about-v2.css?v=060988c6" />
 </head>
 <body class="page-about">
 
@@ -211,7 +211,8 @@
           <g transform="translate(573 0)">
             <path class="recog__route" d="M697.746 -421L697.746 -279.416C697.746 -250.694 682.423 -224.153 657.549 -209.792C651.464 -206.279 644.946 -203.579 638.159 -201.761L591.746 -189.324C562.559 -181.504 542.281 -155.031 542.332 -124.815L542.898 211.566C542.949 241.804 563.277 268.249 592.485 276.076L649.121 291.251C678.238 299.053 698.485 325.439 698.485 355.583L698.485 1349"/>
             <path class="recog__route" d="M542.3 -15L542.3 140.99C542.3 168.529 528.358 194.195 505.257 209.185C498.812 213.367 491.806 216.615 484.448 218.83L441.89 231.647C414.062 240.027 395.03 265.674 395.073 294.737L395.626 664.03C395.67 693.111 414.744 718.735 442.589 727.12L496.24 743.277C524 751.636 543 777.202 543 806.193L543 1543"/>
-            <path class="recog__route" d="M115.533 1169L115.533 1011.17C115.533 991.894 107.465 973.499 93.2861 960.442C87.5175 955.13 80.8851 950.842 73.6743 947.76L49.0447 937.235C30.2159 929.188 18.0101 910.677 18.0317 890.201L18.4238 518.688C18.4454 498.204 30.672 479.704 49.508 471.655L85.0331 456.473C103.814 448.447 115.996 429.993 115.996 409.569L115.996 -295"/>
+            <!-- runs straight off the bottom edge and carries on in the next section down to the card (.exp__link) -->
+            <path class="recog__route recog__route--down" d="M18.0317 900L18.0317 890.201L18.4238 518.688C18.4454 498.204 30.672 479.704 49.508 471.655L85.0331 456.473C103.814 448.447 115.996 429.993 115.996 409.569L115.996 -295"/>
             <rect class="recog__node" x="394.973" y="321" width="24" height="24" transform="rotate(45 394.973 321)" fill="#D53B2D"/>
             <rect class="recog__node" x="16.9688" y="744" width="24" height="24" transform="rotate(45 16.9688 744)" fill="#2C8BFF"/>
           </g>
@@ -236,6 +237,9 @@
          ===================================================== -->
     <section class="frame exp" data-nav="light" style="--fh:900">
       <div class="frame__canvas">
+        <!-- the Recognition circuit finishes here, at the top of the card (it runs on under the card,
+             so it still meets the edge while the card opens from its inset) -->
+        <svg class="exp__link" viewBox="0 0 1440 112" aria-hidden="true"><path class="exp__route" d="M591.0317 112V0"/></svg>
         <div class="exp__card" data-nav="dark">
           <div class="exp__media"><img src="../../assets/img/about-v2/experience-plate.jpg" alt="" loading="lazy" /></div>
           <!-- the relay floats over the studio backdrop and turns with scroll (CSS 3D standing in for WebGL) -->
@@ -345,7 +349,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/about-v2.js?v=11"></script>
+  <script src="../../js/about-v2.js?v=8833e1f2"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>

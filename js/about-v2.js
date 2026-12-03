@@ -303,6 +303,9 @@ lightUp($('#recogTitle'));
 if (!reduceMotion) {
   const routes = $$('.recog__route').map(prepLine);
   gsap.to(routes, { ...DRAWN, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: '.recog', start: 'top 85%', end: 'bottom 60%', scrub: 0.6 } });
+  // the left route runs on into the next section: that last stretch draws up from the card first, then the route carries on
+  const link = prepLine($('.exp__route'));
+  gsap.to(link, { ...DRAWN, ease: 'none', scrollTrigger: { trigger: '.recog', start: 'top 85%', end: 'top 70%', scrub: 0.6 } });
   gsap.from('.recog__node', { scale: 0, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.12, ease: 'back.out(2.4)', scrollTrigger: { trigger: '.recog', start: 'top 55%' } });
   gsap.from('.recog__all', { autoAlpha: 0, y: 16, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: '.recog', start: 'top 60%' } });
   $$('.award').forEach((card, i) => {
