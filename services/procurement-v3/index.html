@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
   <link rel="stylesheet" href="../../css/services.css?v=9" />
-  <link rel="stylesheet" href="../../css/services-v3.css?v=18" />
+  <link rel="stylesheet" href="../../css/services-v3.css?v=19" />
 </head>
 <body class="page-svc page-sv3">
 
@@ -187,9 +187,10 @@
           <div class="sv-clock__dial-wrap" id="svDialWrap">
             <div class="tz__clock sv-dial" id="svDial">
               <svg class="tz__dial" viewBox="0 0 640 640" aria-hidden="true">
-                <circle class="tz__ring" cx="320" cy="320" r="150"/><circle class="tz__ring" cx="320" cy="320" r="190"/><circle class="tz__ring" cx="320" cy="320" r="245"/><circle class="tz__ring" cx="320" cy="320" r="300"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="190"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="245"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="300"/>
-                <line class="tz__hand" id="tzHand" x1="320" y1="320" x2="320" y2="20"/>
-                <circle class="tz__face" cx="320" cy="320" r="110"/>
+                <!-- one ring per hub, its working day drawn on it; the hour marks sit clear outside the outer ring -->
+                <circle class="tz__ring" cx="320" cy="320" r="165"/><circle class="tz__ring" cx="320" cy="320" r="220"/><circle class="tz__ring" cx="320" cy="320" r="275"/><circle class="tz__hours" data-i="0" cx="320" cy="320" r="165"/><circle class="tz__hours" data-i="1" cx="320" cy="320" r="220"/><circle class="tz__hours" data-i="2" cx="320" cy="320" r="275"/>
+                <!-- the now hand starts outside the readout -->
+                <line class="tz__hand" id="tzHand" x1="320" y1="200" x2="320" y2="36"/>
               </svg>
               <div class="tz__readout"><b id="tzUtc">--:-- UTC</b><span id="tzDesks">— hubs open</span></div>
               <span class="tz__hour" style="left:50%;top:0">00</span><span class="tz__hour" style="left:100%;top:50%">06</span>
@@ -403,7 +404,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/services-v3.js?v=23"></script>
+  <script src="../../js/services-v3.js?v=24"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
