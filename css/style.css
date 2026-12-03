@@ -1362,7 +1362,7 @@ body.is-leaving { opacity: 0; }
 .header.is-menu-open::before { opacity: 0; }
 .site-menu__inner {
   min-height: 100%;
-  display: grid; grid-template-columns: 560px minmax(0, 688px); column-gap: 96px; align-items: start;
+  display: grid; grid-template-columns: 415px minmax(0, 688px); column-gap: 32px; align-items: start;   /* submenu starts at 33.33% + 15px (Figma) */
   padding: 176px 48px 64px;
 }
 /* left: the top-level items (Figma: 40/46 Medium, 8px apart) */
@@ -1373,10 +1373,20 @@ body.is-leaving { opacity: 0; }
   font-family: var(--sans); font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -.0125em;
   color: #fff; text-align: left; text-transform: none;
 }
+/* the active item is white with its arrow; the others sit back (Figma: textMuted at 50%) */
+.site-menu__item { color: rgba(213, 213, 201, .5); transition: color .3s; }
+.site-menu__item.is-active, .site-menu__item:hover, .site-menu__item:focus-visible { color: #fff; }
 .site-menu__arrow { width: 32px; height: 32px; fill: none; stroke: var(--red); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .35s cubic-bezier(.2, .7, .2, 1); }
 .site-menu__item.is-active .site-menu__arrow, .site-menu__item:hover .site-menu__arrow { opacity: 1; transform: none; }
 .site-menu__item:focus-visible, .site-menu__login:focus-visible { outline: 2px solid #2c8bff; outline-offset: 4px; border-radius: 4px; }
-/* Log in, under a rule as wide as the list */
+/* Log in: a user icon beside EN while the menu is open (Figma state=open); phones keep the row in the list */
+.nav__login { display: none; width: 24px; height: 24px; margin-left: -12px; color: #fff; border-radius: 4px; transition: opacity .25s; }
+.nav__login svg { display: block; }
+.nav__login:hover { opacity: .7; }
+.nav__login:focus-visible { outline: 2px solid #2c8bff; outline-offset: 3px; }
+.header.is-menu-open .nav__login { display: block; }
+@media (min-width: 721px) { .site-menu__login-row { display: none; } }
+/* Log in row (phones), under a rule as wide as the list */
 .site-menu__login-row { border-top: 1px solid #b9caeb; }
 .site-menu__login { width: 100%; padding-top: 16px; }
 .site-menu__user { width: 40px; height: 40px; flex: none; }
@@ -1385,7 +1395,7 @@ body.is-leaving { opacity: 0; }
 .site-menu__panels { padding-top: 8px; }
 .site-menu__title { font-weight: 500; font-size: 24px; line-height: 30px; margin-bottom: 24px; }
 .site-menu__panel ul { list-style: none; max-width: 688px; }
-.site-menu__panel--cols ul { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 32px; border-top: 0; }
+.site-menu__panel--cols ul { display: grid; grid-template-columns: 328px 328px; grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 32px; border-top: 0; }
 .site-menu__panel a {
   display: flex; align-items: center; justify-content: flex-start; gap: 16px;
   padding: 8px 0; font-weight: 400; font-size: 20px; line-height: 30px; color: var(--paper);
@@ -1403,7 +1413,7 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 720px) {
   .header { padding-top: 11px; }
   .logo img { width: 120px; }
-  .switch, .cta, .nav__right .nav__lang { display: none; }
+  .switch, .cta, .nav__right .nav__lang, .header.is-menu-open .nav__login { display: none; }
   .menu-btn { height: 44px; padding: 0 12px 0 16px; }
   .site-menu__inner { padding: 96px 16px 32px; }
   .site-menu__item, .site-menu__login { font-size: 28px; line-height: 36px; }
