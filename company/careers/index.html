@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=53" />
-  <link rel="stylesheet" href="../../css/careers.css?v=d585840a" />
+  <link rel="stylesheet" href="../../css/careers.css?v=7b842541" />
 </head>
 <body class="page-careers">
 
@@ -87,20 +87,20 @@
     <!-- =====================================================
          1. HERO (sm-module--hero, 3038:13149)
          The title rises, the photo bubbles pop on along the circuit;
-         on scroll the red-lockers bubble grows into the video card.
+         the red-lockers portrait is the large bubble on the line (Figma 3038:13149);
+         on scroll it grows into the video card.
          ===================================================== -->
     <section class="scene chero" id="top" data-nav="dark">
       <div class="canvas">
-        <div class="chero__product" aria-hidden="true"><img src="../../assets/img/careers/hero-product.jpg" alt="" /></div>
         <h1 class="chero__title" id="heroTitle">Build what’s next with Smith.</h1>
         <div class="chero__bubble chero__bubble--warehouse"><img src="../../assets/img/careers/bubble-warehouse.jpg" alt="Smith warehouse team walking between racks" /></div>
-        <svg class="chero__circuit" viewBox="0 0 1464 131.941" aria-hidden="true">
-          <path class="chero__line" d="M0 17.4633H157.831C177.106 17.4633 195.501 25.5307 208.558 39.71C213.87 45.4786 218.158 52.111 221.24 59.3218L231.765 83.9514C239.812 102.78 258.323 114.986 278.799 114.964L650.312 114.572C670.796 114.551 689.296 102.324 697.345 83.4881L712.527 47.963C720.553 29.1825 739.007 17 759.431 17H1464" />
+        <svg class="chero__circuit" viewBox="0 0 1438 131.941" aria-hidden="true">
+          <path class="chero__line" d="M0 18.3253H155.028C173.961 18.3253 192.029 26.2494 204.854 40.1769C210.071 45.8431 214.284 52.3576 217.311 59.4404L227.649 83.6326C235.553 102.127 253.735 114.116 273.848 114.095L638.763 113.71C658.883 113.688 677.054 101.679 684.961 83.1775L699.873 48.2833C707.756 29.8364 725.883 17.8702 745.944 17.8702H1438" />
           <rect class="chero__node chero__node--blue" x="76.97" y="4.97" width="24" height="24" />
           <rect class="chero__node chero__node--red" x="500.97" y="102.97" width="24" height="24" />
         </svg>
-        <div class="chero__bubble chero__bubble--lab"><img src="../../assets/img/careers/bubble-lab.jpg" alt="A Smith technician inspecting components under a microscope" /></div>
-        <div class="chero__bubble chero__bubble--video" id="heroVideoBubble"><img src="../../assets/img/careers/bubble-video.jpg" alt="" /></div>
+        <div class="chero__bubble chero__bubble--lab"><img src="../../assets/img/careers/bubble-lab.jpg?v=2" alt="A Smith technician inspecting components under a microscope" /></div>
+        <div class="chero__bubble chero__bubble--video" id="heroVideoBubble"><img src="../../assets/img/careers/bubble-video.jpg?v=2" alt="" /></div>
         <div class="chero__foot">
           <p class="chero__lede">Join a global team at the center of technology and the changing electronic-component market.</p>
           <a href="#positions" class="link link--inverse">View Open Positions <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -191,26 +191,21 @@
          Pinned: the portraits trade places along the circuit and
          each quote takes its turn.
          ===================================================== -->
-    <section class="scene people" data-nav="dark">
+    <section class="scene people" data-nav="dark" aria-label="What our people say">
       <div class="canvas">
         <h2 class="t-h2 people__title" id="peopleTitle">Recognized by the people who know Smith best.</h2>
-        <svg class="people__line people__line--a" viewBox="0 0 656.5 100.537" aria-hidden="true"><path d="M0 99.0367H247.831C267.106 99.0367 285.501 90.9693 298.558 76.79C303.87 71.0214 308.158 64.389 311.24 57.1782L321.765 32.5486C329.813 13.7162 348.319 1.5 368.799 1.5L656.5 1.5" /></svg>
-        <svg class="people__line people__line--b" viewBox="0 0 870.5 100.537" aria-hidden="true"><path d="M0 99.0367H461.831C481.106 99.0367 499.501 90.9693 512.558 76.79C517.87 71.0214 522.159 64.389 525.24 57.1782L535.766 32.5486C543.813 13.7162 562.319 1.5 582.799 1.5L870.5 1.5" /></svg>
-        <span class="people__node people__node--blue" aria-hidden="true"></span>
-        <span class="people__node people__node--red" aria-hidden="true"></span>
+        <!-- Figma sm-module--people (3355:16738): the speaking portrait sharp in the centre,
+             the next on the left and the one after on the right, blurred -->
         <div class="people__photo" data-slot="0"><img src="../../assets/img/careers/person-daniel-cho.jpg" alt="Daniel Cho" /></div>
         <div class="people__photo" data-slot="1"><img src="../../assets/img/careers/person-winnie-wong.jpg?v=2" alt="Winnie Wong" /></div>
         <!-- placeholder portrait (AI-generated) until Smith shoots Fabio Gimondi -->
         <div class="people__photo" data-slot="2"><img src="../../assets/img/careers/person-fabio-placeholder.jpg" alt="Placeholder portrait for Fabio Gimondi" /></div>
+        <span class="people__node people__node--red" aria-hidden="true"></span>
+        <span class="people__node people__node--blue" aria-hidden="true"></span>
         <div class="people__text" aria-live="polite">
           <blockquote class="people__quote" id="peopleQuote">“There is a lot to learn, and it’s a wonderful company to work for.”</blockquote>
           <p class="people__name" id="peopleName">Daniel Cho</p>
           <p class="people__role" id="peopleRole">Assistant Manager, Commodity Program Services</p>
-          <ol class="people__steps" aria-label="Quotes">
-            <li><button type="button" aria-label="Quote 1 of 3"></button></li>
-            <li><button type="button" aria-label="Quote 2 of 3"></button></li>
-            <li><button type="button" aria-label="Quote 3 of 3"></button></li>
-          </ol>
         </div>
       </div>
     </section>
@@ -412,7 +407,7 @@
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
   <script src="../../js/careers-jobs.js?v=9e978adb"></script>
-  <script src="../../js/careers.js?v=e49cff1c"></script>
+  <script src="../../js/careers.js?v=c70cb957"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>

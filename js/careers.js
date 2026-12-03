@@ -104,7 +104,8 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 
 /* ---------------------------------------------------------
    4. Hero — the title rises, the circuit draws itself and the
-      photo bubbles pop on along it; the product floats
+      photo bubbles pop on along it; leaving the hero, the small
+      bubbles drift up at their own depths
    --------------------------------------------------------- */
 const heroTitle = $('#heroTitle');
 const heroWords = splitWords(heroTitle, true);
@@ -113,14 +114,15 @@ const heroLine = prepLine($('.chero__line'));
 const bubbles = $$('.chero__bubble');
 if (!reduceMotion) {
   gsap.timeline({ delay: 0.15 })
-    .from('.chero__product img', { yPercent: 6, autoAlpha: 0, duration: 1.6, ease: 'expo.out' }, 0)
     .from(heroWords, { yPercent: 110, duration: 1.1, stagger: 0.05, ease: 'expo.out' }, 0.1)
     .to(heroLine, { ...DRAWN, duration: 1.6, ease: 'power2.inOut' }, 0.4)
     .from('.chero__node', { scale: 0, rotation: 45, duration: 0.6, stagger: 0.25, ease: 'back.out(2.6)' }, 0.9)
     .from(bubbles, { scale: 0, autoAlpha: 0, duration: 1, stagger: 0.14, ease: 'back.out(1.6)' }, 0.7)
     .from('.chero__foot > *', { autoAlpha: 0, y: 20, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 1);
-  // product drifts up and turns a touch as the page leaves the hero
-  gsap.to('.chero__product img', { yPercent: -7, rotate: -3, ease: 'none', scrollTrigger: { trigger: '.chero', start: 'top top', end: 'bottom top', scrub: true } });
+  // the small bubbles drift up at their own depths as the page leaves the hero
+  // (the big red-lockers bubble stays put: it grows into the video card)
+  [['.chero__bubble--warehouse', -60], ['.chero__bubble--lab', -110]].forEach(([el, yp]) =>
+    gsap.to(el, { yPercent: yp, ease: 'none', scrollTrigger: { trigger: '.chero', start: 'top top', end: 'bottom top', scrub: true } }));
   // bubbles bob gently, each on its own rhythm (the video bubble stops once it starts to morph)
   const bobs = bubbles.map((b, i) => ({ y: gsap.quickSetter(b, 'y', 'px'), ph: i * 1.7, amp: 6 + i * 2 }));
   gsap.ticker.add((t) => bobs.forEach((b) => b.y(Math.sin(t * 0.9 + b.ph) * b.amp)));
@@ -139,7 +141,7 @@ const videoCard = $('#videoCard');
 const videoPoster = $('.video__poster', videoCard);
 const videoPlay = $('#videoPlay');
 // the bubble's crop, as a share of the video frame (from the Figma masks)
-const BUBBLE_IN_FRAME = { x: 0.1518, y: 0.0305, w: 0.5409, h: 0.9709 };
+const BUBBLE_IN_FRAME = { x: 0.1835, y: 0.0267, w: 0.4960, h: 0.8905 };
 const FRAME_RATIO = 2016 / 1123;
 function placeMorph(p) {
   videoCard.classList.toggle('is-empty', !reduceMotion && p < 0.999);
@@ -329,61 +331,63 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
 })();
 
 /* ---------------------------------------------------------
-   8. People — pinned: the portraits trade places along the
-      circuit and each quote takes its turn
+   8. People — pinned: the portraits turn like a carousel
+      (left → centre → right), the speaker sharp in the centre;
+      each quote takes its turn and the two squares turn with it
    --------------------------------------------------------- */
 (() => {
   const section = $('.people');
   const photos = $$('.people__photo');
-  const steps = $$('.people__steps li');
   const quote = $('#peopleQuote'), name = $('#peopleName'), role = $('#peopleRole');
-  // portrait i ↔ quote i (Figma 3069:9757)
+  // portrait i ↔ quote i
   const QUOTES = [
     ['“There is a lot to learn, and it’s a wonderful company to work for.”', 'Daniel Cho', 'Assistant Manager, Commodity Program Services'],
     ['“Smith is a terrific company built on a foundation of excellence, a vibrant culture, and a team of committed individuals…”', 'Winnie Wong', 'Director of Human Resources, APAC · Hong Kong'],
     ['“Everyone knows each other, so there is this immediate sense of belonging and family.”', 'Fabio Gimondi', 'Managing Director, DACH · Berlin'],
   ];
-  // slots from Figma: the sharp centre portrait and the two blurred ones on the left
-  const SLOTS = [{ x: 445, y: 334, d: 360, b: 0, o: 1 }, { x: 207, y: 198, d: 195, b: 4, o: 0.3 }, { x: 97, y: 582, d: 208, b: 4, o: 0.3 }];
+  // slots from Figma 3355:16738: 0 centre (sharp), 1 right, 2 left (blurred); next up waits on the left
+  const SLOTS = [{ x: 518, y: 247, d: 360, b: 0, o: 1 }, { x: 979, y: 323, d: 208, b: 4, o: 0.3 }, { x: 222, y: 329.5, d: 195, b: 4, o: 0.3 }];
   const N = photos.length;
-  photos.forEach((p) => { p.style.width = p.style.height = '360px'; });
+  photos.forEach((p) => { p.style.width = p.style.height = '360px'; p.style.transformOrigin = '0 0'; });
   const placeAll = (k) => photos.forEach((el, i) => {
-    let f = ((i - k) % N + N) % N;
+    const f = ((k - i) % N + N) % N;
     const ia = Math.floor(f) % N, ib = (ia + 1) % N;
-    let t = f - Math.floor(f);
-    if (ia === 0) t = clamp01((t - 0.45) / 0.55);   // arriving in the centre: lands early
-    if (ib === 0) t = clamp01(t / 0.55);            // leaving the centre: waits until it is covered
-    t = easeInOut(t);
+    const t = easeInOut(f - Math.floor(f));
     const a = SLOTS[ia], b = SLOTS[ib];
     const d = lerp(a.d, b.d, t);
+    let o = lerp(a.o, b.o, t);
+    if (ia === 1 && ib === 2) o *= 1 - Math.sin(Math.PI * t);   // right → left: fades out behind the centre and back in
     el.style.transform = `translate3d(${lerp(a.x, b.x, t)}px, ${lerp(a.y, b.y, t)}px, 0) scale(${d / 360})`;
-    el.style.transformOrigin = '0 0';
     el.style.filter = `blur(${lerp(a.b, b.b, t) * 360 / d}px)`;
-    el.style.opacity = lerp(a.o, b.o, t);
-    el.style.zIndex = ia === 0 ? 12 : ib === 0 ? 11 : Math.round(lerp(a.o, b.o, t) * 10);
+    el.style.opacity = o;
+    el.style.zIndex = ib === 0 ? 12 : ia === 0 ? 11 : 5;
   });
   let shown = 0;
   const show = (i) => {
     if (i === shown) return;
     shown = i;
-    steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
     swap([quote, name, role], () => { [quote.textContent, name.textContent, role.textContent] = QUOTES[i]; });
   };
-  steps[0].classList.add('is-active');
   placeAll(0);
   lightUp($('#peopleTitle'));
-  const lines = $$('.people__line path').map(prepLine);
-  if (reduceMotion) { gsap.set(lines, DRAWN); return; }
-  gsap.to(lines, { ...DRAWN, duration: 1.6, stagger: 0.25, ease: 'power2.inOut', scrollTrigger: { trigger: section, start: 'top 60%' } });
-  gsap.from('.people__node', { scale: 0, rotate: 0, duration: 0.7, stagger: 0.3, delay: 0.8, ease: 'back.out(2.6)', scrollTrigger: { trigger: section, start: 'top 60%' } });
-  gsap.from(photos, { autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: section, start: 'top 60%' } });
-  const st = ScrollTrigger.create({
+  if (reduceMotion) return;
+  const enter = { trigger: section, start: 'top 60%' };
+  // fade in only: placeAll owns the portraits' transforms
+  gsap.from(photos, { autoAlpha: 0, duration: 1, stagger: 0.12, ease: 'power2.out', scrollTrigger: enter });
+  gsap.from('.people__node', { scale: 0, rotate: -90, duration: 0.7, stagger: 0.25, delay: 0.6, ease: 'back.out(2.6)', scrollTrigger: enter });
+  gsap.from('.people__text > *', { autoAlpha: 0, y: 20, duration: 0.8, stagger: 0.08, delay: 0.4, ease: 'power3.out', scrollTrigger: enter });
+  const turnRed = gsap.quickSetter('.people__node--red', 'rotation', 'deg');
+  const turnBlue = gsap.quickSetter('.people__node--blue', 'rotation', 'deg');
+  ScrollTrigger.create({
     trigger: section, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * (N - 1) * 1.1),
     pin: true, scrub: 0.6, invalidateOnRefresh: true,
     snap: { snapTo: 1 / (N - 1), duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' },
-    onUpdate: (s) => { const k = s.progress * (N - 1); placeAll(k); show(Math.round(k)); },
+    onUpdate: (s) => {
+      const k = s.progress * (N - 1);
+      placeAll(k); show(Math.round(k));
+      turnRed(90 * k); turnBlue(-90 * k);   // a quarter turn per quote
+    },
   });
-  steps.forEach((s, i) => $('button', s).addEventListener('click', () => scrollToY(st.start + (st.end - st.start) * (i / (N - 1)))));
 })();
 
 /* ---------------------------------------------------------

@@ -28,14 +28,7 @@
 /* =========================================================
    1. Hero (sm-module--hero)
    ========================================================= */
-.chero { background: #07152b; }
-.chero__product {
-  position: absolute; left: calc(50% + .5px); top: 0;
-  width: 1701px; height: 955px; transform: translateX(-50%);
-  overflow: hidden; pointer-events: none;
-}
-.chero__product img { position: absolute; left: 7.02%; top: -1.01%; width: 100.8%; height: 100.82%; object-fit: cover; will-change: transform; }
-.chero__product::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,37,62,0) 21.611%, rgba(0,37,62,.3) 75.5%); }
+.chero { background: var(--navy); }
 .chero__title {
   position: absolute; left: 48px; top: 200px; width: 447px;
   font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; color: #fff;   /* sm/h1 */
@@ -44,10 +37,10 @@
 .chero__bubble { position: absolute; border-radius: 50%; overflow: hidden; will-change: transform; }
 .chero__bubble img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .chero__bubble--warehouse { left: 237px; top: 403px; width: 167px; height: 167px; }
-.chero__bubble--lab { left: 1097px; top: 437px; width: 275px; height: 275px; }
-.chero__bubble--video { left: 869px; top: 503px; width: 117px; height: 117px; }
-.chero__circuit { position: absolute; left: 2px; top: 545px; width: 1464px; height: 131.941px; overflow: visible; }
-.chero__line { fill: none; stroke: var(--cyan); stroke-width: 3; }
+.chero__bubble--lab { left: 1176.5px; top: 505px; width: 138px; height: 138px; }
+.chero__bubble--video { left: 682px; top: 262px; width: 381px; height: 381px; }
+.chero__circuit { position: absolute; left: 2px; top: 545px; width: 1438px; height: 131.941px; overflow: visible; }
+.chero__line { fill: none; stroke: var(--cyan); stroke-width: 2; }
 .chero__node--blue { fill: var(--blue); }
 .chero__node--red { fill: var(--red); }
 .chero__node { transform-box: fill-box; transform-origin: 50% 50%; transform: rotate(45deg); }
@@ -124,27 +117,19 @@
    5. People (portraits trade places along the circuit)
    ========================================================= */
 .people { background: var(--navy); }
-.people__title { position: absolute; left: 48px; top: 96px; color: #fff; white-space: nowrap; }
-.people__line { position: absolute; overflow: visible; transform: scaleY(-1); }
-.people__line path { fill: none; stroke: var(--cyan); stroke-width: 3; }
-.people__line--a { left: -38px; top: 463.5px; width: 656.5px; height: 100.537px; }
-.people__line--b { left: 633px; top: 336.5px; width: 870.5px; height: 100.537px; }
-.people__node { position: absolute; width: 24px; height: 24px; }
-.people__node--blue { left: 106px; top: 453px; background: var(--blue); transform: rotate(45deg); }
-.people__node--red { left: 1048px; top: 326px; background: var(--red); transform: rotate(45deg); }
+.people__title { position: absolute; left: 48px; top: 96px; width: 625px; color: #fff; }
+.people__node { position: absolute; width: 24px; height: 24px; z-index: 13; }
+.people__node--red { left: 866px; top: 268px; background: var(--red); }
+.people__node--blue { left: 489px; top: 536px; background: var(--blue); }
 .people__photo { position: absolute; left: 0; top: 0; border-radius: 50%; overflow: hidden; will-change: transform, filter, opacity; }
 .people__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* placeholder until Smith supplies a headshot */
 .people__photo--mono { background: #0a3350; box-shadow: inset 0 0 0 3px var(--blue); display: grid; place-items: center; }
 .people__photo--mono span { font-weight: 500; font-size: 120px; line-height: 1; letter-spacing: -0.02em; color: var(--paper); }
-.people__text { position: absolute; left: 805px; top: 468px; width: 635px; padding: 0 48px; display: flex; flex-direction: column; gap: 16px; }
+.people__text { position: absolute; left: 417px; top: 570px; width: 635px; padding: 64px 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .people__quote { font-weight: 400; font-size: 32px; line-height: 40px; color: var(--paper); }   /* sm/h4 */
 .people__name { font-weight: 500; font-size: 20px; line-height: 26px; color: #fff; margin-top: 0; }
 .people__role { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #b9caeb; margin-top: -12px; }
-.people__steps { display: flex; gap: 8px; list-style: none; margin-top: 16px; }
-.people__steps button { display: block; width: 32px; height: 16px; border: 0; background: none; cursor: pointer; position: relative; }
-.people__steps button::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: rgba(185, 202, 235, .35); transition: background .3s; }
-.people__steps .is-active button::before { background: var(--cyan); }
 
 /* =========================================================
    6. Awards (badges turn past on scroll)
