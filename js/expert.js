@@ -486,6 +486,19 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   const preIn = pre && $(`#intents input[value="${pre}"]`);
   if (preIn) preIn.checked = true;
 
+  /* ---------- hero circuit: full viewport width, step at 900/1440 ---------- */
+  const circuit = $('#xCircuit'), cLine = $('.xhero__line', circuit), cNodes = $$('.xhero__node-at', circuit);
+  function drawCircuit() {
+    const W = Math.max(circuit.getBoundingClientRect().width, 320);
+    const s = Math.round(W * 900 / 1440);
+    circuit.setAttribute('viewBox', `0 0 ${W} 60`);
+    cLine.setAttribute('d', `M0 12H${s}C${s + 34} 12 ${s + 26} 48 ${s + 60} 48H${W}`);
+    cNodes[0].setAttribute('transform', `translate(${Math.round(W * 646 / 1440)} 12)`);
+    cNodes[1].setAttribute('transform', `translate(${Math.round(W * 1218 / 1440)} 48)`);
+  }
+  drawCircuit();
+  window.addEventListener('resize', drawCircuit);
+
   /* ---------- entrance: title rises, the circuit draws, nodes pop ---------- */
   if (!reduceMotion) {
     const words = splitWords(title, true);
@@ -494,7 +507,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
       .from(words, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.05 })
       .from(lead, { autoAlpha: 0, y: 16, duration: 0.7, ease: 'power3.out' }, 0.35)
       .to(line, { ...DRAWN, duration: 1.8, ease: 'power2.inOut' }, 0.2)
-      .from('.xhero__node', { scale: 0, rotate: -90, duration: 0.6, stagger: 0.3, ease: 'back.out(2.4)' }, 1.0)
+      .from('.xhero__node-at', { scale: 0, duration: 0.6, stagger: 0.3, ease: 'back.out(2.4)', svgOrigin: undefined, transformOrigin: '50% 50%' }, 1.0)
       .from($$('.panel[data-step="1"] > *, .steps'), { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0.5)
       .from('.choice', { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, 0.65)
       .from('#xOffices', { autoAlpha: 0, y: 24, duration: 0.7, ease: 'power3.out' }, 0.7);

@@ -30,11 +30,12 @@
 .xhero__title .wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .xhero__title .wd { display: inline-block; }
 .xhero__lead { margin-top: 24px; max-width: 640px; font-weight: 400; font-size: 20px; line-height: 30px; color: var(--paper); }   /* sm/p1, text/onDark */
-.xhero__circuit { position: absolute; left: 0; bottom: 28px; width: 100%; height: 44px; overflow: visible; }
-.xhero__line { fill: none; stroke: var(--cyan); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.xhero__node { position: absolute; width: 12px; height: 12px; }
-.xhero__node--red { background: var(--red); left: calc(640 / 1440 * 100%); bottom: 58px; }
-.xhero__node--blue { background: var(--blue); left: calc(1212 / 1440 * 100%); bottom: 28px; }
+/* the line runs edge to edge: js/expert.js sets the viewBox to the hero's width and
+   redraws the path (the step keeps its shape at any width); diamonds sit on the line */
+.xhero__circuit { position: absolute; left: 0; bottom: 16px; width: 100%; height: 60px; overflow: visible; }
+.xhero__line { fill: none; stroke: var(--cyan); stroke-width: 2; }
+.xhero__node--red { fill: var(--red); }
+.xhero__node--blue { fill: var(--blue); }
 
 /* ---------- 2. Body: overview grid (form + sidebar) or a centred 760 column ---------- */
 .xbody { color: var(--navy); padding: 96px 120px 128px; }
