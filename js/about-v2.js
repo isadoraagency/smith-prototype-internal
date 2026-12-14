@@ -195,7 +195,7 @@ prevBtn.addEventListener('click', () => goTo(active - 1));
 nextBtn.addEventListener('click', () => goTo(active + 1));
 idxItems.forEach((li, i) => li.querySelector('button').addEventListener('click', () => goTo(i)));
 
-/* autoplay: a new year every few seconds, looping back to 1984; it holds
+/* autoplay: a new year every few seconds (newest first), looping back to the latest year; it holds
    while the hero is off screen, the tab is hidden, or a pointer rests on
    the photos, the controls or the year list */
 const DWELL = 5000;
@@ -218,7 +218,7 @@ document.addEventListener('keydown', (e) => {
 });
 if (!reduceMotion) gsap.delayedCall(2.2, schedule);   // first move once the intro has played
 
-// drag the drum: pull up to move forward in time, release to settle on a year
+// drag the drum: pull up to step back in time (newest year first), release to settle on a year
 // (vertical swipes on touch still scroll the page; mouse drags roll the drum)
 let drag = null;
 stage.addEventListener('pointerdown', (e) => {
