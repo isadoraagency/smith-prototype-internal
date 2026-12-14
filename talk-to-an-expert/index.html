@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../vendor/lenis.css" />
   <link rel="stylesheet" href="../css/style.css?v=54" />
-  <link rel="stylesheet" href="../css/expert.css?v=8d2ae98c" />
+  <link rel="stylesheet" href="../css/expert.css?v=35d3ba68" />
 </head>
 <body class="page-expert">
 
@@ -92,7 +92,7 @@
       <div class="xhero__inner">
         <div class="xhero__badge" id="xBadge" hidden aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg></div>
         <h1 class="xhero__title" id="xTitle" tabindex="-1">Start a conversation with a Smith specialist.</h1>
-        <p class="xhero__lead" id="xLead">Tell us what you need and the right team will follow up within one business day.</p>
+        <p class="xhero__lead" id="xLead" hidden></p>
       </div>
       <!-- circuit: redrawn to the viewport width by js/expert.js, diamonds ride the line -->
       <svg class="xhero__circuit" id="xCircuit" viewBox="0 0 1440 60" aria-hidden="true">
@@ -109,7 +109,7 @@
           <!-- sm-step-progress -->
           <div class="steps" id="steps">
             <button type="button" class="steps__back is-hidden" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5.5M10 7l-5 5 5 5"/></svg>Back</button>
-            <p class="steps__meter"><span id="stepCount">Step 1 of 3</span><span class="steps__track" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span></p>
+            <p class="steps__meter"><span id="stepCount">1 of 3</span><span class="steps__track" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span></p>
           </div>
 
           <!-- sm-form-alert: error summary, shown on Continue / Submit with errors -->
@@ -121,35 +121,34 @@
           <!-- ============ STEP 1 · intent (sm-choice-card) ============ -->
           <div class="panel" data-step="1">
             <fieldset class="group">
-              <legend class="panel__q" tabindex="-1">What can we help you with?</legend>
+              <legend class="sr-only panel__q" tabindex="-1">Choose a request type</legend>
               <div class="choices" id="intents" data-group="intent" data-label="What can we help you with?">
-                <label class="choice"><input type="radio" name="intent" value="quote" /><span class="choice__key" aria-hidden="true">A</span><span class="choice__text"><span class="choice__title">Request a Quote</span><span class="choice__desc">Get pricing and availability for specific part numbers or a BOM.</span></span><span class="choice__dot" aria-hidden="true"></span></label>
-                <label class="choice"><input type="radio" name="intent" value="supply" /><span class="choice__key" aria-hidden="true">B</span><span class="choice__text"><span class="choice__title">Discuss a Supply Chain Need</span><span class="choice__desc">Procurement, inventory, excess, lifecycle, data center or quality programs.</span></span><span class="choice__dot" aria-hidden="true"></span></label>
-                <label class="choice"><input type="radio" name="intent" value="general" /><span class="choice__key" aria-hidden="true">C</span><span class="choice__text"><span class="choice__title">General Inquiry</span><span class="choice__desc">Questions, existing orders, partnerships or press.</span></span><span class="choice__dot" aria-hidden="true"></span></label>
-                <label class="choice"><input type="radio" name="intent" value="sell" /><span class="choice__key" aria-hidden="true">D</span><span class="choice__text"><span class="choice__title">Sell Inventory</span><span class="choice__desc">Tell us about excess stock you’d like to sell.</span></span><span class="choice__dot" aria-hidden="true"></span></label>
+                <label class="choice"><input type="radio" name="intent" value="quote" /><span class="choice__key" aria-hidden="true">A</span><span class="choice__text"><span class="choice__title">Request a Quote</span></span><span class="choice__dot" aria-hidden="true"></span></label>
+                <label class="choice"><input type="radio" name="intent" value="supply" /><span class="choice__key" aria-hidden="true">B</span><span class="choice__text"><span class="choice__title">Discuss a Supply Chain Need</span></span><span class="choice__dot" aria-hidden="true"></span></label>
+                <label class="choice"><input type="radio" name="intent" value="general" /><span class="choice__key" aria-hidden="true">C</span><span class="choice__text"><span class="choice__title">General Inquiry</span></span><span class="choice__dot" aria-hidden="true"></span></label>
+                <label class="choice"><input type="radio" name="intent" value="sell" /><span class="choice__key" aria-hidden="true">D</span><span class="choice__text"><span class="choice__title">Sell Inventory</span></span><span class="choice__dot" aria-hidden="true"></span></label>
               </div>
               <p class="group-msg" id="intent-msg" hidden>Choose what you’d like to talk about.</p>
             </fieldset>
-            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button><span class="actions__hint">Takes about 2 minutes. Press A–D to choose.</span></div>
-          </div>
+                      </div>
 
           <!-- ============ STEP 2 · Request a Quote / Sell Inventory ============ -->
           <div class="panel" data-step="2" data-intent="quote sell" hidden>
             <h2 class="sr-only panel__q" tabindex="-1">Component details</h2>
             <div class="group">
-              <div class="group__head"><div><h3 class="group__title">Enter parts</h3><p class="group__sub" id="partsSub">Add each part number you need quoted.</p></div></div>
+              <div class="group__head"><div><h3 class="group__title">Enter Parts</h3></div></div>
               <div class="parts" id="parts"></div>
-              <button type="button" class="add-part" id="addPart"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add another part</button>
+              <button type="button" class="add-part" id="addPart"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add Another Part</button>
             </div>
             <p class="or" aria-hidden="true">Or</p>
             <div class="group">
-              <div class="group__head"><div><h3 class="group__title">Upload a BOM</h3><p class="group__sub">One file, up to 10 MB.</p></div><a href="#" class="link link--sm" id="bomTemplate" hidden>Download BOM template <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+              <div class="group__head"><div><h3 class="group__title">Upload a BOM</h3></div><a href="#" class="link link--sm" id="bomTemplate" hidden>Download BOM Template <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
               <div class="upload" id="upload">
                 <input type="file" id="bomFile" accept=".xls,.xlsx,.csv" aria-describedby="bomHint" />
                 <label class="upload__drop" for="bomFile" id="bomDrop">
                   <span class="upload__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 14v6h16v-6"/></svg></span>
                   <span class="upload__title" id="bomTitle">Drag and drop your BOM or <u>select a file</u></span>
-                  <span class="upload__hint" id="bomHint">Accepted files: .XLS · .XLSX · .CSV &nbsp;·&nbsp; Max 10 MB</span>
+                  <span class="upload__hint" id="bomHint">Accepted files: .XLS · .XLSX · .CSV</span>
                 </label>
                 <div class="upload__file" id="bomCard" hidden>
                   <div class="upload__row">
@@ -162,17 +161,17 @@
               </div>
             </div>
             <div class="field field--area" data-field>
-              <label class="field__label" for="reqNotes">Additional requirements</label>
+              <label class="field__label" for="reqNotes">Additional Requirements</label>
               <div class="field__control"><textarea id="reqNotes" name="notes" maxlength="1200" data-max="1000" placeholder="Include any date code, target price, delivery, testing, or other requirements." aria-describedby="reqNotes-msg"></textarea></div>
-              <p class="field__msg" id="reqNotes-msg"><span class="field__msg-text" data-help="Optional. Up to 1,000 characters.">Optional. Up to 1,000 characters.</span><span class="field__count">0 / 1000</span></p>
+              <p class="field__msg" id="reqNotes-msg"><span class="field__msg-text" data-help=""></span></p>
             </div>
-            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button><span class="actions__hint">Next: your contact details.</span></div>
+            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button></div>
           </div>
 
           <!-- ============ STEP 2 · Supply chain need ============ -->
           <div class="panel" data-step="2" data-intent="supply" hidden>
             <fieldset class="group">
-              <legend class="group__title panel__q" tabindex="-1">Select all that apply<span class="field__req" aria-hidden="true">*</span></legend>
+              <legend class="field__label panel__q" tabindex="-1">Select all that apply</legend>
               <div class="chips" data-group="needs" data-label="Supply chain needs">
                 <label class="xchip"><input type="checkbox" name="needs" value="Procurement / Sourcing" />Procurement / Sourcing</label>
                 <label class="xchip"><input type="checkbox" name="needs" value="Inventory Management" />Inventory Management</label>
@@ -187,80 +186,63 @@
             <div class="field field--area" data-field>
               <label class="field__label" for="needsText">Tell us about your needs<span class="field__req" aria-hidden="true">*</span></label>
               <div class="field__control"><textarea id="needsText" name="needsText" required data-min="20" data-max="1000" maxlength="1200" placeholder="Briefly describe what you’re looking to accomplish or the challenge you’re facing." aria-describedby="needsText-msg"></textarea></div>
-              <p class="field__msg" id="needsText-msg"><span class="field__msg-text" data-help="At least 20 characters.">At least 20 characters.</span><span class="field__count">0 / 1000</span></p>
+              <p class="field__msg" id="needsText-msg"><span class="field__msg-text" data-help=""></span></p>
             </div>
-            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button><span class="actions__hint">Next: your contact details.</span></div>
+            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button></div>
           </div>
 
           <!-- ============ STEP 2 · General inquiry ============ -->
           <div class="panel" data-step="2" data-intent="general" hidden>
             <fieldset class="group">
-              <legend class="group__title panel__q" tabindex="-1">Topic<span class="field__req" aria-hidden="true">*</span></legend>
+              <legend class="group__title panel__q" tabindex="-1">Topic</legend>
               <div class="radios" data-group="topic" data-label="Topic">
-                <label class="radio"><input type="radio" name="topic" value="General question" /><span class="radio__dot" aria-hidden="true"></span>General question</label>
-                <label class="radio"><input type="radio" name="topic" value="Existing order / customer support" /><span class="radio__dot" aria-hidden="true"></span>Existing order / customer support</label>
-                <label class="radio"><input type="radio" name="topic" value="Partnership / supplier inquiry" /><span class="radio__dot" aria-hidden="true"></span>Partnership / supplier inquiry</label>
-                <label class="radio"><input type="radio" name="topic" value="Media / press" /><span class="radio__dot" aria-hidden="true"></span>Media / press</label>
+                <label class="radio"><input type="radio" name="topic" value="General Question" /><span class="radio__dot" aria-hidden="true"></span>General Question</label>
+                <label class="radio"><input type="radio" name="topic" value="Existing Order / Customer Support" /><span class="radio__dot" aria-hidden="true"></span>Existing Order / Customer Support</label>
+                <label class="radio"><input type="radio" name="topic" value="Partnership / Supplier Inquiry" /><span class="radio__dot" aria-hidden="true"></span>Partnership / Supplier Inquiry</label>
+                <label class="radio"><input type="radio" name="topic" value="Media / Press" /><span class="radio__dot" aria-hidden="true"></span>Media / Press</label>
                 <label class="radio"><input type="radio" name="topic" value="Other" /><span class="radio__dot" aria-hidden="true"></span>Other</label>
               </div>
               <p class="group-msg" id="topic-msg" hidden>Select a topic.</p>
             </fieldset>
             <div class="field field--area" data-field>
               <label class="field__label" for="message">Message<span class="field__req" aria-hidden="true">*</span></label>
-              <div class="field__control"><textarea id="message" name="message" required data-min="20" data-max="1000" maxlength="1200" placeholder="How can we help?" aria-describedby="message-msg"></textarea></div>
-              <p class="field__msg" id="message-msg"><span class="field__msg-text" data-help="At least 20 characters.">At least 20 characters.</span><span class="field__count">0 / 1000</span></p>
+              <div class="field__control"><textarea id="message" name="message" required data-min="20" data-max="1000" maxlength="1200" aria-describedby="message-msg"></textarea></div>
+              <p class="field__msg" id="message-msg"><span class="field__msg-text" data-help=""></span></p>
             </div>
-            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button><span class="actions__hint">Next: your contact details.</span></div>
+            <div class="actions"><button type="button" class="btn btn--primary" data-next>Continue</button></div>
           </div>
 
           <!-- ============ STEP 3 · contact ============ -->
           <div class="panel" data-step="3" hidden>
             <h2 class="sr-only panel__q" tabindex="-1">Your contact details</h2>
             <div class="row2">
-              <div class="field" data-field><label class="field__label" for="firstName">First name<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="firstName" name="firstName" type="text" required autocomplete="given-name" placeholder="Enter first name" aria-describedby="firstName-msg" /></div><p class="field__msg" id="firstName-msg"><span class="field__msg-text" data-help=""></span></p></div>
-              <div class="field" data-field><label class="field__label" for="lastName">Last name<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="lastName" name="lastName" type="text" required autocomplete="family-name" placeholder="Enter last name" aria-describedby="lastName-msg" /></div><p class="field__msg" id="lastName-msg"><span class="field__msg-text" data-help=""></span></p></div>
-              <div class="field" data-field><label class="field__label" for="email">Work email<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="email" name="email" type="email" required data-rule="email" autocomplete="email" placeholder="name@company.com" aria-describedby="email-msg" /></div><p class="field__msg" id="email-msg"><span class="field__msg-text" data-help="We’ll only use this to reply to your request.">We’ll only use this to reply to your request.</span></p></div>
-              <div class="field" data-field><label class="field__label" for="company">Company</label><div class="field__control"><input id="company" name="company" type="text" autocomplete="organization" placeholder="Enter company" aria-describedby="company-msg" /></div><p class="field__msg" id="company-msg"><span class="field__msg-text" data-help=""></span></p></div>
-              <div class="field" data-field><label class="field__label" for="phone">Phone</label><div class="field__control"><input id="phone" name="phone" type="tel" data-rule="phone" autocomplete="tel" placeholder="Enter phone number" aria-describedby="phone-msg" /></div><p class="field__msg" id="phone-msg"><span class="field__msg-text" data-help="Optional. Include your country code.">Optional. Include your country code.</span></p></div>
+              <div class="field" data-field><label class="field__label" for="firstName">First Name<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="firstName" name="firstName" type="text" required autocomplete="given-name" aria-describedby="firstName-msg" /></div><p class="field__msg" id="firstName-msg"><span class="field__msg-text" data-help=""></span></p></div>
+              <div class="field" data-field><label class="field__label" for="lastName">Last Name<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="lastName" name="lastName" type="text" required autocomplete="family-name" aria-describedby="lastName-msg" /></div><p class="field__msg" id="lastName-msg"><span class="field__msg-text" data-help=""></span></p></div>
+              <div class="field" data-field><label class="field__label" for="email">Work Email<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input id="email" name="email" type="email" required data-rule="email" autocomplete="email" aria-describedby="email-msg" /></div><p class="field__msg" id="email-msg"><span class="field__msg-text" data-help=""></span></p></div>
+              <div class="field" data-field><label class="field__label" for="company">Company</label><div class="field__control"><input id="company" name="company" type="text" autocomplete="organization" aria-describedby="company-msg" /></div><p class="field__msg" id="company-msg"><span class="field__msg-text" data-help=""></span></p></div>
+              <div class="field" data-field><label class="field__label" for="phone">Phone</label><div class="field__control"><input id="phone" name="phone" type="tel" data-rule="phone" autocomplete="tel" aria-describedby="phone-msg" /></div><p class="field__msg" id="phone-msg"><span class="field__msg-text" data-help=""></span></p></div>
               <div class="field field--select" data-field><label class="field__label" for="country">Country / Region<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><select id="country" name="country" required class="is-empty" autocomplete="country-name" aria-describedby="country-msg"><option value="">Select…</option></select></div><p class="field__msg" id="country-msg"><span class="field__msg-text" data-help=""></span></p></div>
             </div>
-            <div class="consent">
-              <label class="check" id="consentRow"><input type="checkbox" id="consent" name="consent" aria-describedby="consent-msg" /><span class="check__box" aria-hidden="true"></span><span>I agree to Smith’s <a href="#">Privacy Policy</a> and to be contacted about my request.<span class="field__req" aria-hidden="true">*</span></span></label>
-              <p class="group-msg" id="consent-msg" hidden>Check the box to continue.</p>
-              <label class="check"><input type="checkbox" name="insights" /><span class="check__box" aria-hidden="true"></span><span>Send me Smith market insights (optional).</span></label>
-            </div>
-            <div class="actions"><button type="submit" class="btn btn--primary" id="submitBtn">Submit request</button><span class="actions__hint">* Required. We never share your details.</span></div>
+            <div class="actions"><button type="submit" class="btn btn--primary" id="submitBtn">Submit</button><span class="actions__hint">* Required · [ Privacy / consent copy ]</span></div>
           </div>
 
           <!-- ============ STEP 4 · confirmation ============ -->
           <div class="panel" data-step="4" hidden>
-            <h2 class="panel__q" tabindex="-1">What happens next</h2>
-            <ol class="next">
-              <li><span class="next__n">01</span><div><h3>Review</h3><p id="next1">A commodity specialist checks availability across Smith’s global network and qualified sources.</p></div></li>
-              <li><span class="next__n">02</span><div><h3 id="next2h">Quote</h3><p id="next2">You’ll get pricing, lead times and date codes by email — usually within 24 hours.</p></div></li>
-              <li><span class="next__n">03</span><div><h3>Follow-up</h3><p>If anything needs clarifying, your specialist will call or email you directly.</p></div></li>
-            </ol>
-            <div class="actions"><a href="#" class="btn btn--primary">Explore available components</a><button type="button" class="btn btn--secondary" id="restartBtn"><span>Start a new request</span></button></div>
+            <div class="actions"><a href="#" class="btn btn--primary" id="doneCta">Explore Available Components</a><button type="button" class="btn btn--secondary" id="restartBtn"><span>Start a new request</span></button></div>
           </div>
 
-          <p class="office-line" id="officeLine" hidden>Looking for a Smith office? <a href="../company/locations/" class="link link--sm">View all locations <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <p class="office-line" id="officeLine" hidden>Looking for a Smith office? <a href="../company/locations/" class="link link--sm">View All Locations <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
         </form>
 
         <!-- Locations sidebar (step 1) -->
         <aside class="xside" id="xOffices" aria-labelledby="officesTitle">
           <div><h2 class="xside__title" id="officesTitle">Looking for a Smith office?</h2><p class="xside__desc">Find addresses and contact details for Smith offices and operational hubs worldwide.</p></div>
-          <div class="xoffice"><h3>World Headquarters · Houston</h3><p>5306 Hollister Street<br />Houston, TX 77040</p><a href="tel:+18004687864">+1 800.468.7864</a></div>
-          <div class="xoffice"><h3>Smith Europe · Amsterdam</h3><p>Alpha Tower, 22nd Floor, De Entree 45<br />Amsterdam, NL 1101 BH</p><a href="tel:+31237504000">+31 23.750.4000</a></div>
-          <div class="xoffice"><h3>Smith Asia · Hong Kong</h3><p>Suites 3605-11, Tower Two, Times Square<br />1 Matheson Street, Causeway Bay, HK</p><a href="tel:+85228543232">+852 2854.3232</a></div>
-          <a href="../company/locations/" class="link link--sm">View all locations <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <div class="xoffice"><h3>World Headquarters - Houston</h3><p>5306 Hollister Street<br />Houston, TX 77040</p><a href="tel:+18004687864">+1 800.468.7864</a></div>
+          <div class="xoffice"><h3>Smith Europe - Amsterdam</h3><p>Alpha Tower, 22nd Floor<br />De Entree 45<br />Amsterdam, NL 1101 BH</p><a href="tel:+31237504000">+31 23.750.4000</a></div>
+          <div class="xoffice"><h3>Smith Asia - Hong Kong</h3><p>Smith &amp; Associates Far East Limited<br />Suites 3605-11, Tower Two, Times Square<br />1 Matheson Street<br />Causeway Bay, HK</p><a href="tel:+85228543232">+852 2854.3232</a></div>
+          <a href="../company/locations/" class="link link--sm">View All Locations <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </aside>
 
-        <!-- Request summary (confirmation) -->
-        <aside class="xside" id="xSummary" aria-labelledby="summaryTitle" hidden>
-          <h2 class="xside__title" id="summaryTitle">Request summary</h2>
-          <dl id="summaryList" style="display:flex;flex-direction:column;gap:16px"></dl>
-          <p class="xside__note" id="summaryNote">A copy has been sent to your email.</p>
-        </aside>
       </div>
     </section>
 
@@ -269,8 +251,8 @@
       <div class="part">
         <div class="part__head"><span class="part__title">Part 1</span><button type="button" class="part__remove"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M3.75 4l.75 9.5h7l.75-9.5"/></svg>Remove</button></div>
         <div class="part__fields">
-          <div class="field" data-field><label class="field__label" data-for="num">Part number<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input data-id="num" data-rule="part" type="text" placeholder="Enter part number" autocomplete="off" spellcheck="false" /></div><p class="field__msg" data-msg="num"><span class="field__msg-text" data-help=""></span></p></div>
-          <div class="field" data-field><label class="field__label" data-for="qty">Quantity<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input data-id="qty" data-rule="qty" type="text" inputmode="numeric" placeholder="Enter quantity" autocomplete="off" /></div><p class="field__msg" data-msg="qty"><span class="field__msg-text" data-help=""></span></p></div>
+          <div class="field" data-field><label class="field__label" data-for="num">Part Number<span class="field__req" aria-hidden="true">*</span></label><div class="field__control"><input data-id="num" data-rule="part" type="text" placeholder="Enter part number" autocomplete="off" spellcheck="false" /></div><p class="field__msg" data-msg="num"><span class="field__msg-text" data-help=""></span></p></div>
+          <div class="field" data-field><label class="field__label" data-for="qty">Quantity</label><div class="field__control"><input data-id="qty" data-rule="qty" type="text" inputmode="numeric" placeholder="Enter quantity" autocomplete="off" /></div><p class="field__msg" data-msg="qty"><span class="field__msg-text" data-help=""></span></p></div>
           <div class="field" data-field><label class="field__label" data-for="mfr">Manufacturer</label><div class="field__control"><input data-id="mfr" type="text" placeholder="Enter manufacturer" autocomplete="off" /></div><p class="field__msg" data-msg="mfr"><span class="field__msg-text" data-help=""></span></p></div>
         </div>
       </div>
@@ -363,7 +345,7 @@
   <script src="../vendor/gsap.min.js"></script>
   <script src="../vendor/ScrollTrigger.min.js"></script>
   <script src="../vendor/lenis.min.js"></script>
-  <script src="../js/expert.js?v=fc355d1d"></script>
+  <script src="../js/expert.js?v=2c089f99"></script>
   <script src="../js/nav-menu.js?v=6"></script>
 </body>
 </html>

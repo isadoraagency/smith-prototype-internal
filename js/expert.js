@@ -118,21 +118,23 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   const title = $('#xTitle'), lead = $('#xLead'), badge = $('#xBadge');
   const back = $('#backBtn'), stepsBar = $('#steps'), count = $('#stepCount');
   const summary = $('#errSummary'), errTitle = $('#errTitle'), errList = $('#errList');
-  const offices = $('#xOffices'), sumAside = $('#xSummary'), officeLine = $('#officeLine');
+  const offices = $('#xOffices'), officeLine = $('#officeLine');
 
+  // copy follows the wireframes (Smith Wireframe 2026, node 365:6)
   const COPY = {
-    1: ['Start a conversation with a Smith specialist.', 'Tell us what you need and the right team will follow up within one business day.'],
-    quote: ['What are your component requirements?', 'Add part numbers, upload a BOM, or both.'],
-    sell: ['Which components do you wish to sell?', 'Add part numbers, upload a BOM, or both.'],
-    supply: ['What can we help with?', 'Select all that apply and tell us a little about your needs.'],
-    general: ['What would you like to discuss?', 'Choose a topic and send us a message.'],
-    3: ['How should we reach you?', 'A specialist will reply within one business day.'],
+    1: ['Start a conversation with a Smith specialist.', ''],
+    quote: ['What are your component requirements?', ''],
+    sell: ['Which components do you wish to sell?', ''],
+    supply: ['What can we help with?', ''],
+    general: ['What would you like to discuss?', ''],
+    3: ['How should we reach you?', ''],
     done: {
-      quote: 'We’ve received your quote request.', sell: 'We’ve received your inventory details.',
-      supply: 'We’ve received your request.', general: 'We’ve received your message.',
+      quote: ['We’ve received your quote request.', 'A Smith specialist will review your requirements and follow up.'],
+      sell: ['We’ve received your inventory details.', 'A Smith specialist will review your requirements and follow up.'],
+      supply: ['Thanks for reaching out.', 'A Smith specialist will review your needs and connect you with the appropriate team.'],
+      general: ['Your message has been sent.', 'The appropriate Smith team will follow up.'],
     },
   };
-  const INTENT_NAME = { quote: 'Request a Quote', supply: 'Supply Chain Need', general: 'General Inquiry', sell: 'Sell Inventory' };
   const COUNTRIES = ['Australia', 'Austria', 'Belgium', 'Brazil', 'Canada', 'China', 'Czech Republic', 'Denmark', 'Finland', 'France', 'Germany', 'Hong Kong', 'Hungary', 'India', 'Ireland', 'Israel', 'Italy', 'Japan', 'Malaysia', 'Mexico', 'Netherlands', 'New Zealand', 'Norway', 'Philippines', 'Poland', 'Portugal', 'Singapore', 'South Korea', 'Spain', 'Sweden', 'Switzerland', 'Taiwan', 'Thailand', 'Turkey', 'United Arab Emirates', 'United Kingdom', 'United States', 'Vietnam'];
   const countrySel = $('#country');
   COUNTRIES.forEach((c) => countrySel.add(new Option(c, c)));
@@ -198,7 +200,6 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     }
     const grp = e.target.closest('[data-group]');
     if (grp && grp.classList.contains('is-error')) checkGroup(grp);
-    if (e.target.id === 'consent' && $('#consentRow').classList.contains('is-error')) checkConsent();
   });
   $$('[data-field]').forEach(syncMsg);
 
@@ -210,21 +211,22 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     grp.querySelectorAll('input').forEach((i) => i.setAttribute('aria-invalid', ok ? 'false' : 'true'));
     return ok ? '' : msg.textContent;
   }
-  function checkConsent() {
-    const ok = $('#consent').checked;
-    $('#consentRow').classList.toggle('is-error', !ok); $('#consent-msg').hidden = ok;
-    $('#consent').setAttribute('aria-invalid', ok ? 'false' : 'true');
-    return ok ? '' : 'Check the box to continue.';
-  }
-  // A–D picks an intent on step 1
+  // step 1 has no Continue button: picking a card moves on.
+  // Mouse click, Enter / Space on a card, or A–D pick and continue;
+  // arrow keys only move the selection.
+  const pickIntent = (r) => { r.checked = true; intent = r.value; go(2); };
+  $('#intents').addEventListener('click', (e) => {
+    const r = e.target.closest('.choice')?.querySelector('input');
+    if (r && e.detail > 0 && e.target === r) pickIntent(r);
+  });
+  $('#intents').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('input')) { e.preventDefault(); pickIntent(e.target); }
+  });
   document.addEventListener('keydown', (e) => {
     if (step !== 1 || e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input[type=text], input[type=email], textarea, select')) return;
     const i = 'abcd'.indexOf(e.key.toLowerCase());
     if (i < 0) return;
-    const r = $$('#intents input')[i]; r.checked = true; r.focus(); r.dispatchEvent(new Event('input', { bubbles: true }));
-  });
-  $('#intents').addEventListener('change', () => {
-    if ($('#intents').classList.contains('is-error')) checkGroup($('#intents'));
+    const r = $$('#intents input')[i]; r.focus(); pickIntent(r);
   });
 
   /* ---------- part rows (sm-part-row) ---------- */
@@ -249,7 +251,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   }
   function renumber() {
     $$('.part', partsEl).forEach((p, i) => {
-      $('.part__title', p).textContent = `Part ${i + 1}`;
+      $('.part__title', p).textContent = `PART ${i + 1}`;
       $('.part__remove', p).hidden = i === 0;
       $('.part__remove', p).setAttribute('aria-label', `Remove part ${i + 1}`);
     });
@@ -269,7 +271,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
       const touched = filled.includes(r);
       [num, qty].forEach((f) => {
         const inp = $('input', f);
-        inp.required = touched || (!hasBom && k === 0 && !filled.length && f === num);
+        inp.required = f === num && (touched || (!hasBom && k === 0 && !filled.length));
         if (!strict && !inp.value.trim() && !f.classList.contains('is-error')) return;
         let m = (touched || (strict && inp.required)) ? checkField(f) : '';
         if (m && k === 0 && !filled.length && !hasBom && f === num) m = 'Add a part number or upload a BOM to continue.';
@@ -353,7 +355,6 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
       const m = checkField(f); show(f, m, { valid: !m && validOk(f) });
       if (m) errs.push([f.querySelector('input, select, textarea').id, labelOf(f)]);
     });
-    if (step === 3 && checkConsent()) errs.push(['consent', 'Consent']);
     return errs;
   }
   function showSummary(errs) {
@@ -375,9 +376,9 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   const currentPanel = () => $$('.panel', form).find((p) => !p.hidden);
   function panelFor(s) { return $$('.panel', form).find((p) => +p.dataset.step === s && (!p.dataset.intent || p.dataset.intent.split(' ').includes(intent))); }
   function setHero(s) {
-    const [t, l] = s === 4 ? [COPY.done[intent], 'A Smith specialist will review your request and follow up within one business day.'] : COPY[s === 2 ? intent : s];
+    const [t, l] = s === 4 ? COPY.done[intent] : COPY[s === 2 ? intent : s];
     const apply = () => {
-      title.textContent = t; lead.textContent = l; badge.hidden = s !== 4;
+      title.textContent = t; lead.textContent = l; lead.hidden = !l; badge.hidden = s !== 4;
       if (reduceMotion) return;
       const words = splitWords(title, true);
       gsap.fromTo(words, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04 });
@@ -393,25 +394,23 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     // chrome for this step
     back.classList.toggle('is-hidden', s === 1);
     stepsBar.hidden = s === 4;
-    count.textContent = `Step ${Math.min(s, 3)} of 3`;
+    count.textContent = `${Math.min(s, 3)} of 3`;
     $$('.steps__track i').forEach((i, k) => i.classList.toggle('is-on', k < s));
-    inner.classList.toggle('is-centred', s === 2 || s === 3);
-    offices.hidden = s !== 1; sumAside.hidden = s !== 4;
-    officeLine.hidden = s === 1 || s === 4;
+    inner.classList.toggle('is-centred', s !== 1);
+    offices.hidden = s !== 1;
+    officeLine.hidden = s === 1 || (s === 4 && intent === 'supply');
     if (s === 2) {
       $('#bomTemplate').hidden = intent !== 'sell';
-      $('#partsSub').textContent = intent === 'sell' ? 'Add each part number you’d like to sell.' : 'Add each part number you need quoted.';
       $('#reqNotes').placeholder = intent === 'sell' ? 'Include any other information.' : 'Include any date code, target price, delivery, testing, or other requirements.';
     }
-    if (s === 4) fillSummary();
+    if (s === 4) $('#doneCta').textContent = (intent === 'quote' || intent === 'sell') ? 'Explore Available Components' : 'Read our Market Intelligence';
     setHero(s);
     const swap = () => {
       if (from) from.hidden = true;
       to.hidden = false;
-      const q = $('.panel__q', to);
-      if (q) q.focus({ preventScroll: true });
+      const q = $('.panel__q', to) || title;
+      q.focus({ preventScroll: true });
       if (!reduceMotion) gsap.fromTo($$(':scope > *', to), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out' });
-      if (!reduceMotion && !sumAside.hidden) gsap.fromTo(sumAside, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.15, ease: 'power3.out' });
       ScrollTrigger.refresh();
     };
     if (from && from !== to && !reduceMotion) gsap.to(from, { autoAlpha: 0, y: -12, duration: 0.2, ease: 'power1.in', onComplete: () => { gsap.set(from, { clearProps: 'all' }); swap(); } });
@@ -431,7 +430,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     const errs = stepErrors();
     if (errs.length) return showSummary(errs);
     const btn = $('#submitBtn'); btn.classList.add('is-busy'); btn.textContent = 'Sending…';
-    setTimeout(() => { btn.classList.remove('is-busy'); btn.textContent = 'Submit request'; go(4); }, reduceMotion ? 0 : 700);
+    setTimeout(() => { btn.classList.remove('is-busy'); btn.textContent = 'Submit'; go(4); }, reduceMotion ? 0 : 700);
   });
   // Enter in a single-line field moves on instead of submitting early
   form.addEventListener('keydown', (e) => {
@@ -449,34 +448,12 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   history.replaceState({ step: 1 }, '', location.pathname + location.search);
 
   /* ---------- confirmation ---------- */
-  function fillSummary() {
-    const fd = new FormData(form);
-    const ref = (intent === 'quote' ? 'SQ-' : intent === 'sell' ? 'SI-' : intent === 'supply' ? 'SC-' : 'GI-') + String(Math.floor(100000 + Math.random() * 900000));
-    const rows = [['Reference', ref, true], ['Type', INTENT_NAME[intent]]];
-    if (intent === 'quote' || intent === 'sell') {
-      const parts = $$('.part', partsEl).filter((r) => $('input', r).value.trim());
-      if (parts.length) rows.push(['Parts', parts.length === 1 ? $('input', parts[0]).value.trim() : `${parts.length} part numbers`]);
-      if (bom.state === 'done') rows.push(['BOM', bom.file.name]);
-    }
-    if (intent === 'supply') rows.push(['Needs', fd.getAll('needs').join(', ')]);
-    if (intent === 'general') rows.push(['Topic', fd.get('topic')]);
-    rows.push(['Reply to', fd.get('email')]);
-    const dl = $('#summaryList'); dl.innerHTML = '';
-    rows.forEach(([k, v, mono]) => { const d = document.createElement('div'); d.className = 'xsum'; d.innerHTML = `<dt></dt><dd${mono ? ' class="is-mono"' : ''}></dd>`; d.firstChild.textContent = k; d.lastChild.textContent = v; dl.appendChild(d); });
-    const quoteish = intent === 'quote' || intent === 'sell';
-    $('#next1').textContent = quoteish ? 'A commodity specialist checks availability across Smith’s global network and qualified sources.' : 'The right team at Smith reads your request and picks a specialist for it.';
-    $('#next2h').textContent = intent === 'quote' ? 'Quote' : intent === 'sell' ? 'Offer' : 'Reply';
-    $('#next2').textContent = intent === 'quote' ? 'You’ll get pricing, lead times and date codes by email — usually within 24 hours.'
-      : intent === 'sell' ? 'You’ll get an offer for your inventory by email — usually within two business days.'
-      : 'You’ll hear back by email within one business day.';
-  }
   $('#restartBtn').addEventListener('click', () => {
     form.reset(); intent = null;
     $$('.part', partsEl).forEach((p) => p.remove()); partSeq = 0; addPart(false);
     setBom('empty');
-    $$('[data-field]', form).forEach((f) => { show(f, ''); const c = f.querySelector('.field__count'); if (c) c.textContent = '0 / 1000'; });
+    $$('[data-field]', form).forEach((f) => show(f, ''));
     $$('[data-group]', form).forEach((g) => { g.classList.remove('is-error'); $('#' + g.dataset.group + '-msg').hidden = true; });
-    $('#consentRow').classList.remove('is-error'); $('#consent-msg').hidden = true;
     countrySel.classList.add('is-empty');
     go(1);
   });

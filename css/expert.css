@@ -170,6 +170,7 @@ legend.group__title { padding: 0; margin-bottom: 0; }
 .part__title, .part__remove { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; }
 .part__title { color: var(--slate); }
 .part__remove { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); border-radius: 4px; padding: 2px 0; }
+.part__remove[hidden], .xbody .link[hidden], .xhero__lead[hidden], .xside[hidden], .office-line[hidden] { display: none; }
 .part__remove svg { width: 16px; height: 16px; }
 .part__remove:hover { color: var(--danger); }
 .part__fields { display: grid; grid-template-columns: 312fr 156fr 244fr; gap: 24px; align-items: start; }
