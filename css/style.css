@@ -1433,3 +1433,15 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 720px) {
   .site-menu__groups { grid-template-columns: 1fr; row-gap: 32px; }
 }
+
+/* =========================================================
+   Phones — sm-nav-mobile (closed: logo + menu icon, Figma 2171:2533)
+   and sm-chat size=compact (56px icon only), as every Figma mobile page
+   ========================================================= */
+@media (max-width: 720px) {
+  .logo img { width: 125px; height: auto; }
+  .menu-btn, .menu-btn[aria-expanded="true"] { width: 44px; height: 44px; padding: 0; gap: 0; border: 0; justify-content: center; }
+  .menu-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .chat { width: 58px; height: 58px; padding: 12px; gap: 0; justify-content: center; font-size: 0; letter-spacing: 0; bottom: 22px; border-color: #fff; }
+  .chat__icon { width: 32px; height: 32px; }
+}

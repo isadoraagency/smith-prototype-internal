@@ -256,34 +256,48 @@ if (!reduceMotion) {
       c.style.transform = `translate3d(${c._x.toFixed(1)}px, ${c._y.toFixed(1)}px, ${c._z.toFixed(1)}px)`;
     });
   }
-  measure();
+  // desktop: the camera flies through the field (pinned). Phones: Figma mobile V3, a still
+  // composition on one screen (css places the cards); they settle in and drift apart as it scrolls away
+  const heroMM = gsap.matchMedia();
+  heroMM.add('(min-width: 721px)', () => {
+    measure();
 
-  // scroll pushes the camera through the field (cam.f 0 → 1): the cards rush past and are gone
-  const cam = { f: 0, reveal: 0, introZ: -2600 };
-  function paintWorld() {
-    const z = THROUGH * smoother(cam.f) + cam.introZ;
-    world.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`;
-    cards.forEach((card) => {
-      const eff = card._z + z;                                    // > 0: in front of the screen plane
-      let o = clamp((eff + 15000) / 3000, 0, 1);                  // out of the distance
-      o *= clamp((760 - eff) / 360, 0, 1);                        // gone before it reaches the camera
-      if (card !== hero) o *= cam.reveal;
-      card.style.opacity = o.toFixed(3);
-      card.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+    // scroll pushes the camera through the field (cam.f 0 → 1): the cards rush past and are gone
+    const cam = { f: 0, reveal: 0, introZ: -2600 };
+    function paintWorld() {
+      const z = THROUGH * smoother(cam.f) + cam.introZ;
+      world.style.transform = `translate3d(0, 0, ${z.toFixed(1)}px)`;
+      cards.forEach((card) => {
+        const eff = card._z + z;                                    // > 0: in front of the screen plane
+        let o = clamp((eff + 15000) / 3000, 0, 1);                  // out of the distance
+        o *= clamp((760 - eff) / 360, 0, 1);                        // gone before it reaches the camera
+        if (card !== hero) o *= cam.reveal;
+        card.style.opacity = o.toFixed(3);
+        card.style.visibility = o < 0.01 ? 'hidden' : 'visible';
+      });
+    }
+
+    // arrival: the field drifts in out of depth, the headline rises
+    gsap.to(cam, { introZ: 0, reveal: 1, duration: 2.4, ease: 'expo.out', delay: 0.1, onUpdate: paintWorld });
+    paintWorld();
+
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: intro, start: 'top top', end: '+=140%', pin: true, scrub: 0.6, invalidateOnRefresh: true, onRefresh: () => { measure(); paintWorld(); } },
+    })
+      .to('#svTitle', { autoAlpha: 0, y: -60, duration: 0.25, ease: 'power2.in' }, 0)
+      .to(cam, { f: 1, duration: 1, onUpdate: paintWorld }, 0.05);
+    return () => { gsap.set(cards, { clearProps: 'transform,opacity,visibility' }); world.style.transform = ''; };
+  });
+  heroMM.add('(max-width: 720px)', () => {
+    gsap.from(cards, { autoAlpha: 0, scale: 0.85, duration: 1.4, stagger: 0.07, ease: 'expo.out', delay: 0.1 });
+    cards.forEach((c) => {
+      const w = parseFloat(getComputedStyle(c).getPropertyValue('--mw')) || 60;   // nearer (bigger) cards move more
+      gsap.to(c, { y: -w * 0.8, ease: 'none', scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true } });
     });
-  }
-
-  // arrival: the field drifts in out of depth, the headline rises
-  gsap.to(cam, { introZ: 0, reveal: 1, duration: 2.4, ease: 'expo.out', delay: 0.1, onUpdate: paintWorld });
+    gsap.to('#svTitle', { y: -60, autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: intro, start: 'top top', end: '55% top', scrub: true } });
+  });
   gsap.from(titleWords, { yPercent: 110, duration: 1.1, stagger: 0.035, ease: 'expo.out', delay: 0.5 });
-  paintWorld();
-
-  gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: intro, start: 'top top', end: '+=140%', pin: true, scrub: 0.6, invalidateOnRefresh: true, onRefresh: () => { measure(); paintWorld(); } },
-  })
-    .to('#svTitle', { autoAlpha: 0, y: -60, duration: 0.25, ease: 'power2.in' }, 0)
-    .to(cam, { f: 1, duration: 1, onUpdate: paintWorld }, 0.05);
 
   /* =======================================================
      01b — the capabilities strip: the section pins and the six
@@ -473,8 +487,8 @@ if (!reduceMotion) {
   const stepEls = $$('.sv-step', q);
   const steps = fromTemplate('#svSteps');
   const stepText = $('#svStepText');
-  // phones: the steps sit 140px apart (Figma mobile V3), so the neighbours either side stay on screen
-  const GAP = () => (vw() <= 720 ? 140 : clamp(vw() * 0.34, 260, 500));
+  // phones: the steps sit 120px apart (Figma mobile V3), so the neighbours either side stay on screen
+  const GAP = () => (vw() <= 720 ? 120 : clamp(vw() * 0.34, 260, 500));
   stepEls.forEach((el, i) => el.style.setProperty('--i', i));
   const setGap = () => track.style.setProperty('--gap', `${GAP()}px`);
   setGap(); window.addEventListener('resize', setGap);

@@ -1,6 +1,6 @@
 /* =========================================================
    SMITH — Company / Careers (Figma "About Us / Careers V2", 3038:13148)
-   Shared helpers, header, footer and overlays come from js/about-v2.js.
+   Shared helpers, header, footer and overlays come from js/about.js.
    ========================================================= */
 gsap.registerPlugin(ScrollTrigger);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
