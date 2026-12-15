@@ -1380,11 +1380,11 @@ body.is-leaving { opacity: 0; }
 .site-menu__item.is-active .site-menu__arrow, .site-menu__item:hover .site-menu__arrow { opacity: 1; transform: none; }
 .site-menu__item:focus-visible, .site-menu__login:focus-visible { outline: 2px solid #2c8bff; outline-offset: 4px; border-radius: 4px; }
 /* Log in: a user icon beside EN while the menu is open (Figma state=open); phones keep the row in the list */
-.nav__login { display: none; width: 24px; height: 24px; margin-left: -12px; color: #fff; border-radius: 4px; transition: opacity .25s; }
+.nav__login { display: block; width: 24px; height: 24px; margin-left: -12px; color: #fff; border-radius: 4px; transition: opacity .25s, color .35s; }   /* Figma sm-nav-desktop v2: EN · Log in (16px apart) · Menu · CTA, open and closed */
 .nav__login svg { display: block; }
 .nav__login:hover { opacity: .7; }
 .nav__login:focus-visible { outline: 2px solid #2c8bff; outline-offset: 3px; }
-.header.is-menu-open .nav__login { display: block; }
+.header.is-on-light .nav__login { color: var(--navy); }
 @media (min-width: 721px) { .site-menu__login-row { display: none; } }
 /* Log in row (phones), under a rule as wide as the list */
 .site-menu__login-row { border-top: 1px solid #b9caeb; }
@@ -1413,7 +1413,7 @@ body.is-leaving { opacity: 0; }
 @media (max-width: 720px) {
   .header { padding-top: 11px; }
   .logo img { width: 120px; }
-  .switch, .cta, .nav__right .nav__lang, .header.is-menu-open .nav__login { display: none; }
+  .switch, .cta, .nav__right .nav__lang, .nav__login { display: none; }
   .menu-btn { height: 44px; padding: 0 12px 0 16px; }
   .site-menu__inner { padding: 96px 16px 32px; }
   .site-menu__item, .site-menu__login { font-size: 28px; line-height: 36px; }
