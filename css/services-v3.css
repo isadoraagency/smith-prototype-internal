@@ -298,3 +298,97 @@
 
 /* the footer circuit is wider than a phone screen: keep it from widening the page (as on A&D) */
 .page-sv3 .footer { overflow-x: clip; }
+
+/* =========================================================
+   Phones — Figma "services / procurement / mobile V3" (3869:4054)
+   One column on a 24px gutter, sections 48px top and bottom.
+   Only the hero and the confidence steps stay pinned; Todd,
+   the clock and the proof become reading sections (js).
+   ========================================================= */
+@media (max-width: 720px) {
+  .sv-h2 { font-size: 32px; line-height: 38px; }
+  .sv-statement { width: calc(100vw - 48px); font-size: 32px; line-height: 38px; }
+
+  /* 02 capabilities: swipe row of cards, photo on top */
+  .sv-built { padding: 48px 0; }
+  .sv-built__title { padding: 0 24px 32px; font-size: 32px; line-height: 38px; }
+  .sv-built__track { padding: 0 24px; gap: 16px; scroll-padding-left: 24px; }
+  .sv-pcol { flex: 0 0 272px; height: auto; display: flex; flex-direction: column; gap: 16px; scroll-margin-left: 24px; }
+  .sv-pcol__photo { position: static; order: -1; width: 100%; height: 182px; }
+  .sv-pcol__entry, .sv-pcol--card .sv-pcol__entry { position: static; left: auto; bottom: auto; width: auto; gap: 8px; }
+  .sv-pcol--card { border-radius: 16px; padding-bottom: 24px; }
+  .sv-pcol--card .sv-pcol__entry { padding: 0 24px; }
+  .sv-pcol__dots, .sv-pcol__dots--globe { position: static; order: -1; left: auto; top: auto; width: 100%; height: 220px; }
+  .sv-pcol__title { font-size: 20px; line-height: 26px; }
+  .sv-pcol__text { font-size: 16px; line-height: 24px; }
+
+  /* 04 Todd: portrait, then the quote */
+  .sv-todd { height: auto; min-height: 0; padding: 48px 24px; }
+  .sv-voice { position: static; display: flex; flex-direction: column; gap: 32px; }
+  .sv-voice__media { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 327 / 240; }
+  .sv-voice__content { position: static; width: auto; gap: 32px; }
+  .sv-quote { font-size: 20px; line-height: 26px; }
+  .sv-pill { left: 16px; bottom: 16px; }
+
+  /* 05 clock: title, offices, dial, checks */
+  .sv-clock { height: auto; min-height: 0; overflow: visible; padding: 48px 24px; }
+  .sv-clock__inner { position: static; display: flex; flex-direction: column; gap: 32px; perspective: 900px; }
+  .sv-clock__title, .sv-offices.tz__offices { position: static; left: auto; right: auto; width: auto; }
+  .sv-clock__body { position: static; translate: none; width: auto; flex-direction: column; align-items: center; gap: 32px; }
+  .sv-checks { display: flex; width: 100%; }
+  /* two office chips to a row, as in Figma */
+  .sv-offices .tz-office { padding: 0 10px; gap: 6px; font-size: 14px; }
+  .sv-offices .tz-office time, .sv-offices .tz-near time { font-size: 14px; }
+  .sv-offices .tz-near { font-size: 14px; }
+  .tz-near em { white-space: nowrap; }
+  .sv-checks li { font-size: 16px; line-height: 24px; }
+
+  /* 06 lifecycle: Earth at night across the top, the heading over its foot */
+  .sv-cycle { display: block; padding: 0 24px 48px; }
+  .sv-cycle__bg { position: relative; height: 400px; margin: 0 -24px -100px; }
+  .sv-cycle__globe { left: -45%; top: 0; width: 190%; height: 100%; }
+  .sv-cycle__aside { position: relative; height: auto; padding: 0; }
+  .sv-cycle__list { padding: 32px 0 0; }
+  .sv-cycle__name { font-size: 24px; line-height: 30px; }
+
+  /* 07 proof: on paper; video, title, three figures stacked */
+  .sv-proof { height: auto; min-height: 0; padding: 48px 24px; background: var(--paper); }
+  .sv-proof__inner { position: static; display: flex; flex-direction: column; gap: 32px; padding: 0; }
+  .sv-proof__media { height: auto; aspect-ratio: 327 / 400; }
+  .sv-proof__panel { gap: 32px; }
+  .sv-metric { grid-template-columns: 1fr; gap: 8px; padding: 24px 0 0; }
+  .sv-metric + .sv-metric { margin-top: 24px; }
+  .sv-metric b { font-size: 48px; line-height: 56px; padding-top: 0; }
+  .sv-metric h3 { font-size: 20px; line-height: 26px; }
+  .sv-metric p { display: block; font-size: 16px; line-height: 24px; }
+
+  /* 08 confidence: still pinned; three steps on screen, text centred */
+  .sv-quality__title { left: 24px; right: 24px; width: auto; }
+  /* the steps are only 140px apart here, so the base line runs on well past the last one */
+  .sv-line__base { width: 400vw; }
+  .sv-step i { width: 28px; height: 28px; }
+  .sv-step::before { width: 64px; height: 64px; }
+  .sv-step em { top: 34px; font-size: 16px; line-height: 24px; }
+  .sv-quality__text { left: 24px; right: 24px; width: auto; top: calc(50% + 96px); text-align: center; font-size: 20px; line-height: 28px; }
+
+  /* 09 watching: the photo behind the heading, the note below */
+  .sv-watch { min-height: 0; }
+  .sv-watch__inner { min-height: 0; padding: 280px 24px 48px; gap: 32px; align-items: start; }
+  .sv-watch .sv-byte { width: auto; min-height: 0; padding: 32px 24px; }
+  .mbyte h3 { font-size: 28px; line-height: 34px; }
+  .mbyte p { font-size: 16px; line-height: 24px; }
+
+  /* 10 next steps: the two cards stacked */
+  .sv-cta.frame { height: auto; padding: 48px 24px; }
+  .sv-cta .frame__canvas { position: static; width: auto; height: auto; transform: none; }
+  .sv-cta .cta__row { position: static; width: auto; height: auto; flex-direction: column; }
+  .sv-cta .cta__card { flex: none; min-height: 420px; }
+  .sv-cta .cta__dots { display: none; }
+  .sv-cta .cta__copy h2 { font-size: 28px; line-height: 34px; }
+  .sv-cta .cta__copy p { font-size: 16px; line-height: 24px; }
+  .sv-cta .cta-search { flex-direction: column; gap: 12px; }
+  .sv-cta .cta-search__field { flex: none; gap: 10px; padding: 0 14px; }
+  .sv-cta .cta-search input { min-width: 0; font-size: 15px; }
+  .sv-cta .cta-search .btn { align-self: flex-start; }
+  .sv-cta .cta__img { left: 0; width: 100%; height: 100%; }
+}

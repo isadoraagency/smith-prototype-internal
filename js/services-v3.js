@@ -323,6 +323,8 @@ if (!reduceMotion) {
     ['left', 'top', 'width', 'height'].forEach((k, i) => { m.style[k] = keep[i]; });
     return b;
   };
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 721px)', () => {
   gsap.set('#svVoiceContent figcaption, .sv-pill, #svQuote', { autoAlpha: 0 });
   gsap.set(quoteWords, { opacity: 0.12 });
   gsap.timeline({ scrollTrigger: { trigger: '#leader', start: 'top 80%', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } })
@@ -341,6 +343,14 @@ if (!reduceMotion) {
     .fromTo(quoteWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.06, duration: 0.3, immediateRender: false }, 1.1)
     .fromTo('#svVoiceContent figcaption, .sv-pill', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, stagger: 0.15, duration: 0.5, immediateRender: false }, 2.7)
     .to({}, { duration: 0.6 });
+  });
+  // phones (Figma mobile V3): no pin; the portrait rises in from a mask and the quote lights up as it is read
+  mm.add('(max-width: 720px)', () => {
+    gsap.fromTo('#svVoiceMedia', { clipPath: 'inset(100% 0% 0% 0% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'power2.out', scrollTrigger: { trigger: '#svVoiceMedia', start: 'top 90%', end: 'top 45%', scrub: 0.6 } });
+    gsap.fromTo('#svVoiceMedia img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#svVoiceMedia', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.fromTo(quoteWords, { opacity: 0.12 }, { opacity: 1, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '#svQuote', start: 'top 85%', end: 'bottom 55%', scrub: true } });
+    gsap.from('#svVoiceContent figcaption', { autoAlpha: 0, y: 16, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '#svVoiceContent figcaption', start: 'top 92%' } });
+  });
 
   /* =======================================================
      02 — the live clock
@@ -349,6 +359,8 @@ if (!reduceMotion) {
   const rings = $$('.tz__ring', tzSec).map(prepLine);
   const tzTitle = splitWords($('#tzTitle'));
   const checks = $$('.sv-checks li', tzSec);
+  const rot = { a: handAngle(tzNow.utcH) - 140 };
+  mm.add('(min-width: 721px)', () => {
   gsap.set(dial, { rotateX: 58, scale: 0.72, z: -300, autoAlpha: 0, transformOrigin: '50% 60%' });
   gsap.set(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 0 });
   gsap.set([...offices, nearEl, ...checks], { autoAlpha: 0, y: 24 });
@@ -359,7 +371,6 @@ if (!reduceMotion) {
     .fromTo(dial, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, immediateRender: false }, 0.3)
     .fromTo(dial, { rotateX: 58, scale: 0.72, z: -300 }, { rotateX: 30, scale: 0.86, z: -120, duration: 0.7, ease: 'none', immediateRender: false }, 0.3)
     .to([...offices, nearEl], { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4 }, 0.6);
-  const rot = { a: handAngle(tzNow.utcH) - 140 };
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tzSec, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 } })
     .fromTo(dial, { rotateX: 30, scale: 0.86, z: -120, autoAlpha: 1 }, { rotateX: 0, scale: 1, z: 0, autoAlpha: 1, duration: 1, ease: 'power2.out', immediateRender: false }, 0)
     .to(rings, { attr: { 'stroke-dashoffset': 0 }, stagger: 0.08, duration: 0.8 }, 0)
@@ -371,6 +382,21 @@ if (!reduceMotion) {
     // fly through the dial into the board
     .to(['.sv-clock__title', '.sv-offices', '.sv-checks'], { autoAlpha: 0, y: -50, duration: 0.6, ease: 'power2.in' }, 2.7)
     .fromTo(dial, { scale: 1, autoAlpha: 1 }, { scale: 3.4, autoAlpha: 0, duration: 1, ease: 'power2.in', immediateRender: false }, 2.7);
+  });
+  // phones: a reading section, no pin. The dial lies back and stands up as it
+  // scrolls in, its rings and working days draw, the hand swings to now
+  mm.add('(max-width: 720px)', () => {
+    gsap.fromTo(tzTitle, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#tzTitle', start: 'top 85%', end: 'top 40%', scrub: true } });
+    gsap.from([...offices, nearEl], { autoAlpha: 0, y: 16, stagger: 0.06, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.sv-offices', start: 'top 90%' } });
+    gsap.set(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 0 });
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: dial, start: 'top 95%', end: 'center 50%', scrub: 0.6 } })
+      .fromTo(dial, { rotateX: 50, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' }, { rotateX: 0, scale: 1, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0)
+      .to(rings, { attr: { 'stroke-dashoffset': 0 }, stagger: 0.08, duration: 0.8 }, 0.1)
+      .to(arcs, { attr: { 'stroke-dasharray': (i, a) => `${a.dataset.len} ${a.dataset.c}` }, stagger: 0.1, duration: 0.7 }, 0.5)
+      .to(rot, { a: handAngle(tzNow.utcH), duration: 1, ease: 'power3.out', onUpdate: () => hand.setAttribute('transform', `rotate(${rot.a} 320 320)`) }, 0.6)
+      .to(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 1, stagger: 0.05, duration: 0.4 }, 0.9);
+    checks.forEach((li) => gsap.from(li, { autoAlpha: 0, y: 24, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: li, start: 'top 92%' } }));
+  });
 
   /* =======================================================
      03 — lifecycle copy rises in with the board
@@ -394,10 +420,11 @@ if (!reduceMotion) {
   const proofSlot = $('#svProofSlot');
   const proofInner = $('.sv-proof__inner', proof);
   const metricRows = $$('.sv-metric', proof);
-  proof.classList.add('is-fly');
-  document.body.classList.add('sv-overlap');      // the proof screen overlaps the lifecycle's last screen (css)
   const fullBox = () => ({ left: 0, top: 0, width: proofInner.clientWidth, height: proofInner.clientHeight });
   const slotBox = () => ({ left: proofSlot.offsetLeft, top: proofSlot.offsetTop, width: proofSlot.offsetWidth, height: proofSlot.offsetHeight });
+  mm.add('(min-width: 721px)', () => {
+  proof.classList.add('is-fly');
+  document.body.classList.add('sv-overlap');      // the proof screen overlaps the lifecycle's last screen (css)
   gsap.set(metricRows, { autoAlpha: 0, y: 40 });
   gsap.set(bizTitle, { opacity: 0.12 });
   gsap.set('#bizTitle', { autoAlpha: 0 });                  // hidden until the video has settled into its card
@@ -423,6 +450,18 @@ if (!reduceMotion) {
     .to(mc, { t: 1, duration: 1.4, onUpdate: () => paintMetrics(mc.t) }, 1.4)
     .to({}, { duration: 0.5 })
     .to(proofInner, { autoAlpha: 0, y: -60, duration: 0.6, ease: 'power2.in' }, 3.3);
+  return () => { proof.classList.remove('is-fly'); document.body.classList.remove('sv-overlap'); };
+  });
+  // phones: the section is paper (css), the video rises in from a mask,
+  // the title lights up and each figure counts up as its row arrives
+  mm.add('(max-width: 720px)', () => {
+    paintMetrics(0);
+    gsap.fromTo(proofMedia, { clipPath: 'inset(100% 0% 0% 0% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', ease: 'power2.out', scrollTrigger: { trigger: proofMedia, start: 'top 90%', end: 'top 40%', scrub: 0.6 } });
+    gsap.fromTo(bizTitle, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#bizTitle', start: 'top 85%', end: 'top 45%', scrub: true } });
+    const mt = { t: 0 };
+    metricRows.forEach((row) => gsap.from(row, { autoAlpha: 0, y: 32, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: row, start: 'top 90%' } }));
+    ScrollTrigger.create({ trigger: '.sv-metrics', start: 'top 85%', once: true, onEnter: () => gsap.to(mt, { t: 1, duration: 2.2, ease: 'none', onUpdate: () => paintMetrics(mt.t) }) });
+  });
 
   /* =======================================================
      05 — confidence: the timeline slides under a fixed centre
@@ -434,13 +473,15 @@ if (!reduceMotion) {
   const stepEls = $$('.sv-step', q);
   const steps = fromTemplate('#svSteps');
   const stepText = $('#svStepText');
-  const GAP = () => clamp(vw() * 0.34, 260, 500);
+  // phones: the steps sit 140px apart (Figma mobile V3), so the neighbours either side stay on screen
+  const GAP = () => (vw() <= 720 ? 140 : clamp(vw() * 0.34, 260, 500));
   stepEls.forEach((el, i) => el.style.setProperty('--i', i));
   const setGap = () => track.style.setProperty('--gap', `${GAP()}px`);
   setGap(); window.addEventListener('resize', setGap);
   const xFor = (p) => vw() / 2 - p * GAP();               // track x that puts step p at the centre
   let stepOn = -1;
   function alignText(i) {
+    if (vw() <= 720) { stepText.style.left = ''; return; }   // centred under the line (css)
     const em = $('em', stepEls[i]);
     const left = vw() / 2 - em.offsetWidth / 2;
     stepText.style.left = `${Math.max(24, Math.min(left, vw() - stepText.offsetWidth - 24))}px`;
@@ -462,14 +503,17 @@ if (!reduceMotion) {
   }
   gsap.set(track, { x: () => xFor(0) });
   gsap.set(['.sv-line', stepText, '#svQualityBtn'], { autoAlpha: 0 });
-  gsap.fromTo(bg, { backgroundColor: PAPER }, { backgroundColor: NAVY, ease: 'none', immediateRender: false, scrollTrigger: { trigger: q, start: 'top 95%', end: 'top 35%', scrub: true } });
+  // only desktop turns the page to paper behind the proof, so only desktop turns it back
+  mm.add('(min-width: 721px)', () => {
+    gsap.fromTo(bg, { backgroundColor: PAPER }, { backgroundColor: NAVY, ease: 'none', immediateRender: false, scrollTrigger: { trigger: q, start: 'top 95%', end: 'top 35%', scrub: true } });
+  });
   gsap.timeline({ scrollTrigger: { trigger: q, start: 'top bottom', end: 'top top', scrub: 0.6 } })
     .fromTo(confTitle, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none' }, 0.4)
     .to('.sv-line', { autoAlpha: 1, duration: 0.4 }, 0.6)
     .fromTo(track, { x: () => xFor(-1.2) }, { x: () => xFor(0), duration: 0.6, ease: 'power2.out', onUpdate: paintTrack, immediateRender: false }, 0.5)
     .to([stepText, '#svQualityBtn'], { autoAlpha: 1, stagger: 0.1, duration: 0.3 }, 0.8);
   // step to step with a pause at each, so every step reads at the centre
-  const qt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: q, start: 'top top', end: '+=420%', pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+  const qt = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: q, start: 'top top', end: () => (vw() <= 720 ? '+=300%' : '+=420%'), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
   for (let i = 1; i < stepEls.length; i++) {
     qt.to({}, { duration: 0.35 })
       .to(track, { x: () => xFor(i), duration: 0.65, ease: 'power2.inOut', onUpdate: paintTrack });
