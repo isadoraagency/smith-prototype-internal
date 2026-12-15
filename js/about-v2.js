@@ -266,6 +266,38 @@ if (!reduceMotion) {
 }
 
 /* ---------------------------------------------------------
+   5b. People + business — the video card opens out from an
+       inset as it arrives and the still drifts inside it;
+       play opens the film in a lightbox
+   --------------------------------------------------------- */
+lightUp($('#peopleTitle'));
+if (!reduceMotion) {
+  gsap.from('.people__text', { autoAlpha: 0, y: 24, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.people', start: 'top 70%' } });
+  gsap.fromTo('#peopleVideo', { clipPath: 'inset(8% 6% 8% 6% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', ease: 'none',
+    scrollTrigger: { trigger: '#peopleVideo', start: 'top 95%', end: 'center 60%', scrub: 0.6 } });
+  gsap.fromTo('.people__poster', { yPercent: -4, scale: 1.08 }, { yPercent: 4, scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '#peopleVideo', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.from('#peoplePlay', { autoAlpha: 0, scale: 0.6, duration: 0.7, ease: 'back.out(2)', scrollTrigger: { trigger: '#peopleVideo', start: 'top 60%' } });
+}
+(() => {
+  const play = $('#peoplePlay'), box = $('#lightbox'), frame = $('#lightboxFrame'), close = $('#lightboxClose');
+  const open = () => {
+    frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/Uig_TO9PKVU?autoplay=1&rel=0" title="Smith video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    box.hidden = false;
+    if (lenis) lenis.stop();
+    // fade opacity only, so the box is focusable straight away
+    gsap.fromTo(box, { opacity: 0, visibility: 'visible' }, { opacity: 1, duration: 0.35 });
+    close.focus();
+    gsap.fromTo(frame, { scale: 0.94, y: 20 }, { scale: 1, y: 0, duration: 0.6, ease: 'expo.out' });
+  };
+  const shut = () => gsap.to(box, { autoAlpha: 0, duration: 0.25, onComplete: () => { box.hidden = true; frame.innerHTML = ''; if (lenis) lenis.start(); play.focus(); } });
+  play.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  box.addEventListener('click', (e) => { if (e.target === box) shut(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) shut(); });
+})();
+
+/* ---------------------------------------------------------
    6. Built differently — the section pins and the strip of five
       pillars slides sideways under the title; photos drift
       inside their frames and the dotted visuals turn slightly

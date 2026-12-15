@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=54" />
-  <link rel="stylesheet" href="../../css/about-v2.css?v=060988c6" />
+  <link rel="stylesheet" href="../../css/about-v2.css?v=1ce4c9f3" />
 </head>
 <body class="page-about">
 
@@ -147,6 +147,23 @@
           <li class="stat"><p class="stat__value" data-count="11" data-pre="#" data-post=""><b>#</b>11</p><p class="stat__label">Houston Business Journal Fastest-Growing Company Award 2026</p></li>
         </ul>
         <a href="#" class="link glance__link">Company Overview Fact Sheet <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.5M4 6.5l4 4 4-4M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2b. PEOPLE + BUSINESS (sm-module--people-business, 3843:5418)
+         — the video opens in a lightbox
+         ===================================================== -->
+    <section class="frame people" data-nav="light" style="--fh:988">
+      <div class="frame__canvas">
+        <div class="people__header">
+          <h2 class="t-h2 people__title" id="peopleTitle">Business changes.<br />Relationships endure.</h2>
+          <p class="people__text">Smith has over 40 years of experience in the electronic-component supply chain. Customers collaborate with knowledgeable professionals who understand their needs and leverage Smith’s global resources.</p>
+        </div>
+        <div class="people__video" id="peopleVideo">
+          <img class="people__poster" src="../../assets/img/about-v2/people-video.jpg" alt="" loading="lazy" />
+          <button class="people__play" id="peoplePlay" type="button" aria-label="Play the Smith video"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M26 16L2 30V2L26 16Z" fill="currentColor"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -318,6 +335,11 @@
     Chat with Us
   </button>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Smith video" hidden>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close video">×</button>
+    <div class="lightbox__frame" id="lightboxFrame"></div>
+  </div>
+
   <section class="chat-panel" id="chatPanel" role="dialog" aria-label="Chat with Ana Souza" hidden>
     <header class="chat-panel__head">
       <span class="chat-panel__avatar" aria-hidden="true">AS</span>
@@ -348,7 +370,7 @@
   <script src="../../vendor/gsap.min.js"></script>
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
-  <script src="../../js/about-v2.js?v=b16c5cea"></script>
+  <script src="../../js/about-v2.js?v=9c4dd680"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
