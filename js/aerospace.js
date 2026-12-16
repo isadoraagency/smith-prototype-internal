@@ -607,7 +607,7 @@ if (isMobile) {
 }
 const marketTl = isMobile ? null : gsap.timeline({
   defaults: { ease: 'none' },
-  scrollTrigger: { trigger: market, start: 'top top', end: '+=600%', pin: true, scrub: 1, invalidateOnRefresh: true },
+  scrollTrigger: { trigger: market, start: 'top top', end: '+=700%', pin: true, scrub: 1, invalidateOnRefresh: true },
 });
 if (marketTl) {
 // Quality → Market (desktop): the scene rises over the last screen of the
@@ -636,11 +636,14 @@ marketTl
   .to(planeState, { f: PLANE_N - 1, duration: 2.4, ease: 'sine.inOut', onUpdate: () => drawPlane() }, 1.9)
   .fromTo(track, { x: () => screenRight() }, { x: 0, duration: 1.4, ease: 'power2.out' }, 3.0)
   .to('.market__actions', { autoAlpha: 1, y: 0, duration: 0.5 }, 4.1)
-  // the cards rest as in Figma: featured card fully in view, the rest running off the right
-  .to({}, { duration: 1.5 });
-// last screen of the pin (1 of 6): the Testimonial slides up over the scene,
+  // a beat on the featured card (as in Figma), then the scroll runs the rail
+  // sideways until the last card is in view, and holds there
+  .to({}, { duration: 0.5 })
+  .to(track, { x: () => travel(), duration: 2.2, ease: 'none' })
+  .to({}, { duration: 0.6 });
+// last screen of the pin (1 of 7): the Testimonial slides up over the scene,
 // which only darkens a little beneath it
-marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 5, ease: 'power1.in' });
+marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 6, ease: 'power1.in' });
 }
 
 /* ---------------------------------------------------------

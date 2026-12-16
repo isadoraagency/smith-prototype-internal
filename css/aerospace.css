@@ -399,6 +399,7 @@
    still on the screen (js) and may spill above the section, and it is not
    hit-tested, so the nav keeps reading the Quality section underneath */
 .has-qexit #market { margin-top: calc(-1 * max(100svh, 560px)); z-index: 3; }
+.has-qexit .ad-testimonial, .has-qexit #contact, .has-qexit #contact ~ .footer { z-index: 4; }   /* still slide up over Market */
 #market.is-rising, #market.is-rising .market__stage { overflow: visible; background: transparent; }
 #market.is-rising .market__bg { pointer-events: none; }
 .market__title .wd { display: inline-block; will-change: opacity; }
