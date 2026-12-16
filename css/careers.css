@@ -203,19 +203,18 @@
 .job a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .jobs__empty { padding: 48px 0; color: rgba(25, 33, 52, .7); }
 
-/* pager */
-.pager { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 48px; }
-.pager__status { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(25, 33, 52, .7); }
-.pager__pages { display: flex; align-items: center; gap: 8px; }
-.pager__list { display: flex; gap: 8px; list-style: none; }
-.pager__list button, .pager__step { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--navy); font: 500 14px/1 var(--mono); cursor: pointer; display: grid; place-items: center; transition: background .2s, color .2s; }
-.pager__step { border: 1px solid var(--grey); }
-.pager__step svg { width: 16px; height: 16px; }
-.pager__step--prev svg { transform: rotate(180deg); }
-.pager__step:disabled { opacity: .35; cursor: default; }
-.pager__list button:hover { background: rgba(0, 37, 62, .06); }
-.pager__list button[aria-current="page"] { background: var(--navy); color: #fff; }
-.pager__gap { width: 44px; display: grid; place-items: center; color: rgba(25, 33, 52, .7); }
+/* lazy load (replaces pagination): three dots pulse while the next ten roles load */
+.jobs-more { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 48px; }
+.jobs-more[hidden] { display: none; }
+.jobs-more__loader { display: flex; gap: 8px; height: 8px; opacity: 0; transition: opacity .25s; }
+.jobs-more.is-loading .jobs-more__loader { opacity: 1; }
+.jobs-more__loader i { width: 8px; height: 8px; border-radius: 2px; background: var(--navy); }
+.jobs-more.is-loading .jobs-more__loader i { animation: jobs-dot 1s ease-in-out infinite; }
+.jobs-more__loader i:nth-child(2) { animation-delay: .15s !important; }
+.jobs-more__loader i:nth-child(3) { animation-delay: .3s !important; }
+@keyframes jobs-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
+.jobs-more.is-done .jobs-more__loader { display: none; }
+.jobs-more__status { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(25, 33, 52, .7); }
 
 @media (max-width: 900px) {
   .feature { height: 520px; }
@@ -229,5 +228,4 @@
   .job__title { grid-column: 1; }
   .job__dept, .job__loc { grid-column: 1; }
   .job svg { grid-column: 2; grid-row: 1 / span 3; }
-  .pager { flex-direction: column; align-items: flex-start; }
 }

@@ -471,56 +471,72 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
 
 /* ---------------------------------------------------------
    11. Open positions — the full list from Smith's Workday site:
-       search, department and location filters, ten per page
+       search, department and location filters; ten roles at a
+       time, the next ten loading as the end of the list arrives
    --------------------------------------------------------- */
 (() => {
   const BASE = window.SMITH_JOBS_SOURCE || 'https://smithweb.wd108.myworkdayjobs.com/SMITH2';
   const jobs = (window.SMITH_JOBS || []).map(([title, loc, posted, req, path, dept, time]) => ({ title, loc, posted, req, url: BASE + path, dept: dept || 'Other', time }));
-  const list = $('#jobsList'), empty = $('#jobsEmpty'), pager = $('#pager');
+  const list = $('#jobsList'), empty = $('#jobsEmpty'), more = $('#jobsMore'), status = $('#jobsStatus');
   const search = $('#jobsSearch'), deptSel = $('#jobsDept'), locSel = $('#jobsLoc');
-  const status = $('#pagerStatus'), pages = $('#pagerList'), prev = $('#pagerPrev'), next = $('#pagerNext');
   const PER = 10;
   const uniq = (a) => [...new Set(a)].sort((x, y) => (x === 'Other') - (y === 'Other') || x.localeCompare(y));
   uniq(jobs.map((j) => j.dept)).forEach((d) => deptSel.add(new Option(d, d)));
   uniq(jobs.map((j) => j.loc)).forEach((l) => locSel.add(new Option(l, l)));
-  let page = 1, rows = jobs;
+  let rows = jobs, shown = 0, loading = false, loadTimer = 0;
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const pageNums = (n, p) => {
-    if (n <= 5) return Array.from({ length: n }, (_, i) => i + 1);
-    const out = [1];
-    const a = p <= 3 ? 2 : p >= n - 2 ? n - 3 : p - 1, b = p <= 3 ? 3 : p >= n - 2 ? n - 1 : p + 1;
-    if (a > 2) out.push('…');
-    for (let i = a; i <= b; i++) out.push(i);
-    if (b < n - 1) out.push('…');
-    out.push(n);
-    return out;
+  const rowHTML = (j) => `<li class="job"><a href="${esc(j.url)}" target="_blank" rel="noopener"><span class="job__title">${esc(j.title)}</span><span class="job__dept">${esc(j.dept)}</span><span class="job__loc">${esc(j.loc)}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`;
+  const setStatus = () => {
+    const done = shown >= rows.length;
+    more.hidden = rows.length === 0;
+    more.classList.toggle('is-done', done);
+    status.textContent = !rows.length ? '' : done ? `All ${rows.length} position${rows.length === 1 ? '' : 's'} shown` : `Showing ${shown} of ${rows.length} positions`;
   };
-  const render = (animate) => {
-    const n = Math.max(1, Math.ceil(rows.length / PER));
-    page = clamp(page, 1, n);
-    const slice = rows.slice((page - 1) * PER, page * PER);
-    list.innerHTML = slice.map((j) => `<li class="job"><a href="${esc(j.url)}" target="_blank" rel="noopener"><span class="job__title">${esc(j.title)}</span><span class="job__dept">${esc(j.dept)}</span><span class="job__loc">${esc(j.loc)}</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`).join('');
-    empty.hidden = rows.length > 0;
-    pager.hidden = rows.length === 0;
-    status.textContent = rows.length ? `Showing ${(page - 1) * PER + 1}–${(page - 1) * PER + slice.length} of ${rows.length} positions` : '';
-    pages.innerHTML = pageNums(n, page).map((v) => (v === '…' ? '<li class="pager__gap" aria-hidden="true">…</li>' : `<li><button type="button" data-page="${v}"${v === page ? ' aria-current="page"' : ''} aria-label="Page ${v}">${v}</button></li>`)).join('');
-    prev.disabled = page === 1; next.disabled = page === n;
-    if (animate && !reduceMotion) gsap.from($$('.job', list), { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.035, ease: 'power3.out' });
+  // add the next ten rows under the ones already there
+  const append = (animate) => {
+    const next = rows.slice(shown, shown + PER);
+    if (!next.length) return;
+    const tmp = document.createElement('ul');
+    tmp.innerHTML = next.map(rowHTML).join('');
+    const added = [...tmp.children];
+    added.forEach((li) => list.appendChild(li));
+    shown += next.length;
+    setStatus();
+    if (animate && !reduceMotion) gsap.from(added, { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.035, ease: 'power3.out' });
     ScrollTrigger.refresh();
+  };
+  // the end of the list is in view: show the dots briefly, then the next ten
+  const loadMore = () => {
+    if (loading || shown >= rows.length) return;
+    loading = true;
+    more.classList.add('is-loading');
+    loadTimer = setTimeout(() => {
+      more.classList.remove('is-loading');
+      append(true);
+      loading = false;
+      requestAnimationFrame(check);   // still at the end (a tall screen)? keep going
+    }, reduceMotion ? 0 : 450);
+  };
+  const inView = () => { const r = more.getBoundingClientRect(); return r.top < window.innerHeight + 200 && r.bottom > -200; };
+  const check = () => { if (!more.hidden && inView()) loadMore(); };
+  new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) loadMore(); }, { rootMargin: '0px 0px 200px 0px' }).observe(more);
+  const render = (animate) => {
+    clearTimeout(loadTimer); loading = false; more.classList.remove('is-loading');
+    list.innerHTML = ''; shown = 0;
+    empty.hidden = rows.length > 0;
+    append(animate);
+    setStatus();
+    requestAnimationFrame(check);
   };
   const filter = () => {
     const q = search.value.trim().toLowerCase(), d = deptSel.value, l = locSel.value;
     rows = jobs.filter((j) => (!d || j.dept === d) && (!l || j.loc === l) && (!q || `${j.title} ${j.loc} ${j.dept} ${j.req}`.toLowerCase().includes(q)));
-    page = 1; render(true);
+    render(true);
   };
   let t = 0;
   search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(filter, 160); });
   deptSel.addEventListener('change', filter);
   locSel.addEventListener('change', filter);
-  const toPage = (p) => { page = p; render(true); const top = $('#jobsFilters').getBoundingClientRect().top + window.scrollY - 140; if (window.scrollY > top) scrollToY(top); };
-  pages.addEventListener('click', (e) => { const b = e.target.closest('button[data-page]'); if (b) toPage(+b.dataset.page); });
-  prev.addEventListener('click', () => toPage(page - 1));
-  next.addEventListener('click', () => toPage(page + 1));
   render(false);
   lightUp($('#positionsTitle'));
   if (!reduceMotion) {

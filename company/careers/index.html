@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="../../vendor/lenis.css" />
   <link rel="stylesheet" href="../../css/style.css?v=2906a5a6" />
-  <link rel="stylesheet" href="../../css/careers.css?v=6404f86d" />
+  <link rel="stylesheet" href="../../css/careers.css?v=237253e3" />
 </head>
 <body class="page-careers">
 
@@ -232,7 +232,7 @@
     <!-- =====================================================
          7. OPEN POSITIONS (sm-module--open-positions 3069:15709)
          Featured carousel of three live roles, then the full list
-         from Smith's Workday site with search, filters and pages.
+         from Smith's Workday site with search, filters and lazy loading.
          ===================================================== -->
     <section class="positions" id="positions" data-nav="light">
       <div class="positions__inner">
@@ -301,14 +301,11 @@
         <ul class="jobs" id="jobsList" aria-live="polite"></ul>
         <p class="jobs__empty" id="jobsEmpty" hidden>No positions match. Try another search or clear the filters.</p>
 
-        <nav class="pager" id="pager" aria-label="Pages">
-          <p class="pager__status" id="pagerStatus"></p>
-          <div class="pager__pages">
-            <button type="button" class="pager__step pager__step--prev" id="pagerPrev" aria-label="Previous page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <ol class="pager__list" id="pagerList"></ol>
-            <button type="button" class="pager__step" id="pagerNext" aria-label="Next page"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          </div>
-        </nav>
+        <!-- lazy load: the next ten roles arrive as the end of the list scrolls into view -->
+        <div class="jobs-more" id="jobsMore">
+          <span class="jobs-more__loader" id="jobsLoader" aria-hidden="true"><i></i><i></i><i></i></span>
+          <p class="jobs-more__status" id="jobsStatus" role="status"></p>
+        </div>
       </div>
     </section>
 
@@ -406,7 +403,7 @@
   <script src="../../vendor/ScrollTrigger.min.js"></script>
   <script src="../../vendor/lenis.min.js"></script>
   <script src="../../js/careers-jobs.js?v=9e978adb"></script>
-  <script src="../../js/careers.js?v=a6434dae"></script>
+  <script src="../../js/careers.js?v=81335f62"></script>
   <script src="../../js/nav-menu.js?v=6"></script>
 </body>
 </html>
