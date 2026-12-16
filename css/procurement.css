@@ -108,10 +108,7 @@
   font-size: 16px; line-height: 20px;
 }
 .sv-offices .tz-office time { margin-left: 4px; }
-/* three hubs, one ring each, then a 1 x 32 rule (Figma 2980:1397); no nearest
-   office. On phone the rule is hidden (Figma 3869:4236) */
-.sv-offices .sv-offices__rule { display: block; width: 1px; height: 32px; background: rgba(185, 202, 235, .35); }
-@media (max-width: 720px) { .sv-offices .sv-offices__rule { display: none; } }
+/* three hubs, one ring each */
 .sv-dial .tz__hours { stroke-width: 18; }
 .tz__lab text { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; fill: var(--paper); dominant-baseline: central; }
 .tz__lab rect { fill: var(--navy); }
