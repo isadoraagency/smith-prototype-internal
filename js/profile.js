@@ -101,8 +101,8 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
 
 /* ---------------------------------------------------------
    4. Profile hero — the portrait unmasks upward while the
-      photo settles from a slight zoom, the quote rises word by
-      word, then name, role and bio follow. The LinkedIn button
+      photo settles from a slight zoom, name and role rise first,
+      then the quote word by word, then the bio. The LinkedIn button
       pops last. The portrait drifts a touch as the page scrolls.
    --------------------------------------------------------- */
 (async () => {
@@ -114,9 +114,10 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     .from('.pcrumb li', { y: 12, autoAlpha: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0)
     .fromTo(media, { clipPath: 'inset(100% 0% 0% 0% round 24px)' }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1.3, ease: 'expo.inOut' }, 0.1)
     .from($('img', media), { scale: 1.15, duration: 1.8, ease: 'expo.out' }, 0.25)
-    .from('.pquote__icon', { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.35)
-    .from(words, { yPercent: 110, duration: 1.1, stagger: 0.05, ease: 'expo.out' }, 0.45)
-    .from(['.pbio__id', '.pbio > p'], { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.9)
+    .from('.pbio__id > *', { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.35)
+    .from('.pquote__icon', { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.6)
+    .from(words, { yPercent: 110, duration: 1, stagger: 0.012, ease: 'expo.out' }, 0.7)
+    .from('.pbio > p', { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 1.1)
     .fromTo('.pprofile__social', { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(2.2)' }, 1.3);
   gsap.matchMedia().add('(min-width: 901px)', () => {
     gsap.fromTo($('img', media), { yPercent: 0 }, { yPercent: 6, ease: 'none',

@@ -31,14 +31,14 @@
 .pprofile__social:hover { background: #fff; translate: 0 -2px; }
 .pprofile__social:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.pprofile__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 64px; }
+.pprofile__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 48px; }
 .pquote { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .pquote__icon { width: 40px; height: 30px; }
-.pquote__text { font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; color: #fff; }   /* sm/h1 */
+.pquote__text { font-weight: 500; font-size: 24px; line-height: 30px; color: #fff; }   /* sm/h5 — full quote; the name is the H1 */
 
 .pbio { display: flex; flex-direction: column; gap: 24px; }
 .pbio__id { display: flex; flex-direction: column; gap: 12px; }
-.pbio__name { font-weight: 500; font-size: 40px; line-height: 46px; letter-spacing: -0.005em; color: #fff; }   /* sm/h3 */
+.pbio__name { font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -0.01em; color: #fff; }   /* sm/h1 */
 .pbio__role { font-family: var(--mono); font-size: 14px; line-height: 20px; letter-spacing: .06em; text-transform: uppercase; color: #b9caeb; }   /* sm/label-lg */
 .pbio > p { font-size: 20px; line-height: 30px; color: #b9caeb; }   /* sm/p1 */
 
@@ -66,7 +66,7 @@ a.plist__row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px
    ========================================================= */
 @media (max-width: 1180px) {
   .pprofile { gap: 56px; }
-  .pquote__text { font-size: 44px; line-height: 50px; }
+  .pbio__name { font-size: 48px; line-height: 54px; }
   .pbody { flex-wrap: wrap; }
   .pcard { flex: 1 1 calc(50% - 12px); }
 }
@@ -75,8 +75,8 @@ a.plist__row:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px
   .pprofile { flex-direction: column; gap: 40px; }
   .pprofile__media { width: 100%; max-width: 462px; }
   .pprofile__copy { gap: 40px; }
-  .pquote__text { font-size: 32px; line-height: 40px; }
-  .pbio__name { font-size: 32px; line-height: 38px; }
+  .pquote__text { font-size: 20px; line-height: 28px; }
+  .pbio__name { font-size: 40px; line-height: 46px; }
   .pbio > p { font-size: 18px; line-height: 27px; }
   .pbody { padding: 64px 20px; flex-direction: column; gap: 16px; }
   .pcard { flex: none; width: 100%; padding: 24px; }
