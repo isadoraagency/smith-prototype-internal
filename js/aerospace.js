@@ -399,32 +399,17 @@ realTl
   .fromTo(rseps, { autoAlpha: 0, scaleY: 0 }, { autoAlpha: 1, scaleY: 1, duration: 0.6, stagger: 0.18, ease: 'power2.out' }, 2.5)
   .fromTo('.real__cta', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 2.9)
   .to({}, { duration: 1.2 });   // all four cards held, readable
-// last step: the front card's colour expands to fill the scene and becomes the
-// Quality section's background (same --paper), so the next section arrives
-// without a seam. The card's rect is computed from the 1440×900 canvas maths.
-const realScene2 = $('#realities');
+// last step: the cards leave (staggered, a short lift and fade) and the scene
+// eases from navy to paper while the Quality section slides up over its last
+// screen, so the colour change is a gradual dissolve, not a block on a block.
 const realFill = $('.real__fill');
-const lastCard = rcards[rcards.length - 1];
-// the last card's rect inside the pinned scene, measured live
-const cardClip = () => {
-  const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
-  const c = lastCard.getBoundingClientRect(), m = realScene2.getBoundingClientRect();
-  return `inset(${c.top - m.top}px ${m.right - c.right}px ${m.bottom - c.bottom}px ${c.left - m.left}px round ${24 * s}px)`;
-};
+const navFlip = (el, dark, light) => () => { el.dataset.nav = gsap.getProperty(el, 'opacity') > 0.5 ? light : dark; };
 realTl
-  // the other cards step back so the last one carries the move alone
-  .to([...rcards.slice(0, -1), ...rseps], { autoAlpha: 0, y: -24, duration: 0.5, stagger: 0.05, ease: 'power1.in' })
-  // the card's paper grows into the whole scene while its text dissolves
-  // (through a custom property, so the cards' own opacity is never
-  // overridden); the Quality section rises over it during the last screen
-  // of the pin, its elements revealing on their own scroll triggers
-  .set(realFill, { autoAlpha: 1 }, '>')
-  .fromTo(realFill, { clipPath: cardClip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1.1, ease: 'power3.inOut', immediateRender: false }, '<')
-  .fromTo(lastCard, { '--c': 1 }, { '--c': 0, duration: 0.5, ease: 'power1.in', immediateRender: false }, '<')
-  .fromTo($$('.rcard__dot, h3, p', lastCard), { filter: 'blur(0px)' }, { filter: 'blur(6px)', duration: 0.5, ease: 'power1.in', immediateRender: false }, '<')
-  .to(lastCard, { boxShadow: '0 30px 60px rgba(0, 10, 20, 0)', duration: 0.4 }, '<')
-  .to('.real__cta', { autoAlpha: 0, duration: 0.4 }, '<')
-  .to({}, { duration: 0.9 });
+  .to([...rcards, ...rseps, '.real__cta'], { autoAlpha: 0, y: -32, duration: 0.6, stagger: 0.06, ease: 'power2.in' })
+  .to('.real__nose', { opacity: 0, duration: 1.2, ease: 'sine.inOut' }, '<0.2')
+  .fromTo(realFill, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'sine.inOut',
+    onUpdate: navFlip(realFill, 'dark', 'light') }, '<0.2')
+  .to({}, { duration: 0.2 });
 }
 
 /* ---------------------------------------------------------
@@ -501,22 +486,18 @@ stdList.addEventListener('focusout', (e) => { if (!stdList.contains(e.relatedTar
 ScrollTrigger.create({ trigger: quality, start: 'top top', end: 'max', toggleClass: { targets: quality, className: 'is-solid' } });
 let qualityPin = null;
 if (!reduceMotion && window.innerWidth >= 1100) {
-  // a short hold on the module, then the exit:
-  const argusCard = $('.argus');
+  // a short hold on the module, then the exit: the content leaves in reading
+  // order and the paper dissolves into navy, which the Market section's own
+  // navy cover continues as it slides up
   const qFill = $('.quality__fill');
-  const cardClipQ = () => {
-    const c = argusCard.getBoundingClientRect(), q = quality.getBoundingClientRect();
-    const r = 24 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1);
-    return `inset(${c.top - q.top}px ${q.right - c.right}px ${q.bottom - c.bottom}px ${c.left - q.left}px round ${r}px)`;
-  };
   const exitTl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
-    .to($$('.argus > *'), { autoAlpha: 0, filter: 'blur(6px)', duration: 0.35, stagger: 0.04, ease: 'power1.in' }, 0)
-    .to('.quality__head, .quality__list', { autoAlpha: 0, duration: 0.35 }, 0.1)
-    .set(qFill, { autoAlpha: 1 }, 0.2)
-    .fromTo(qFill, { clipPath: cardClipQ }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 0.8, ease: 'power3.inOut', immediateRender: false }, 0.2)
+    .to(['.quality__head', '.argus', ...$$('.quality__list > *')],
+      { autoAlpha: 0, y: -32, duration: 0.3, stagger: 0.035, ease: 'power2.in' }, 0)
+    .fromTo(qFill, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut',
+      onUpdate: () => { qFill.dataset.nav = gsap.getProperty(qFill, 'opacity') > 0.5 ? 'dark' : 'light'; } }, 0.15)
     // once covered, the section itself turns navy so no paper edge can show at the hand-over
     .to(quality, { backgroundColor: '#00253e', duration: 0.01 }, 0.99);
-  const HOLD_PART = 0.6, EXIT_PART = 1.1;   // in screen heights
+  const HOLD_PART = 0.6, EXIT_PART = 0.9;   // in screen heights
   const HOLD_FRAC = HOLD_PART / (HOLD_PART + EXIT_PART);
   qualityPin = ScrollTrigger.create({
     trigger: quality, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * (HOLD_PART + EXIT_PART)),
@@ -626,8 +607,11 @@ const marketTl = isMobile ? null : gsap.timeline({
   scrollTrigger: { trigger: market, start: 'top top', end: '+=600%', pin: true, scrub: 1, invalidateOnRefresh: true },
 });
 if (marketTl) {
+// the section slides up still in the Quality exit's navy; its sky dissolves in
+// on the way up, so it lands already revealed
+gsap.fromTo('.market__cover', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'sine.inOut',
+  scrollTrigger: { trigger: market, start: 'top 85%', end: 'top top', scrub: 1 } });
 marketTl
-  .fromTo('.market__cover', { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.7, ease: 'power1.inOut' }, 0)
   .fromTo('.market__bg', { scale: 1.08 }, { scale: 1, duration: 2.4 }, 0)
   .fromTo('.market__title .wd', { opacity: 0.15 }, {
     opacity: 1, color: '#ffffff',   // every word ends fully white

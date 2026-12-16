@@ -284,13 +284,13 @@
 .ctacard:hover, .ctacard:focus-within { border-color: #b9caeb; }
 .ctacard__text { flex: 1; font-weight: 500; font-size: 20px; line-height: 26px; }
 .ctacard .btn { flex: none; box-shadow: 0 0 39px rgba(22, 134, 255, .27); padding-left: 20px; padding-right: 20px; letter-spacing: .06em; }   /* Figma button widths (277px) so each line fits */
-/* Realities → Quality: the last card's paper grows until it is the Quality
-   background (clip-path tweened in js from the card's rect to the full scene) */
+/* Realities → Quality: the scene dissolves from navy to this paper (opacity
+   tweened in js) while the Quality section slides up */
 .real__fill {
   position: absolute; inset: 0; z-index: 1;   /* under the canvas (same z, earlier in the DOM): the card's text dissolves on top of it */
   background: var(--paper);
   visibility: hidden;
-  will-change: clip-path;
+  will-change: opacity;
 }
 
 /* =========================================================
@@ -329,8 +329,8 @@
 .quality__head .section__title { font-size: 48px; line-height: 54px; }   /* sm/h2 */
 .quality__head p { font-weight: 400; font-size: 20px; line-height: 30px; color: var(--navy); }   /* sm/p1, text/primary */
 .quality__head .btn { margin-top: auto; }
-/* Quality → Market: the ARGUS card's navy grows from the card to the screen */
-.quality__fill { position: absolute; inset: 0; z-index: 3; background: var(--navy); visibility: hidden; will-change: clip-path; }
+/* Quality → Market: the paper dissolves into navy */
+.quality__fill { position: absolute; inset: 0; z-index: 3; background: var(--navy); visibility: hidden; will-change: opacity; }
 .quality__list { list-style: none; display: flex; flex-direction: column; gap: 40px; }
 /* sm-standard: node + title; only the highlighted one shows its description */
 .std { display: flex; flex-direction: column; gap: 8px; }
