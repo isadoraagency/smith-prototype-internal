@@ -127,6 +127,24 @@ function circleTarget() {
     scale: k,
   };
 }
+// Figma 2504:4239: inside the 275px circle the photo (1536×1024) is shown
+// 565px wide, centred on source pixel (1113, 433), circle = 748 source px.
+// Work out the zoom/offset of the cover-fit <img> that frames it the same,
+// and keep the circle inside the image so its edge never shows.
+function photoCrop() {
+  const b = stage.getBoundingClientRect();
+  const W = b.width, H = b.height, d = Math.min(W, H);
+  const IW = 1536, IH = 1024, CX = 1113.3, CY = 433, CD = 747.6;
+  const c = Math.max(W / IW, H / IH);              // object-fit: cover
+  const S = Math.max(d / CD / c, 1);
+  const ox = W * 0.72, oy = H * 0.33;              // CSS transform-origin
+  const px = W / 2 + (CX - IW / 2) * c, py = H / 2 + (CY - IH / 2) * c;
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  // translation that puts (px,py) on the centre, limited so the scaled box still covers the circle
+  const tx = clamp(W / 2 - ox - S * (px - ox), W / 2 + d / 2 - ox - S * (W - ox), W / 2 - d / 2 - ox + S * ox);
+  const ty = clamp(H / 2 - oy - S * (py - oy), H / 2 + d / 2 - oy - S * (H - oy), H / 2 - d / 2 - oy + S * oy);
+  return { x: tx, y: ty, scale: S };
+}
 if (!isMobile) {
 gsap.set(heroMedia, { clipPath: () => `circle(${Math.hypot(innerWidth, innerHeight)}px at 50% 50%)` });
 gsap.set('#ovCard', { autoAlpha: 0, y: 40 });
@@ -142,7 +160,7 @@ stageTl
   .to(heroMedia, { clipPath: () => circleTarget().clip, duration: 1.6, ease: 'power1.inOut' }, 0)
   .to(heroMedia, { x: () => circleTarget().x, y: () => circleTarget().y, scale: () => circleTarget().scale, duration: 2.2, ease: 'power2.inOut' }, 0.6)
   // keep the plane in the middle of the circle as it shrinks
-  .to(heroImg, { xPercent: -22, yPercent: 17, scale: 1.25, duration: 2.2, ease: 'power2.inOut' }, 0.6)
+  .to(heroImg, { x: () => photoCrop().x, y: () => photoCrop().y, scale: () => photoCrop().scale, duration: 2.2, ease: 'power2.inOut' }, 0.6)
   .to(ovPath, { ...DRAWN, duration: 2.4 }, 1.2)
   .to('.ov__marker', { scale: 1, rotate: 45, duration: 0.4, ease: 'back.out(2.5)' }, 3.1)
   .to(statement, { autoAlpha: 1, duration: 0.4 }, 2.4)
