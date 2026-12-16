@@ -396,6 +396,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
    --------------------------------------------------------- */
 (() => {
   const section = $('.awards');
+  lightUp($('#awardsHeading'));
   const badges = $$('.awards__badge');
   const title = $('#awardTitle'), source = $('#awardSource'), year = $('#awardYear');
   const AWARDS = [

@@ -137,13 +137,15 @@
    6. Awards (badges turn past on scroll)
    ========================================================= */
 .awards { background: var(--navy); }
-.awards__ring { position: absolute; left: 0; right: 0; top: 224px; height: 244px; perspective: 1400px; }
+/* Figma 3069:10167: title at 96, badge at 319, award name at 595, source 16 below, link at 699 */
+.awards__heading { position: absolute; left: 197px; top: 96px; width: 1046px; margin: 0; text-align: center; color: #fff; }
+.awards__ring { position: absolute; left: 0; right: 0; top: 319px; height: 244px; perspective: 1400px; }
 .awards__badge { position: absolute; left: 50%; top: 0; width: 298px; height: 244px; margin-left: -149px; object-fit: contain; will-change: transform, opacity, filter; }
-.awards__body { position: absolute; left: 48px; right: 48px; top: 500px; padding: 24px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.awards__body { position: absolute; left: 48px; right: 48px; top: 571px; padding: 24px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
 .awards__title { font-weight: 400; font-size: 32px; line-height: 40px; color: #fff; }
 .awards__meta { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 16px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: #b9caeb; }
 .awards__meta i { width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
-.awards__link { position: absolute; left: 50%; top: 652px; transform: translateX(-50%); }
+.awards__link { position: absolute; left: 50%; top: 699px; transform: translateX(-50%); }
 
 /* =========================================================
    7. Open positions (light, fluid)
