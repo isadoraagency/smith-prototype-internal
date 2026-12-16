@@ -401,7 +401,7 @@ if (!reduceMotion) {
   // scrolls in, its rings and working days draw, the hand swings to now
   mm.add('(max-width: 720px)', () => {
     gsap.fromTo(tzTitle, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#tzTitle', start: 'top 85%', end: 'top 40%', scrub: true } });
-    gsap.from([...offices, nearEl], { autoAlpha: 0, y: 16, stagger: 0.06, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.sv-offices', start: 'top 90%' } });
+    gsap.from(offices, { autoAlpha: 0, y: 16, stagger: 0.06, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.sv-offices', start: 'top 90%' } });
     gsap.set(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 0 });
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: dial, start: 'top 95%', end: 'center 50%', scrub: 0.6 } })
       .fromTo(dial, { rotateX: 50, scale: 0.8, autoAlpha: 0, transformOrigin: '50% 60%' }, { rotateX: 0, scale: 1, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0)

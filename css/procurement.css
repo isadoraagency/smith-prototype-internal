@@ -108,11 +108,9 @@
   font-size: 16px; line-height: 20px;
 }
 .sv-offices .tz-office time { margin-left: 4px; }
-/* three hubs, one ring each. Desktop (Figma 2980:1397): the three chips and a
-   1 x 32 rule, no nearest office. Phone (Figma 3869:4236): no rule; the visitor's
-   nearest office shows on its own row */
+/* three hubs, one ring each, then a 1 x 32 rule (Figma 2980:1397); no nearest
+   office. On phone the rule is hidden (Figma 3869:4236) */
 .sv-offices .sv-offices__rule { display: block; width: 1px; height: 32px; background: rgba(185, 202, 235, .35); }
-@media (min-width: 721px) { .sv-offices.tz__offices .tz-near { display: none; } }
 @media (max-width: 720px) { .sv-offices .sv-offices__rule { display: none; } }
 .sv-dial .tz__hours { stroke-width: 18; }
 .tz__lab text { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; fill: var(--paper); dominant-baseline: central; }
