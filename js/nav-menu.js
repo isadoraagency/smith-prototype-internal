@@ -42,8 +42,8 @@
   foot.appendChild(util);
   const cta = header.querySelector('.nav__right .cta');
   if (cta) foot.appendChild(cta.cloneNode(true));
-  // phones: items that open a submenu get a chevron (shown by CSS on phones only)
-  items.filter((i) => i.dataset.panel).forEach((i) => i.insertAdjacentHTML('beforeend', '<svg class="site-menu__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.25l6.75 6.75L9 18.75"/></svg>'));
+  // phones: items that open a submenu get a plus (shown by CSS on phones only)
+  items.filter((i) => i.dataset.panel).forEach((i) => i.insertAdjacentHTML('beforeend', '<svg class="site-menu__plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'));
   inner.insertBefore(top, primary);
   inner.insertBefore(back, primary);
   inner.insertBefore(subTitle, primary);

@@ -1451,7 +1451,7 @@ body.is-leaving { opacity: 0; }
    · EN + account · Talk to an Expert pinned to the bottom
    · a section with links opens its own view with "← Menu" (state=open-submenu)
    ========================================================= */
-.site-menu__mobile-top, .site-menu__mobile-foot, .site-menu__back, .site-menu__sub-title, .site-menu__chevron { display: none; }
+.site-menu__mobile-top, .site-menu__mobile-foot, .site-menu__back, .site-menu__sub-title, .site-menu__plus { display: none; }
 @media (max-width: 720px) {
   .menu-btn, .menu-btn[aria-expanded="true"] { height: 44px; padding: 0 12px 0 16px; gap: 10px; font-size: 12px; line-height: 16px; letter-spacing: .06em; }
   .menu-btn svg { width: 20px; height: 20px; }
@@ -1466,7 +1466,7 @@ body.is-leaving { opacity: 0; }
   .site-menu__item { justify-content: flex-start; }
   .site-menu__item[data-panel] { justify-content: space-between; }
   .site-menu__item .site-menu__arrow { display: none; }
-  .site-menu__chevron { display: block; width: 24px; height: 24px; flex: none; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .site-menu__plus { display: block; width: 24px; height: 24px; flex: none; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .site-menu__login-row { display: none; }
 
   .site-menu__mobile-foot { display: flex; flex-direction: column; flex: 1; gap: 32px; margin-top: 32px; }
