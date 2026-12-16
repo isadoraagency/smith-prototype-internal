@@ -315,7 +315,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lightbo
       set[i].rz(-5 * (1 - e) * (i % 2 ? -1 : 1));
       set[i].z(-220 * (1 - e) - 80 * leave);
       set[i].s(1 - 0.06 * leave);
-      set[i].o(Math.min(1, enter * 1.8) * (1 - 0.9 * leave));
+      // a leaving card is gone by the time it reaches the "Why Smith" title above it
+      set[i].o(Math.min(1, enter * 1.8) * (1 - clamp01(leave / 0.12)));
       card.style.setProperty('--dots', clamp01((enter - 0.8) / 0.2) * (1 - clamp01(leave * 4)));
       if (enter > 0.6 && leave < 0.4) active = i;
     });
