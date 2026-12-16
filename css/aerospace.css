@@ -550,7 +550,9 @@
     width: 220px; height: 220px; margin: 0 auto;
     background: url("../assets/img/ad/hero.jpg") 70% 31% / auto 205% no-repeat;
   }
-  .ov__marker { left: 309px; top: 148px; z-index: 1; }
+  /* Figma 3282:2658: a 16px diamond centred on the line at (321.5, 161.3) */
+  .ov__marker { left: 313.5px; top: 153.3px; width: 16px; height: 16px; z-index: 1; }
+  .ov__path--m { stroke-width: 1.2; }
   .ov__statement { position: static; width: auto; font-size: 24px; line-height: 32px; }
   .ov__card { position: static; width: auto; min-height: 0; padding: 32px; }
   .ov__card b { font-size: 40px; line-height: 46px; }
