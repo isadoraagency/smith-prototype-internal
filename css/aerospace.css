@@ -329,8 +329,6 @@
 .quality__head .section__title { font-size: 48px; line-height: 54px; }   /* sm/h2 */
 .quality__head p { font-weight: 400; font-size: 20px; line-height: 30px; color: var(--navy); }   /* sm/p1, text/primary */
 .quality__head .btn { margin-top: auto; }
-/* Quality → Market: the paper dissolves into navy */
-.quality__fill { position: absolute; inset: 0; z-index: 3; background: var(--navy); visibility: hidden; will-change: opacity; }
 .quality__list { list-style: none; display: flex; flex-direction: column; gap: 40px; }
 /* sm-standard: node + title; only the highlighted one shows its description */
 .std { display: flex; flex-direction: column; gap: 8px; }
@@ -396,8 +394,13 @@
 .market__shade { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
 .market__plane { position: absolute; inset: 0; width: 100%; height: 100%; }
 .market__bg::after { content: ""; position: absolute; inset: 0; background: var(--overlay); }
-/* the expanded ARGUS card's navy, handed over from Quality, fades off the scene */
-.market__cover { position: absolute; inset: 0; z-index: 2; background: var(--navy); pointer-events: none; }
+/* Quality → Market (desktop, js sets .has-qexit): the scene overlaps the last
+   screen of the Quality pin and rises over it; while it rises its sky is held
+   still on the screen (js) and may spill above the section, and it is not
+   hit-tested, so the nav keeps reading the Quality section underneath */
+.has-qexit #market { margin-top: calc(-1 * max(100svh, 560px)); z-index: 3; }
+#market.is-rising, #market.is-rising .market__stage { overflow: visible; background: transparent; }
+#market.is-rising .market__bg { pointer-events: none; }
 .market__title .wd { display: inline-block; will-change: opacity; }
 /* the Figma frame (1440 × 900), scaled to the screen like the other pinned
    scenes; the card rail runs past its right edge */
@@ -649,7 +652,6 @@
   /* ---- market intelligence ---- */
   .market { height: auto; min-height: 0; }
   .market__stage { position: relative; inset: auto; }
-  .market__cover { display: none; }
   .market__canvas { position: relative; left: auto; top: auto; width: auto; height: auto; transform: none; padding: 48px 0; }
   .market__title { position: static; padding: 0 24px; font-size: 32px; line-height: 38px; }
   .market__rail { position: static; margin-top: 40px; }

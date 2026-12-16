@@ -463,8 +463,13 @@ if (!reduceMotion && !isMobile) {
    8. Quality — standards fade up in turn; the red node walks
       down the list
    --------------------------------------------------------- */
-$$('.reveal').forEach((el) => {
-  gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
+// inside the (pinned) Quality section the reveals key off the section itself,
+// so they never fire again mid-pin and undo its exit
+const qualityEl = $('#quality');
+$$('.reveal').forEach((el, i) => {
+  const inQ = qualityEl.contains(el);
+  gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, ease: 'power3.out', delay: inQ ? 0.08 * $$('.reveal', qualityEl).indexOf(el) : 0,
+    scrollTrigger: { trigger: inQ ? qualityEl : el, start: inQ ? 'top 70%' : 'top 88%', toggleActions: 'play none none reverse' } });
 });
 const stds = $$('.std');
 // Quality standards: a still list. Each standard shows its title; hovering,
@@ -487,17 +492,15 @@ ScrollTrigger.create({ trigger: quality, start: 'top top', end: 'max', toggleCla
 let qualityPin = null;
 if (!reduceMotion && window.innerWidth >= 1100) {
   // a short hold on the module, then the exit: the content leaves in reading
-  // order and the paper dissolves into navy, which the Market section's own
-  // navy cover continues as it slides up
-  const qFill = $('.quality__fill');
+  // order while the Market scene rises over this pin's last screen (see 10)
+  document.documentElement.classList.add('has-qexit');
   const exitTl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
     .to(['.quality__head', '.argus', ...$$('.quality__list > *')],
-      { autoAlpha: 0, y: -32, duration: 0.3, stagger: 0.035, ease: 'power2.in' }, 0)
-    .fromTo(qFill, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut',
-      onUpdate: () => { qFill.dataset.nav = gsap.getProperty(qFill, 'opacity') > 0.5 ? 'dark' : 'light'; } }, 0.15)
-    // once covered, the section itself turns navy so no paper edge can show at the hand-over
-    .to(quality, { backgroundColor: '#00253e', duration: 0.01 }, 0.99);
-  const HOLD_PART = 0.6, EXIT_PART = 0.9;   // in screen heights
+      { autoAlpha: 0, y: -32, duration: 0.2, stagger: 0.02, ease: 'power2.in' }, 0)
+    .to({}, { duration: 1 });
+  // in screen heights: hold, then ~0.3 for the content to leave, then the last
+  // screen is the Market rise (it starts once the content is gone)
+  const HOLD_PART = 0.5, EXIT_PART = 1.3;
   const HOLD_FRAC = HOLD_PART / (HOLD_PART + EXIT_PART);
   qualityPin = ScrollTrigger.create({
     trigger: quality, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * (HOLD_PART + EXIT_PART)),
@@ -607,10 +610,22 @@ const marketTl = isMobile ? null : gsap.timeline({
   scrollTrigger: { trigger: market, start: 'top top', end: '+=600%', pin: true, scrub: 1, invalidateOnRefresh: true },
 });
 if (marketTl) {
-// the section slides up still in the Quality exit's navy; its sky dissolves in
-// on the way up, so it lands already revealed
-gsap.fromTo('.market__cover', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'sine.inOut',
-  scrollTrigger: { trigger: market, start: 'top 85%', end: 'top top', scrub: 1 } });
+// Quality → Market (desktop): the scene rises over the last screen of the
+// Quality pin with its sky held still on the screen, dissolving in over the
+// paper, so only the title slides; no navy step and no moving colour edge
+if (document.documentElement.classList.contains('has-qexit')) {
+  const mbg = $('.market__bg');
+  gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: market, start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true,
+      onToggle: (st) => market.classList.toggle('is-rising', st.isActive),
+    },
+  })
+    .fromTo(mbg, { y: () => -window.innerHeight }, { y: 0, duration: 1 }, 0)
+    .fromTo(mbg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'sine.inOut',
+      onUpdate: () => { quality.dataset.nav = gsap.getProperty(mbg, 'opacity') > 0.5 ? 'dark' : 'light'; } }, 0);
+}
 marketTl
   .fromTo('.market__bg', { scale: 1.08 }, { scale: 1, duration: 2.4 }, 0)
   .fromTo('.market__title .wd', { opacity: 0.15 }, {
