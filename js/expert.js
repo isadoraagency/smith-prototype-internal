@@ -116,14 +116,14 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   const form = $('#inquiry');
   const inner = $('#xInner');
   const title = $('#xTitle'), lead = $('#xLead'), badge = $('#xBadge');
-  const back = $('#backBtn'), stepsBar = $('#steps'), count = $('#stepCount');
+  const stepsBar = $('#steps'), count = $('#stepCount');
   const summary = $('#errSummary'), errTitle = $('#errTitle'), errList = $('#errList');
-  const offices = $('#xOffices'), officeLine = $('#officeLine');
+  const offices = $('#xOffices');
 
   // copy follows the wireframes (Smith Wireframe 2026, node 365:6)
   const COPY = {
-    1: ['Start a conversation with a Smith specialist.', ''],
-    quote: ['What are your component requirements?', ''],
+    1: ['Start a conversation with a specialist.', ''],
+    quote: ['Enter Parts', ''],
     sell: ['Which components do you wish to sell?', ''],
     supply: ['What can we help with?', ''],
     general: ['What would you like to discuss?', ''],
@@ -151,7 +151,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     const name = labelOf(field);
     if (field.dataset.optionalPart === 'true') return '';
     if (el.required && !v) {
-      if (el.tagName === 'SELECT') return `Select a ${name.toLowerCase().replace(' / ', ' or ')}.`;
+      if (el.tagName === 'SELECT') return 'Select a country or region.';
       if (el.dataset.rule === 'part') return 'Enter a part number.';
       if (el.dataset.rule === 'qty') return 'Enter a quantity.';
       return el.tagName === 'TEXTAREA' ? 'Add a few details (at least 20 characters).' : `Enter your ${name.toLowerCase()}.`;
@@ -203,6 +203,21 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   });
   $$('[data-field]').forEach(syncMsg);
 
+  // pill inputs: the label floats above once the field has a value (focus is CSS)
+  const syncFloat = (el) => { const f = el.closest('.field--pill'); if (f && !f.classList.contains('field--phone')) f.classList.toggle('is-float', !!el.value.trim()); };
+  form.addEventListener('input', (e) => { if (e.target.matches('input, select')) syncFloat(e.target); });
+  form.addEventListener('change', (e) => { if (e.target.matches('input, select')) syncFloat(e.target); });
+
+  // quantity stepper (+ / -); typing a number works too
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('.qty__btn');
+    if (!b) return;
+    const inp = $('input', b.closest('.qty'));
+    const n = parseInt(inp.value.replace(/\D/g, ''), 10) || 0;
+    inp.value = Math.max(1, n + +b.dataset.delta);
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
   /* ---------- choice groups: intent cards, chips, topic radios ---------- */
   function checkGroup(grp) {
     const ok = !!grp.querySelector('input:checked');
@@ -216,7 +231,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   // arrow keys only move the selection.
   const pickIntent = (r) => { r.checked = true; intent = r.value; go(2); };
   $('#intents').addEventListener('click', (e) => {
-    const r = e.target.closest('.choice')?.querySelector('input');
+    const r = e.target.closest('.pill')?.querySelector('input');
     if (r && e.detail > 0 && e.target === r) pickIntent(r);
   });
   $('#intents').addEventListener('keydown', (e) => {
@@ -253,6 +268,7 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     $$('.part', partsEl).forEach((p, i) => {
       $('.part__title', p).textContent = `PART ${i + 1}`;
       $('.part__remove', p).hidden = i === 0;
+      $('.part__head', p).hidden = $$('.part', partsEl).length === 1;
       $('.part__remove', p).setAttribute('aria-label', `Remove part ${i + 1}`);
     });
   }
@@ -265,7 +281,8 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     const errs = [];
     const rows = $$('.part', partsEl);
     const hasBom = bom.state === 'done';
-    const filled = rows.filter((r) => $$('input', r).some((i) => i.value.trim()));
+    // quantity starts at 1, so a row counts as filled once it has a part number or manufacturer
+    const filled = rows.filter((r) => $$('input:not([data-id="qty"])', r).some((i) => i.value.trim()));
     rows.forEach((r, k) => {
       const [num, qty] = $$('[data-field]', r);
       const touched = filled.includes(r);
@@ -392,18 +409,11 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     step = s; form.dataset.step = s;
     summary.hidden = true;
     // chrome for this step
-    back.classList.toggle('is-hidden', s === 1);
     stepsBar.hidden = s === 4;
     count.textContent = `${Math.min(s, 3)} of 3`;
     $$('.steps__track i').forEach((i, k) => i.classList.toggle('is-on', k < s));
-    inner.classList.toggle('is-centred', s !== 1);
     offices.hidden = s !== 1;
-    officeLine.hidden = s === 1 || (s === 4 && intent === 'supply');
-    if (s === 2) {
-      $('#bomTemplate').hidden = intent !== 'sell';
-      $('#reqNotes').placeholder = intent === 'sell' ? 'Include any other information.' : 'Include any date code, target price, delivery, testing, or other requirements.';
-    }
-    if (s === 4) $('#doneCta').textContent = (intent === 'quote' || intent === 'sell') ? 'Explore Available Components' : 'Read our Market Intelligence';
+    if (s === 2) $('#reqNotes').placeholder = intent === 'sell' ? 'Include any other information.' : 'Include any date code, target price, delivery, testing, or other requirements.';
     setHero(s);
     const swap = () => {
       if (from) from.hidden = true;
@@ -430,14 +440,14 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
     const errs = stepErrors();
     if (errs.length) return showSummary(errs);
     const btn = $('#submitBtn'); btn.classList.add('is-busy'); btn.textContent = 'Sending…';
-    setTimeout(() => { btn.classList.remove('is-busy'); btn.textContent = 'Submit'; go(4); }, reduceMotion ? 0 : 700);
+    setTimeout(() => { btn.classList.remove('is-busy'); btn.textContent = 'Next'; go(4); }, reduceMotion ? 0 : 700);
   });
   // Enter in a single-line field moves on instead of submitting early
   form.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || !e.target.matches('input[type=text], input[type=email], input[type=tel]') || step === 3) return;
     e.preventDefault(); next();
   });
-  back.addEventListener('click', () => history.back());
+  $$('[data-back]', form).forEach((b) => b.addEventListener('click', () => history.back()));
   window.addEventListener('popstate', (e) => {
     const s = e.state && e.state.step;
     if (!s) return go(1, { push: false });
@@ -447,47 +457,20 @@ const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) 
   });
   history.replaceState({ step: 1 }, '', location.pathname + location.search);
 
-  /* ---------- confirmation ---------- */
-  $('#restartBtn').addEventListener('click', () => {
-    form.reset(); intent = null;
-    $$('.part', partsEl).forEach((p) => p.remove()); partSeq = 0; addPart(false);
-    setBom('empty');
-    $$('[data-field]', form).forEach((f) => show(f, ''));
-    $$('[data-group]', form).forEach((g) => { g.classList.remove('is-error'); $('#' + g.dataset.group + '-msg').hidden = true; });
-    countrySel.classList.add('is-empty');
-    go(1);
-  });
-
   // ?intent=quote|supply|general|sell preselects a card (e.g. from a service page)
   const pre = new URLSearchParams(location.search).get('intent');
   const preIn = pre && $(`#intents input[value="${pre}"]`);
   if (preIn) preIn.checked = true;
 
-  /* ---------- hero circuit: full viewport width, step at 900/1440 ---------- */
-  const circuit = $('#xCircuit'), cLine = $('.xhero__line', circuit), cNodes = $$('.xhero__node-at', circuit);
-  function drawCircuit() {
-    const W = Math.max(circuit.getBoundingClientRect().width, 320);
-    const s = Math.round(W * 900 / 1440);
-    circuit.setAttribute('viewBox', `0 0 ${W} 60`);
-    cLine.setAttribute('d', `M0 12H${s}C${s + 34} 12 ${s + 26} 48 ${s + 60} 48H${W}`);
-    cNodes[0].setAttribute('transform', `translate(${Math.round(W * 646 / 1440)} 12)`);
-    cNodes[1].setAttribute('transform', `translate(${Math.round(W * 1218 / 1440)} 48)`);
-  }
-  drawCircuit();
-  window.addEventListener('resize', drawCircuit);
-
-  /* ---------- entrance: title rises, the circuit draws, nodes pop ---------- */
+  /* ---------- entrance: the photo settles, the card rises, the title lifts word by word ---------- */
   if (!reduceMotion) {
     const words = splitWords(title, true);
-    const line = prepLine($('.xhero__line'));
-    gsap.timeline({ delay: 0.15 })
-      .from(words, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.05 })
-      .from(lead, { autoAlpha: 0, y: 16, duration: 0.7, ease: 'power3.out' }, 0.35)
-      .to(line, { ...DRAWN, duration: 1.8, ease: 'power2.inOut' }, 0.2)
-      .from('.xhero__node-at', { scale: 0, duration: 0.6, stagger: 0.3, ease: 'back.out(2.4)', svgOrigin: undefined, transformOrigin: '50% 50%' }, 1.0)
-      .from($$('.panel[data-step="1"] > *, .steps'), { autoAlpha: 0, y: 20, duration: 0.6, stagger: 0.06, ease: 'power3.out' }, 0.5)
-      .from('.choice', { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, 0.65)
-      .from('#xOffices', { autoAlpha: 0, y: 24, duration: 0.7, ease: 'power3.out' }, 0.7);
+    gsap.timeline({ delay: 0.1 })
+      .from('.xstage__media img', { scale: 1.08, duration: 1.8, ease: 'expo.out' }, 0)
+      .from('.xstage__inner > .xcard', { autoAlpha: 0, y: 32, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 0.15)
+      .from(words, { yPercent: 110, duration: 1, ease: 'expo.out', stagger: 0.05 }, 0.3)
+      .from('.steps', { autoAlpha: 0, duration: 0.6 }, 0.4)
+      .from('#intents .pill', { autoAlpha: 0, y: 16, duration: 0.5, stagger: 0.06, ease: 'power3.out' }, 0.55);
   }
 })();
 
