@@ -119,7 +119,7 @@
    5. People (portraits trade places along the circuit)
    ========================================================= */
 .people { background: var(--navy); }
-.people__title { position: absolute; left: 48px; top: 96px; width: 625px; color: #fff; }
+.people__title { position: absolute; left: 48px; right: 48px; top: 96px; text-align: center; color: #fff; }   /* centred on request (Figma 3355:16740 is left at 48) */
 .people__node { position: absolute; width: 24px; height: 24px; z-index: 13; }
 .people__node--red { left: 866px; top: 268px; background: var(--red); }
 .people__node--blue { left: 489px; top: 536px; background: var(--blue); }
