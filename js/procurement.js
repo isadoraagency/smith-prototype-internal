@@ -629,3 +629,16 @@ window.addEventListener('pageshow', () => document.body.classList.remove('is-lea
 
 window.addEventListener('resize', () => ScrollTrigger.refresh());
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+// late layout changes (photos, the video, the live clock times, fonts) push the
+// sections down after the pins were measured; on phones that left the pinned
+// confidence screen fixed on top of the lifecycle. Re-measure whenever the page
+// height changes (refresh keeps the same spacer sizes, so this settles at once).
+window.addEventListener('load', () => ScrollTrigger.refresh());
+if ('ResizeObserver' in window) {
+  let lastH = 0, roT = 0;
+  new ResizeObserver(([e]) => {
+    const h = Math.round(e.contentRect.height);
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h; clearTimeout(roT); roT = setTimeout(() => ScrollTrigger.refresh(), 150);
+  }).observe(document.querySelector('main'));
+}
