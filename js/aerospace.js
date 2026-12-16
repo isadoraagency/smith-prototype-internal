@@ -621,9 +621,31 @@ marketTl
   .to('.market__actions', { autoAlpha: 1, y: 0, duration: 0.5 }, 4.1)
   // the cards rest as in Figma: featured card fully in view, the rest running off the right
   .to({}, { duration: 1.5 });
-// last screen of the pin (1 of 6): Conversion slides up over the scene,
+// last screen of the pin (1 of 6): the Testimonial slides up over the scene,
 // which only darkens a little beneath it
 marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 5, ease: 'power1.in' });
+}
+
+/* ---------------------------------------------------------
+   10a. Testimonial — the avionics bay drifts behind the quote; the quote
+        rises in word by word, then the author
+   --------------------------------------------------------- */
+const testi = $('#testimonial');
+if (testi && !reduceMotion) {
+  gsap.fromTo('.ad-testimonial__media', { yPercent: -6 }, {
+    yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: testi, start: 'top bottom', end: 'bottom top', scrub: true },
+  });
+  const q = $('.ad-testimonial blockquote');
+  q.innerHTML = wrapWords(q.textContent);
+  const testiIn = gsap.timeline({ paused: true })
+    .fromTo('.ad-testimonial blockquote .wd', { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.035, ease: 'expo.out' }, 0)
+    .fromTo('.ad-testimonial figcaption', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.45);
+  ScrollTrigger.create({
+    trigger: testi, start: 'top 55%',
+    onEnter: () => testiIn.play(),
+    onLeaveBack: () => testiIn.reverse(),
+  });
 }
 
 /* ---------------------------------------------------------

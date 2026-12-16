@@ -456,13 +456,25 @@
 }
 
 /* =========================================================
+   7b. Testimonial (Figma 3274:9947): full-bleed avionics bay under a 50% black
+       overlay, quote top-left. Market → Testimonial: it slides up over the
+       last screen of the Market pin (the scene darkens slightly beneath it)
+   ========================================================= */
+.ad-testimonial { z-index: 2; height: 900px; height: max(100svh, 680px); min-height: 0; padding: 64px 48px; margin-top: calc(-1 * max(100svh, 680px)); box-shadow: 0 -24px 60px rgba(0, 10, 20, .28); background: var(--navy); }
+.ad-testimonial__media { --img: url("../assets/img/ad/testimonial-avionics.jpg"); inset: -8% 0; will-change: transform; }
+.ad-testimonial blockquote { letter-spacing: -0.01em; }
+.ad-testimonial figcaption b { line-height: 30px; }
+.ad-testimonial figcaption span { line-height: 27px; }
+.ad-testimonial blockquote .wd { display: inline-block; }
+
+/* =========================================================
    8. Conversion (alt 2)
    ========================================================= */
 .convert { position: relative; overflow: hidden; min-height: 600px; padding: 64px 56px; }
 /* Market → Conversion: the paper section slides up over the last screen of the
    Market pin (the scene darkens slightly beneath it) */
-#contact { z-index: 2; margin-top: calc(-1 * max(100svh, 680px)); box-shadow: 0 -24px 60px rgba(0, 10, 20, .28); }
-#contact + .footer, #contact ~ .footer { position: relative; z-index: 2; }   /* slides up with Conversion, so nothing of Market shows below it */
+#contact { position: relative; z-index: 2; }
+#contact + .footer, #contact ~ .footer { position: relative; z-index: 2; }   /* slides up with the rest, so nothing of Market shows below it */
 .convert__title .wd { display: inline-block; will-change: opacity; }
 .convert .section__title { max-width: 658px; }
 /* alt 3: the gripper photo sits behind (Figma: 1636 × 921 at 112, -103, blend darken
@@ -656,6 +668,11 @@
 
   /* ---- conversion ---- */
   #contact { margin-top: 0; box-shadow: none; }
+  /* testimonial (Figma 3282:7047): 644 tall, 48 / 24 padding, quote 32/38 */
+  .ad-testimonial { height: auto; min-height: 644px; margin-top: 0; box-shadow: none; padding: 48px 24px; }
+  .ad-testimonial blockquote { font-size: 32px; line-height: 38px; }
+  .ad-testimonial figcaption b { font-size: 20px; line-height: 26px; }
+  .ad-testimonial figcaption span { font-size: 16px; line-height: 24px; }
   .convert { display: flex; flex-direction: column; min-height: 0; padding: 48px 24px 0; }
   .convert .section__title { font-size: 32px; line-height: 38px; }
   .convert__row { width: auto; margin: 32px 0 0; }
