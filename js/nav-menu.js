@@ -4,6 +4,8 @@
    · Menu opens it, Close / Esc / a menu link closes it
    · hovering, focusing or clicking a top-level item shows its links
    · the page stops scrolling and focus stays inside while it is open
+   · phones (Figma sm-nav-mobile): one column; a section with links opens
+     its own view with "← Menu"; toggle, EN + account and CTA live in the menu
    ========================================================= */
 (() => {
   const btn = document.getElementById('menuBtn');
@@ -17,6 +19,55 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const smooth = () => (typeof lenis !== 'undefined' && lenis) ? lenis : null;   // the page's Lenis instance, if any
   let lastFocus = null;
+  const phone = window.matchMedia('(max-width: 720px)');
+  const inner = menu.querySelector('.site-menu__inner');
+  const primary = menu.querySelector('.site-menu__primary');
+  const ARROW = '<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+
+  // phone-only parts, copied from the header bar so every page gets them without new markup
+  const top = document.createElement('div');
+  top.className = 'site-menu__mobile-top';
+  const sw = header.querySelector('.switch');
+  if (sw) top.appendChild(sw.cloneNode(true));
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'site-menu__back';
+  back.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Menu';
+  const subTitle = document.createElement('p');
+  subTitle.className = 'site-menu__sub-title';
+  const foot = document.createElement('div');
+  foot.className = 'site-menu__mobile-foot';
+  const util = document.createElement('div');
+  util.className = 'site-menu__utility';
+  ['.nav__lang', '.nav__login'].forEach((sel) => { const el = header.querySelector('.nav__right ' + sel); if (el) util.appendChild(el.cloneNode(true)); });
+  foot.appendChild(util);
+  const cta = header.querySelector('.nav__right .cta');
+  if (cta) foot.appendChild(cta.cloneNode(true));
+  inner.insertBefore(top, primary);
+  inner.insertBefore(back, primary);
+  inner.insertBefore(subTitle, primary);
+  inner.appendChild(foot);
+
+  function enterSub(key) {
+    const it = items.find((i) => i.dataset.panel === key);
+    subTitle.innerHTML = '';
+    subTitle.append(it.firstChild.textContent.trim());
+    subTitle.insertAdjacentHTML('beforeend', ARROW);
+    menu.classList.add('is-sub');
+    show(key);
+    menu.scrollTop = 0;
+    if (hasGsap && !reduce) gsap.fromTo([back, subTitle], { autoAlpha: 0, x: 16 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.04, ease: 'power3.out' });
+    back.focus({ preventScroll: true });
+  }
+  function leaveSub() {
+    const key = items.find((i) => i.classList.contains('is-active'));
+    menu.classList.remove('is-sub');
+    show(null);
+    if (hasGsap && !reduce) gsap.fromTo(menu.querySelectorAll('.site-menu__primary > li'), { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.03, ease: 'power3.out' });
+    if (key) key.focus({ preventScroll: true });
+  }
+  back.addEventListener('click', leaveSub);
+  phone.addEventListener('change', () => { if (!isOpen) return; menu.classList.remove('is-sub'); show(phone.matches ? null : (items.find((i) => i.dataset.panel) || {}).dataset?.panel); });
   // the page re-applies .is-on-light as it scrolls; keep the header dark while the menu is open
   const keepDark = new MutationObserver(() => { if (header.classList.contains('is-on-light')) header.classList.remove('is-on-light'); });
 
@@ -49,7 +100,8 @@
     document.documentElement.classList.add('menu-lock');
     const s = smooth(); if (s) s.stop();
     const start = items.find((i) => i.classList.contains('is-current')) || items[0];
-    show(start.dataset.panel);
+    menu.classList.remove('is-sub');
+    show(phone.matches ? null : start.dataset.panel);
     if (hasGsap && !reduce) {
       gsap.fromTo(menu, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, ease: 'power2.out' });
       gsap.fromTo(menu.querySelectorAll('.site-menu__primary > li'), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.7, stagger: 0.05, ease: 'expo.out', delay: 0.05 });
@@ -79,14 +131,14 @@
   btn.addEventListener('click', () => (isOpen ? close() : open()));
   items.forEach((it) => {
     const key = it.dataset.panel || null;   // direct links (no panel) clear the right side
-    it.addEventListener('mouseenter', () => show(key));
-    it.addEventListener('focus', () => show(key));
-    if (key) it.addEventListener('click', () => show(key));
+    it.addEventListener('mouseenter', () => { if (!phone.matches) show(key); });
+    it.addEventListener('focus', () => { if (!phone.matches) show(key); });
+    if (key) it.addEventListener('click', () => (phone.matches ? enterSub(key) : show(key)));
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
   document.addEventListener('keydown', (e) => {
     if (!isOpen) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); btn.focus(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); if (menu.classList.contains('is-sub')) { leaveSub(); return; } close(); btn.focus(); return; }
     if (e.key !== 'Tab') return;
     // keep focus inside the header bar + menu while open
     const focusables = [...header.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null && !el.closest('[hidden]'));
