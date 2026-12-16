@@ -159,7 +159,8 @@
    ========================================================= */
 .franchises { background: var(--navy); color: #fff; }
 .franchises__title { position: absolute; left: 48px; top: 96px; width: 1344px; }
-.logo-belt { position: absolute; left: 48px; top: 484px; width: 1344px; height: 42px; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; }
+/* Figma 3038:18331: title at 96 (54 tall), 80px gap, 48px logo row, 96px below → 374 */
+.logo-belt { position: absolute; left: 48px; top: 230px; width: 1344px; height: 48px; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; }
 .logo-belt li { display: flex; align-items: center; }
 .logo-belt img { display: block; object-fit: contain; transition: transform .4s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
 .logo-belt li:hover img { transform: translateY(-3px); }
