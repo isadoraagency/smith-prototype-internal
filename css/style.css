@@ -1451,7 +1451,7 @@ body.is-leaving { opacity: 0; }
    · EN + account · Talk to an Expert pinned to the bottom
    · a section with links opens its own view with "← Menu" (state=open-submenu)
    ========================================================= */
-.site-menu__mobile-top, .site-menu__mobile-foot, .site-menu__back, .site-menu__sub-title { display: none; }
+.site-menu__mobile-top, .site-menu__mobile-foot, .site-menu__back, .site-menu__sub-title, .site-menu__chevron { display: none; }
 @media (max-width: 720px) {
   .menu-btn, .menu-btn[aria-expanded="true"] { height: 44px; padding: 0 12px 0 16px; gap: 10px; font-size: 12px; line-height: 16px; letter-spacing: .06em; }
   .menu-btn svg { width: 20px; height: 20px; }
@@ -1463,7 +1463,10 @@ body.is-leaving { opacity: 0; }
   .site-menu__primary { display: flex; width: 100%; gap: 0; }
   .site-menu__primary > li { width: 100%; }
   .site-menu__item { width: 100%; justify-content: space-between; padding: 8px 0; font-size: 28px; line-height: 34px; letter-spacing: -.018em; color: #fff; }
-  .site-menu__item .site-menu__arrow { width: 24px; height: 24px; opacity: 1; transform: none; }
+  .site-menu__item { justify-content: flex-start; }
+  .site-menu__item[data-panel] { justify-content: space-between; }
+  .site-menu__item .site-menu__arrow { display: none; }
+  .site-menu__chevron { display: block; width: 24px; height: 24px; flex: none; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .site-menu__login-row { display: none; }
 
   .site-menu__mobile-foot { display: flex; flex-direction: column; flex: 1; gap: 32px; margin-top: 32px; }
@@ -1480,7 +1483,6 @@ body.is-leaving { opacity: 0; }
   .site-menu__back svg { width: 20px; height: 20px; }
   .site-menu__back:focus-visible { outline: 2px solid #2c8bff; outline-offset: 3px; border-radius: 4px; }
   .site-menu.is-sub .site-menu__sub-title { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; font-weight: 500; font-size: 28px; line-height: 34px; letter-spacing: -.018em; color: #fff; }
-  .site-menu__sub-title .site-menu__arrow { width: 24px; height: 24px; opacity: 1; transform: none; }
   .site-menu__panel a { padding: 6px 0; font-size: 18px; line-height: 27px; }
   .site-menu__panel a .site-menu__arrow { display: none; }
   .site-menu__group-title { font-size: 20px; line-height: 26px; padding-bottom: 4px; }

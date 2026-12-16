@@ -22,7 +22,6 @@
   const phone = window.matchMedia('(max-width: 720px)');
   const inner = menu.querySelector('.site-menu__inner');
   const primary = menu.querySelector('.site-menu__primary');
-  const ARROW = '<svg class="site-menu__arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 
   // phone-only parts, copied from the header bar so every page gets them without new markup
   const top = document.createElement('div');
@@ -43,6 +42,8 @@
   foot.appendChild(util);
   const cta = header.querySelector('.nav__right .cta');
   if (cta) foot.appendChild(cta.cloneNode(true));
+  // phones: items that open a submenu get a chevron (shown by CSS on phones only)
+  items.filter((i) => i.dataset.panel).forEach((i) => i.insertAdjacentHTML('beforeend', '<svg class="site-menu__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.25l6.75 6.75L9 18.75"/></svg>'));
   inner.insertBefore(top, primary);
   inner.insertBefore(back, primary);
   inner.insertBefore(subTitle, primary);
@@ -52,7 +53,6 @@
     const it = items.find((i) => i.dataset.panel === key);
     subTitle.innerHTML = '';
     subTitle.append(it.firstChild.textContent.trim());
-    subTitle.insertAdjacentHTML('beforeend', ARROW);
     menu.classList.add('is-sub');
     show(key);
     menu.scrollTop = 0;
