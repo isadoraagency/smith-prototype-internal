@@ -551,8 +551,9 @@
     /* Figma 3282:2664: the photo 452px wide (cover, 301px tall), placed so the plane is centred in the circle */
     background: url("../assets/img/ad/hero.jpg") -217.6px -17.5px / 452px auto no-repeat;
   }
-  /* Figma 3282:2658: a 16px diamond centred on the line at (321.5, 161.3) */
-  .ov__marker { left: 313.5px; top: 153.3px; width: 16px; height: 16px; z-index: 1; }
+  /* Figma 3282:2658: a 16px diamond on the line at (321.5, 161.3) in the 375 frame,
+     i.e. 134px right of the centre, so it stays on the line however wide the phone */
+  .ov__marker { left: calc(50% + 126px); top: 153.3px; width: 16px; height: 16px; z-index: 2; }
   .ov__path--m { stroke-width: 1.2; }
   .ov__statement { position: static; width: auto; font-size: 24px; line-height: 32px; }
   .ov__card { position: static; width: auto; min-height: 0; padding: 32px; }
