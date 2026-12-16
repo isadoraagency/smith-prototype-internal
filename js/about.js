@@ -29,6 +29,9 @@ function fit() {
   document.documentElement.style.setProperty('--s', Math.min(w / 1440, h / 900).toFixed(4));
   document.documentElement.style.setProperty('--sw', (w / 1440).toFixed(4));
   document.documentElement.style.setProperty('--sp', Math.min(w / 1440, h / 1088).toFixed(4));
+  // phones: the timeline drum (600px photos) and the Experience plate crop (700px) zoom to the 24px-gutter column
+  document.documentElement.style.setProperty('--mz', ((w - 48) / 600).toFixed(4));
+  document.documentElement.style.setProperty('--ez', ((w - 48) / 700).toFixed(4));
 }
 fit();
 window.addEventListener('resize', fit);
@@ -303,7 +306,7 @@ if (!reduceMotion) {
       inside their frames and the dotted visuals turn slightly
    --------------------------------------------------------- */
 lightUp($('#builtTitle'));
-if (!reduceMotion) {
+if (!reduceMotion) gsap.matchMedia().add('(min-width: 721px)', () => {
   const track = $('#provenTrack');
   const SP = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sp')) || 1;
   // canvas px: travel until the last column ends 48px in from the viewport's right edge
@@ -315,8 +318,9 @@ if (!reduceMotion) {
     .to(track, { x: () => -travel(), duration: 1 }, 0)
     .fromTo('.pcol__photo img', { xPercent: -6, scale: 1.12 }, { xPercent: 6, scale: 1.12, duration: 1 }, 0)
     .fromTo('.pcol__dots', { rotate: -4, scale: 1.04 }, { rotate: 3, scale: 1, duration: 1 }, 0);
-  gsap.from('.pcol', { y: 60, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.proven', start: 'top 70%' } });
-}
+});
+// phones: no pin, the strip is a swipe row (css); the columns rise in
+if (!reduceMotion) gsap.from('.pcol', { y: 60, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.proven', start: 'top 70%' } });
 
 /* ---------------------------------------------------------
    7. Franchises — the logos rise along the belt
@@ -496,3 +500,13 @@ window.addEventListener('pageshow', () => document.body.classList.remove('is-lea
 
 window.addEventListener('resize', () => ScrollTrigger.refresh());
 if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+// re-measure the triggers when the page height changes (images, fonts, the phone layout settling)
+(() => {
+  let lastH = 0, t = 0;
+  new ResizeObserver(() => {
+    const h = $('#main').offsetHeight;
+    if (Math.abs(h - lastH) < 2) return;
+    lastH = h; clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 150);
+  }).observe($('#main'));
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
