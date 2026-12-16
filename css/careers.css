@@ -214,7 +214,7 @@
 .jobs-more__loader i:nth-child(3) { animation-delay: .3s !important; }
 @keyframes jobs-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 .jobs-more.is-done .jobs-more__loader { display: none; }
-.jobs-more__status { font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(25, 33, 52, .7); }
+.jobs-more__status { font-family: var(--mono); font-size: 14px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: rgba(25, 33, 52, .7); }
 
 @media (max-width: 900px) {
   .feature { height: 520px; }
