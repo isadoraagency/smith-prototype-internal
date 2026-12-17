@@ -607,7 +607,7 @@ if (isMobile) {
 }
 const marketTl = isMobile ? null : gsap.timeline({
   defaults: { ease: 'none' },
-  scrollTrigger: { trigger: market, start: 'top top', end: '+=700%', pin: true, scrub: 1, invalidateOnRefresh: true },
+  scrollTrigger: { trigger: market, start: 'top top', end: '+=600%', pin: true, scrub: 1, invalidateOnRefresh: true },
 });
 if (marketTl) {
 // Quality → Market (desktop): the scene rises over the last screen of the
@@ -626,24 +626,32 @@ if (document.documentElement.classList.contains('has-qexit')) {
     .fromTo(mbg, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'sine.inOut',
       onUpdate: () => { quality.dataset.nav = gsap.getProperty(mbg, 'opacity') > 0.5 ? 'dark' : 'light'; } }, 0);
 }
+// title: hidden while the scene rises, then its words rise in once the scene
+// is in place (same treatment as the Testimonial quote), not scrubbed
+gsap.set('.market__title .wd', { color: '#ffffff' });
+if (!reduceMotion) {
+  const titleIn = gsap.fromTo('.market__title .wd', { autoAlpha: 0, y: 28 },
+    { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.035, ease: 'expo.out', paused: true });
+  ScrollTrigger.create({
+    trigger: market, start: 'top top',
+    onEnter: () => titleIn.play(),
+    onLeaveBack: () => titleIn.reverse(),
+  });
+}
 marketTl
   .fromTo('.market__bg', { scale: 1.08 }, { scale: 1, duration: 2.4 }, 0)
-  .fromTo('.market__title .wd', { opacity: 0.15 }, {
-    opacity: 1, color: '#ffffff',   // every word ends fully white
-    stagger: 0.14, duration: 0.4,
-  }, 0.4)
   // the airliner pulls away out of frame, then the cards arrive, featured first
-  .to(planeState, { f: PLANE_N - 1, duration: 2.4, ease: 'sine.inOut', onUpdate: () => drawPlane() }, 1.9)
-  .fromTo(track, { x: () => screenRight() }, { x: 0, duration: 1.4, ease: 'power2.out' }, 3.0)
-  .to('.market__actions', { autoAlpha: 1, y: 0, duration: 0.5 }, 4.1)
+  .to(planeState, { f: PLANE_N - 1, duration: 2.4, ease: 'sine.inOut', onUpdate: () => drawPlane() }, 0.6)
+  .fromTo(track, { x: () => screenRight() }, { x: 0, duration: 1.4, ease: 'power2.out' }, 1.7)
+  .to('.market__actions', { autoAlpha: 1, y: 0, duration: 0.5 }, 2.8)
   // a beat on the featured card (as in Figma), then the scroll runs the rail
   // sideways until the last card is in view, and holds there
   .to({}, { duration: 0.5 })
   .to(track, { x: () => travel(), duration: 2.2, ease: 'none' })
   .to({}, { duration: 0.6 });
-// last screen of the pin (1 of 7): the Testimonial slides up over the scene,
+// last screen of the pin (1 of 6): the Testimonial slides up over the scene,
 // which only darkens a little beneath it
-marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 6, ease: 'power1.in' });
+marketTl.to('.market__shade', { opacity: 0.4, duration: marketTl.duration() / 5, ease: 'power1.in' });
 }
 
 /* ---------------------------------------------------------
