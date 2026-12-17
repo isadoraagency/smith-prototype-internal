@@ -385,7 +385,7 @@ if (!reduceMotion) {
     .fromTo(dial, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, immediateRender: false }, 0.3)
     .fromTo(dial, { rotateX: 58, scale: 0.72, z: -300 }, { rotateX: 30, scale: 0.86, z: -120, duration: 0.7, ease: 'none', immediateRender: false }, 0.3)
     .to([...offices, nearEl], { autoAlpha: 1, y: 0, stagger: 0.06, duration: 0.4 }, 0.6);
-  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tzSec, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 } })
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: tzSec, start: 'top top', end: '+=180%', pin: true, scrub: 0.6 } })
     .fromTo(dial, { rotateX: 30, scale: 0.86, z: -120, autoAlpha: 1 }, { rotateX: 0, scale: 1, z: 0, autoAlpha: 1, duration: 1, ease: 'power2.out', immediateRender: false }, 0)
     .to(rings, { attr: { 'stroke-dashoffset': 0 }, stagger: 0.08, duration: 0.8 }, 0)
     .to(arcs, { attr: { 'stroke-dasharray': (i, a) => `${a.dataset.len} ${a.dataset.c}` }, stagger: 0.1, duration: 0.7 }, 0.6)
@@ -393,9 +393,9 @@ if (!reduceMotion) {
     .to(['.tz__readout', '.tz__hour', '.tz__lab'], { autoAlpha: 1, stagger: 0.05, duration: 0.4 }, 1)
     .to(checks, { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.5 }, 1.1)
     .to({}, { duration: 0.8 })
-    // fly through the dial into the board
-    .to(['.sv-clock__title', '.sv-offices', '.sv-checks'], { autoAlpha: 0, y: -50, duration: 0.6, ease: 'power2.in' }, 2.7)
-    .fromTo(dial, { scale: 1, autoAlpha: 1 }, { scale: 3.4, autoAlpha: 0, duration: 1, ease: 'power2.in', immediateRender: false }, 2.7);
+    // a quick fade out (no zoom) so the board follows straight on
+    .to(['.sv-clock__title', '.sv-offices', '.sv-checks'], { autoAlpha: 0, y: -50, duration: 0.35, ease: 'power2.in' }, 2.7)
+    .fromTo(dial, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.35, ease: 'power1.in', immediateRender: false }, 2.7);
   });
   // phones: a reading section, no pin. The dial lies back and stands up as it
   // scrolls in, its rings and working days draw, the hand swings to now
